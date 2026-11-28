@@ -5,7 +5,11 @@
 # Énoncé et explications : page « Pondération IPCW » du TP en ligne
 # https://eusebe.github.io/missing/ipcw.html
 #
-# Exécutez le code ligne par ligne avec Ctrl+Entrée (Cmd+Entrée sur Mac).
+# Exécutez le code avec Ctrl+Entrée (Cmd+Entrée sur Mac).
+# Attention, contrairement à Rstudio : si une commande est écrite sur
+# plusieurs lignes, Ctrl+Entrée sur sa première ligne renvoie une erreur
+# (commande incomplète). Sélectionnez d'abord toute la commande (ou tout
+# le bloc) à la souris, puis faites Ctrl+Entrée (Cmd+Entrée sur Mac).
 # Vos modifications sont gardées dans votre navigateur.
 # La correction est dans correction/correction.R.
 # ========================================================================
