@@ -1,0 +1,252 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TP – Standardisation",
+    "section": "",
+    "text": "Introduction\nBienvenue dans ce TP consacré à la standardisation (ou G-computation) ! Vous allez appliquer pas à pas les méthodes vues en cours pour estimer l’effet causal marginal d’un traitement à partir de données observationnelles : effet dans l’ensemble de la population (ATE) et effet chez les traités (ATT).\nDemain, le TP sur le score de propension utilisera le même jeu de données, avec le même objectif : vous pourrez comparer les deux approches.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#en-ligne-ou-via-rstudio",
+    "href": "index.html#en-ligne-ou-via-rstudio",
+    "title": "TP – Standardisation",
+    "section": "En ligne ou via Rstudio ?",
+    "text": "En ligne ou via Rstudio ?\nVous pouvez suivre ce TP en ligne depuis cette page en utilisant les blocs de code interactifs mis à disposition tout au long du TP, ou bien utiliser une session locale de Rstudio. Si vous préférez utiliser Rstudio, il faudra télécharger la base de données df.RData (via les liens en bas de cette page), et la charger avec la commande suivante :\n\n## Chargement de la base de données\n## Attention de modifier le chemin vers le dossier de téléchargement !\nload(\"chemin/vers/df.RData\")\n\nSi vous préférez une interface de type Rstudio sans rien installer, vous pouvez aussi utiliser la version Rstudio en ligne du TP : R y fonctionne directement dans votre navigateur, avec un éditeur de scripts, une console, l’environnement et les graphiques. Un script par partie du TP y est déjà préparé, avec les consignes en commentaires, et la base df.RData est déjà dans le dossier de travail. Gardez cette page ouverte dans un autre onglet pour lire les explications.\nOuvrir la version Rstudio en ligne Version Rstudio complète (R et packages inclus)\nLa version complète est plus longue à charger la première fois, mais ne dépend d’aucun autre site : utilisez-la si la version en ligne ne se charge pas.\nSi vous faites ce TP en ligne, voici ci-dessous un bloc de code interactif :\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nTapez la commande 2+2 ci-dessus. Pour exécuter le code, deux solutions :\n\nCliquer sur  (cela exécutera l’ensemble du code contenu dans le bloc de code interactif)\nUtiliser le raccourci clavier “Ctrl+Enter” (comme dans Rstudio, ce raccourci exécute le code ligne après ligne quand rien n’est sélectionné en surbrillance, ou alors le code que vous avez préalablement sélectionné en surbrillance avec votre souris).",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#solutions",
+    "href": "index.html#solutions",
+    "title": "TP – Standardisation",
+    "section": "Solutions",
+    "text": "Solutions\nCe TP peut être réalisé de manière autonome et à votre rythme (vous pourrez le terminer chez vous si la séance a été trop courte). A chaque étape, un code de solution est proposé : pour le voir, il suffit de cliquer sur “Montrez moi comment faire !”, puis sur “Voir le résultat” pour afficher ce que produit ce code. Il est possible de démasquer l’ensemble du code de solution d’une page en cliquant sur “&lt;/&gt; Code” puis “Montrer tout le code”. \nCe bouton est disponible en haut de chaque page web, à droite du titre. Ne restez pas bloqué trop longtemps, et consultez rapidement ces solutions : le but du TP est de comprendre le fonctionnement des méthodes et d’en voir un exemple d’application. Lisez attentivement les tâches à réaliser (écrites en italique), inspectez les variables créées par le code de solution, et lisez les commentaires.\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !\n\n⬇ Télécharger la version PDF du TP (avec les corrections) ⬇ Télécharger les données df.RData ⬇ Télécharger le script R de correction",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "donnees.html",
+    "href": "donnees.html",
+    "title": "\n1  Les données\n",
+    "section": "",
+    "text": "1.1 Présentation\nDans ce TP, nous utiliserons un jeu de données simulées (fichier df.RData), qui contient des informations sur 2000 individus. Le contexte (imaginaire) est le suivant :\nLes variables de la base de données sont listées dans le tableau ci-dessous.\nLes variables catégorielles sont présentes sous deux formes : numérique, et recodée en factor (nom se terminant par .f).\nVous pouvez supposer que les relations entre les variables sont représentées dans le DAG ci-dessous :\nAvec les outils du cours de ce matin, déterminez sur quelles variables il faudra ajuster l’analyse pour estimer l’effet de la greffe fécale sur le décès à 1 an.\n(Réfléchissez… puis cliquez pour avoir la réponse)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#présentation",
+    "href": "donnees.html#présentation",
+    "title": "\n1  Les données\n",
+    "section": "",
+    "text": "Patients atteints d’une pathologie hépatique, hospitalisés pour une encéphalopathie\nTraitement d’intérêt : greffe fécale\nÉtude de cohorte ayant inclus prospectivement 2000 patients\nObjectif principal : évaluer l’efficacité de la greffe fécale pour le traitement de l’encéphalopathie hépatique\nCritère de jugement principal : décès dans l’année suivant l’inclusion (statut vital recherché à 1 an pour tous les patients, critère binaire)\n\n\n\n\n\n\n\n\n\nVariable\nLabel\nUnité/codage\n\n\n\nid\nNuméro d’identification\n\n\n\nage\nÂge\nAnnée\n\n\n\nsexe, sexe.f\n\nSexe\n\n0 : Homme, 1 : Femme\n\n\n\ntabac, tabac.f\n\nTabac\n\n0 : Non fumeur, 1 : Fumeur\n\n\n\nalcool, alcool.f\n\nAlcool\n\n0 : Jamais, 1 : Modéré, 2 : Trop\n\n\nlogbili\nBilirubine (transformation log)\n\\(\\mu mol/l\\)\n\n\n\nvih, vih.f\n\nVIH\n\n0 : Non, 1 : Oui\n\n\n\ntrt, trt.f\n\nTraitement d’intérêt (greffe fécale)\n\n0 : Non, 1 : Oui\n\n\ndeces1an\nDécès dans l’année suivant l’inclusion\n\n0 : Non, 1 : Oui\n\n\nstatus\nÉtat aux dernières nouvelles (survie, utilisé en BONUS)\n\n0 : Vivant, 1 : Décédé\n\n\ntime\nDélai de suivi (survie, utilisé en BONUS)\nAnnée\n\n\n\n\n\n\n\n\nRéponseLe tabac, l’alcool et la bilirubine sont des causes communes de l’exposition et du critère de jugement : il faut ajuster sur ces variables pour bloquer les chemins backdoor (critère backdoor). L’âge et le sexe sont des facteurs pronostiques (ils n’influencent pas la prescription de la greffe) : les inclure n’est pas nécessaire pour éliminer le biais de confusion, mais améliore la précision de l’estimation. Nous ajusterons donc sur ces cinq variables.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#contrôle-de-limportation",
+    "href": "donnees.html#contrôle-de-limportation",
+    "title": "\n1  Les données\n",
+    "section": "\n1.2 Contrôle de l’importation",
+    "text": "1.2 Contrôle de l’importation\nChargez la base de données. Vous n’avez rien à modifier dans le bloc de code interactif ci-dessous : cliquez simplement sur “Run Code” (ou utilisez le raccourci clavier Ctrl+Enter).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nLa base de données comporte normalement 2000 lignes (une ligne par individu) et 16 colonnes. 269 décès sont survenus dans l’année suivant l’inclusion.\nContrôlez ces éléments dans la dataframe df, et affichez les données des 5 premiers individus.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !dim(df)\nsum(df$deces1an)\nhead(df, 5)\n\n\nVoir le résultat\n\n[1] 2000   16\n\n\n[1] 269\n\n\n  id   age sexe sexe.f tabac    tabac.f alcool alcool.f   logbili vih vih.f trt\n1  1 64.10    1  Femme     0 Non fumeur      1   Modere 2.3613256   0   Non   0\n2  2 64.97    0  Homme     1     Fumeur      0   Jamais 5.0870406   0   Non   1\n3  3 59.23    0  Homme     1     Fumeur      1   Modere 3.6617908   0   Non   0\n4  4 56.83    1  Femme     1     Fumeur      1   Modere 0.4485246   0   Non   0\n5  5 64.24    1  Femme     1     Fumeur      0   Jamais 0.9337376   0   Non   1\n       trt.f deces1an status      time\n1 Non expose        0      0  5.632667\n2     Expose        0      1  6.370027\n3 Non expose        0      0 10.857368\n4 Non expose        0      0  9.825583\n5     Expose        0      0  2.469390",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#description-par-groupe-de-traitement",
+    "href": "donnees.html#description-par-groupe-de-traitement",
+    "title": "\n1  Les données\n",
+    "section": "\n1.3 Description par groupe de traitement",
+    "text": "1.3 Description par groupe de traitement\nLa fonction tbl_summary du package gtsummary permet d’obtenir facilement un tableau descriptif. Vous pouvez directement exécuter le code ci-dessous (ce TP n’a pas pour objectif de vous apprendre à utiliser ce package).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n\n\n\n\nCharacteristic\n\nNon expose\nN = 1,6171\n\n\nExpose\nN = 3831\n\n\n\n\nage\n60 (7)\n60 (7)\n\n\nsexe.f\n\n\n\n\n    Homme\n721 (45%)\n167 (44%)\n\n\n    Femme\n896 (55%)\n216 (56%)\n\n\ntabac.f\n\n\n\n\n    Non fumeur\n646 (40%)\n139 (36%)\n\n\n    Fumeur\n971 (60%)\n244 (64%)\n\n\nalcool.f\n\n\n\n\n    Jamais\n481 (30%)\n143 (37%)\n\n\n    Modere\n812 (50%)\n180 (47%)\n\n\n    Trop\n324 (20%)\n60 (16%)\n\n\nlogbili\n3.26 (1.53)\n3.85 (1.44)\n\n\nvih.f\n\n\n\n\n    Non\n1,530 (95%)\n383 (100%)\n\n\n    Oui\n87 (5.4%)\n0 (0%)\n\n\ndeces1an\n213 (13%)\n56 (15%)\n\n\n\n\n1 Mean (SD); n (%)\n\n\n\n\n\nInterprétez ce tableau comparatif. Ce descriptif impacte-t-il la suite de l’analyse ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponsePlusieurs variables sont déséquilibrées entre les individus traités et non traités (bilirubine, alcool et tabac notamment). La variable VIH est extrême de ce point de vue : aucun patient VIH+ n’a reçu de greffe fécale.\nIl existe donc un écart à l’hypothèse de positivité, probablement lié à une contre-indication à la greffe pour ces patients. On ne peut pas estimer l’effet de la greffe chez eux : les données ne contiennent aucune information sur ce que seraient devenus des patients VIH+ greffés. Ces patients doivent donc être exclus de l’analyse.\nExcluez les individus VIH+ de la base de données. Supprimez également les colonnes vih et vih.f, qui ne seront plus utiles.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !df &lt;- df[df$vih == 0, ] # uniquement les lignes où vih vaut 0\ndf$vih &lt;- NULL          # suppression de la colonne vih\ndf$vih.f &lt;- NULL        # suppression de la colonne vih.f\nnrow(df)\n\n\nVoir le résultat\n\n[1] 1913",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#analyse-non-ajustée",
+    "href": "donnees.html#analyse-non-ajustée",
+    "title": "\n1  Les données\n",
+    "section": "\n1.4 Analyse non ajustée",
+    "text": "1.4 Analyse non ajustée\nEstimez la proportion de décès à 1 an dans chaque groupe de traitement, puis la différence de risque (traités moins non traités). Vous pouvez utiliser la fonction tapply(x, groupe, mean), qui calcule la moyenne de x dans chaque groupe.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !risques &lt;- tapply(df$deces1an, df$trt, mean) # risque de décès dans chaque groupe\nrisques\nrisques[\"1\"] - risques[\"0\"] # différence de risque brute\n\n\nVoir le résultat\n\n        0         1 \n0.1261438 0.1462141 \n\n\n         1 \n0.02007031 \n\n\nLa greffe fécale augmente-t-elle le risque de décès à 1 an ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseOn ne peut pas conclure : les patients greffés et non greffés ne sont pas comparables (déséquilibre sur le tabac, l’alcool et la bilirubine, qui sont des facteurs de confusion). Cette différence brute mélange l’effet éventuel de la greffe et l’effet de ces facteurs de confusion. C’est l’objet de la suite du TP : estimer l’effet causal marginal de la greffe par standardisation.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html",
+    "href": "calcul.html",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "",
+    "text": "2.1 Le contexte\nAvant d’appliquer la standardisation aux données du TP, avec des modèles de régression, nous allons l’appliquer à la main sur un exemple simple : un seul facteur de confusion, à trois classes. Tous les calculs peuvent se faire avec une calculatrice, ou avec le bloc de code interactif ci-dessous.\nUne étude de cohorte a inclus 1000 personnes âgées de plus de 65 ans au début de l’hiver. On s’intéresse à l’effet de la vaccination antigrippale (\\(A = 1\\) : vacciné, \\(A = 0\\) : non vacciné) sur l’hospitalisation pour grippe au cours de l’hiver (\\(Y = 1\\) : hospitalisé, \\(Y = 0\\) : non hospitalisé). Aucune personne n’est perdue de vue. On suppose que la fragilité au début de l’hiver \\(L\\) (\\(L = 0\\) : robuste, \\(L = 1\\) : intermédiaire, \\(L = 2\\) : fragile) est le seul facteur de confusion, et que toutes les hypothèses de l’inférence causale sont vérifiées conditionnellement à \\(L\\).\nDonnez les résultats arrondis à 0,01 près, avec le point comme séparateur décimal (par exemple -0.05). Les différences de risques sont calculées “vaccinés moins non vaccinés”.\nUn champ de réponse devient vert quand la réponse est juste.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#le-contexte",
+    "href": "calcul.html#le-contexte",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "",
+    "text": "Fragilité \\(L\\)\n\nVaccination \\(A\\)\n\nNombre de personnes\nNombre d’hospitalisations\n\n\n\n0\n1\n400\n20\n\n\n0\n0\n100\n10\n\n\n1\n1\n150\n15\n\n\n1\n0\n150\n30\n\n\n2\n1\n40\n10\n\n\n2\n0\n160\n64\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#analyse-brute",
+    "href": "calcul.html#analyse-brute",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "\n2.2 Analyse brute",
+    "text": "2.2 Analyse brute\nRisque d’hospitalisation chez les vaccinés : \nRisque d’hospitalisation chez les non vaccinés : \nDifférence de risques brute : \n(Calculez… puis cliquez pour avoir la réponse)\nRéponseVaccinés : \\((20 + 15 + 10)/(400 + 150 + 40) = 45/590 = 0.076\\). Non vaccinés : \\((10 + 30 + 64)/(100 + 150 + 160) = 104/410 = 0.254\\). Différence de risques brute : \\(-0.177\\), soit environ 18 points de moins chez les vaccinés.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#analyse-stratifiée",
+    "href": "calcul.html#analyse-stratifiée",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "\n2.3 Analyse stratifiée",
+    "text": "2.3 Analyse stratifiée\nDifférence de risques dans la strate \\(L = 0\\) : \nDifférence de risques dans la strate \\(L = 1\\) : \nDifférence de risques dans la strate \\(L = 2\\) : \nPourquoi la différence de risques brute est-elle beaucoup plus forte (en valeur absolue) que dans chacune des strates ?\n\nLes personnes fragiles sont moins souvent vaccinées et plus souvent hospitalisées : la fragilité est un facteur de confusion, qui exagère le bénéfice apparent du vaccin.La fragilité modifie l'effet du vaccin : la différence brute est la moyenne des différences des strates.La vaccination diminue la fragilité.Ce résultat s'explique par les fluctuations d'échantillonnage.\n\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseStrate \\(L = 0\\) : \\(20/400 - 10/100 = 0{,}05 - 0{,}10 = -0{,}05\\). Strate \\(L = 1\\) : \\(15/150 - 30/150 = 0{,}10 - 0{,}20 = -0{,}10\\). Strate \\(L = 2\\) : \\(10/40 - 64/160 = 0{,}25 - 0{,}40 = -0{,}15\\).\nLes personnes robustes sont souvent vaccinées (\\(400/500 = 80\\,\\%\\)), les personnes fragiles rarement (\\(40/200 = 20\\,\\%\\)). Or les personnes fragiles sont plus souvent hospitalisées. Les vaccinés sont donc en moyenne en meilleure santé que les non vaccinés, indépendamment du vaccin : c’est le biais du “patient en bonne santé” (healthy user bias), un exemple de confusion. Ici, il exagère le bénéfice apparent du vaccin.\nLa fragilité modifie aussi l’effet du vaccin sur l’échelle additive (l’effet est plus fort chez les fragiles), mais cela n’explique pas l’écart : la différence brute n’est pas une moyenne des différences des strates, précisément à cause de la confusion.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#standardisation-ate",
+    "href": "calcul.html#standardisation-ate",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "\n2.4 Standardisation : ATE",
+    "text": "2.4 Standardisation : ATE\nLa standardisation fait la moyenne des risques de chaque strate, pondérée par la distribution de \\(L\\) dans la population cible. Pour l’ATE, la population cible est l’ensemble de la population : \\[\\hat{P}(Y^1 = 1) = \\sum_l P(Y = 1 \\mid A = 1, L = l) \\times P(L = l)\\] et de même pour \\(\\hat{P}(Y^0 = 1)\\), avec les risques des non vaccinés.\nProportion de personnes robustes (\\(L = 0\\)) dans la population : \nProportion de personnes intermédiaires (\\(L = 1\\)) : \nProportion de personnes fragiles (\\(L = 2\\)) : \nRisque standardisé si toute la population était vaccinée, \\(\\hat{P}(Y^1 = 1)\\) : \nRisque standardisé si personne n’était vacciné, \\(\\hat{P}(Y^0 = 1)\\) : \nDifférence de risques marginale (ATE) : \n(Calculez… puis cliquez pour avoir la réponse)\nRéponse\\(P(L = 0) = 500/1000 = 0{,}50\\), \\(P(L = 1) = 300/1000 = 0{,}30\\) et \\(P(L = 2) = 200/1000 = 0{,}20\\).\n\n\n\n\n\n\n\n\nStrate\n\\(P(L = l)\\)\nVaccinés : \\(P(Y = 1 \\mid A = 1, L = l)\\)\n\nNon vaccinés : \\(P(Y = 1 \\mid A = 0, L = l)\\)\n\n\n\n\n\\(L = 0\\)\n0,50\n0,05\n0,10\n\n\n\\(L = 1\\)\n0,30\n0,10\n0,20\n\n\n\\(L = 2\\)\n0,20\n0,25\n0,40\n\n\n\n\\[\\hat{P}(Y^1 = 1) = 0{,}05 \\times 0{,}50 + 0{,}10 \\times 0{,}30 + 0{,}25 \\times 0{,}20 = 0{,}105\\] \\[\\hat{P}(Y^0 = 1) = 0{,}10 \\times 0{,}50 + 0{,}20 \\times 0{,}30 + 0{,}40 \\times 0{,}20 = 0{,}19\\]\nAutrement dit, si les 1000 personnes (500 robustes, 300 intermédiaires, 200 fragiles) étaient toutes vaccinées, on observerait \\(500 \\times 0{,}05 + 300 \\times 0{,}10 + 200 \\times 0{,}25 = 25 + 30 + 50 = 105\\) hospitalisations. Si aucune n’était vaccinée : \\(50 + 60 + 80 = 190\\) hospitalisations.\nATE \\(= 0{,}105 - 0{,}19 = -0{,}085\\) : la vaccination de toute la population éviterait environ 8,5 hospitalisations pour 100 personnes, contre près de 18 d’après l’analyse brute.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#standardisation-att",
+    "href": "calcul.html#standardisation-att",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "\n2.5 Standardisation : ATT",
+    "text": "2.5 Standardisation : ATT\nPour l’ATT, la population cible est celle des vaccinés : on pondère les risques de chaque strate par la distribution de \\(L\\) chez les vaccinés.\nProportion de personnes robustes parmi les vaccinés : \nProportion de personnes fragiles parmi les vaccinés : \nRisque standardisé qu’auraient eu les vaccinés s’ils n’avaient pas été vaccinés, \\(\\hat{P}(Y^0 = 1 \\mid A = 1)\\) : \nDifférence de risques marginale chez les vaccinés (ATT) : \nPourquoi l’ATT est-il plus faible (en valeur absolue) que l’ATE ?\n(Calculez et réfléchissez… puis cliquez pour avoir la réponse)\nRéponseParmi les 590 vaccinés : \\(P(L = 0 \\mid A = 1) = 400/590 = 0.678\\), \\(P(L = 1 \\mid A = 1) = 150/590 = 0.254\\) et \\(P(L = 2 \\mid A = 1) = 40/590 = 0.068\\).\n\\(\\hat{P}(Y^1 = 1 \\mid A = 1)\\) est simplement le risque observé chez les vaccinés, \\(45/590 = 0.076\\) (même calcul que pour l’ATE, avec les proportions des vaccinés).\n\\(\\hat{P}(Y^0 = 1 \\mid A = 1) = 0{,}10 \\times 400/590 + 0{,}20 \\times 150/590 + 0{,}40 \\times 40/590 = (40 + 30 + 16)/590 = 86/590 = 0.146\\) : sans le vaccin, les 590 vaccinés auraient eu 86 hospitalisations au lieu de 45.\nATT \\(= 0.076 - 0.146 = -0.069\\).\nLes vaccinés sont surtout des personnes robustes, chez qui l’effet du vaccin est le plus faible (\\(-0{,}05\\), contre \\(-0{,}15\\) chez les fragiles). L’ATT donne donc plus de poids à la strate où l’effet est faible. ATE et ATT diffèrent parce que l’effet du vaccin varie selon \\(L\\) et que la distribution de \\(L\\) diffère entre les vaccinés et la population entière.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#le-lien-avec-la-suite-du-tp",
+    "href": "calcul.html#le-lien-avec-la-suite-du-tp",
+    "title": "\n2  La standardisation à la main\n",
+    "section": "\n2.6 Le lien avec la suite du TP",
+    "text": "2.6 Le lien avec la suite du TP\nAvec un seul facteur de confusion catégoriel, les risques de chaque strate s’estiment directement. Avec plusieurs facteurs de confusion (dont certains continus), on les estime avec un modèle de régression : c’est ce que nous ferons dans la partie suivante, en 4 étapes.\nLe code ci-dessous crée la base de données individuelles correspondant au tableau (une ligne par personne), puis applique ces 4 étapes avec des régressions logistiques. Vous pouvez directement l’exécuter : on retrouve exactement les résultats du calcul à la main, car le modèle ne fait ici aucune hypothèse de forme (il contient un paramètre par strate).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>La standardisation à la main</span>"
+    ]
+  },
+  {
+    "objectID": "standardisation.html",
+    "href": "standardisation.html",
+    "title": "\n3  Standardisation : effet de la greffe sur le décès à 1 an\n",
+    "section": "",
+    "text": "3.1 Note sur la session R\nSi vous réalisez ce TP depuis cette page web, la base de données df est déjà chargée, et les individus VIH+ en sont déjà exclus. Les autres objets que vous avez éventuellement créés dans la partie précédente ne sont pas disponibles (chaque page dispose de sa propre session R).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Standardisation : effet de la greffe sur le décès à 1 an</span>"
+    ]
+  },
+  {
+    "objectID": "standardisation.html#objectif",
+    "href": "standardisation.html#objectif",
+    "title": "\n3  Standardisation : effet de la greffe sur le décès à 1 an\n",
+    "section": "\n3.2 Objectif",
+    "text": "3.2 Objectif\nNous cherchons à estimer l’effet de la greffe fécale (\\(A\\)) sur le décès à 1 an (\\(Y\\)), sous la forme d’une différence de risques marginale :\n\ndans l’ensemble de la population (ATE) : \\(Pr(Y^1 = 1) - Pr(Y^0 = 1)\\)\n\nchez les individus effectivement traités (ATT) : \\(Pr(Y^1 = 1 | A = 1) - Pr(Y^0 = 1 | A = 1)\\)\n\n\noù \\(Y^1\\) et \\(Y^0\\) sont les devenirs potentiels si l’individu recevait, ou ne recevait pas, la greffe. D’après le DAG de la partie précédente, nous ajusterons sur l’âge, le sexe, le tabac, l’alcool et la bilirubine.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Standardisation : effet de la greffe sur le décès à 1 an</span>"
+    ]
+  },
+  {
+    "objectID": "standardisation.html#un-modèle-de-régression-ajusté",
+    "href": "standardisation.html#un-modèle-de-régression-ajusté",
+    "title": "\n3  Standardisation : effet de la greffe sur le décès à 1 an\n",
+    "section": "\n3.3 Un modèle de régression ajusté",
+    "text": "3.3 Un modèle de régression ajusté\nLe réflexe le plus courant est d’estimer un modèle de régression logistique ajusté sur les facteurs de confusion.\nEstimez un modèle de régression logistique du décès à 1 an (deces1an), avec en variables explicatives le traitement (trt), l’âge (age), le sexe (sexe.f), le tabac (tabac.f), l’alcool (alcool.f) et la bilirubine (logbili). Stockez ce modèle dans un objet mod.adj, puis affichez l’odds ratio associé au traitement.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !mod.adj &lt;- glm(deces1an ~ trt + age + sexe.f + tabac.f + alcool.f + logbili,\n               data = df, family = binomial)\nsummary(mod.adj)\nexp(coef(mod.adj)[\"trt\"]) # odds ratio associé au traitement\n\n\nVoir le résultat\n\n\nCall:\nglm(formula = deces1an ~ trt + age + sexe.f + tabac.f + alcool.f + \n    logbili, family = binomial, data = df)\n\nCoefficients:\n                Estimate Std. Error z value Pr(&gt;|z|)    \n(Intercept)    -13.08246    0.91293 -14.330  &lt; 2e-16 ***\ntrt             -0.13041    0.18898  -0.690  0.49014    \nage              0.11709    0.01223   9.572  &lt; 2e-16 ***\nsexe.fFemme     -0.83227    0.15872  -5.244 1.58e-07 ***\ntabac.fFumeur    0.79499    0.16971   4.684 2.81e-06 ***\nalcool.fModere   0.40403    0.18578   2.175  0.02965 *  \nalcool.fTrop     0.66383    0.22907   2.898  0.00376 ** \nlogbili          0.88470    0.06473  13.668  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 1479.5  on 1912  degrees of freedom\nResidual deviance: 1097.8  on 1905  degrees of freedom\nAIC: 1113.8\n\nNumber of Fisher Scoring iterations: 6\n\n\n      trt \n0.8777343 \n\n\nCet odds ratio est un effet conditionnel : il compare des individus ayant le même âge, le même sexe, la même consommation de tabac et d’alcool et la même bilirubine. Ce n’est pas l’effet marginal que nous cherchons (et l’odds ratio n’est pas collapsible : l’odds ratio marginal est différent de l’odds ratio conditionnel, même en l’absence de modification d’effet). La standardisation permet de passer de ce type de modèle à un effet marginal.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Standardisation : effet de la greffe sur le décès à 1 an</span>"
+    ]
+  },
+  {
+    "objectID": "standardisation.html#estimation-de-late-par-standardisation",
+    "href": "standardisation.html#estimation-de-late-par-standardisation",
+    "title": "\n3  Standardisation : effet de la greffe sur le décès à 1 an\n",
+    "section": "\n3.4 Estimation de l’ATE par standardisation",
+    "text": "3.4 Estimation de l’ATE par standardisation\nNous allons suivre l’algorithme vu en cours, en 4 étapes.\n\n3.4.1 Étape 1 : un modèle par groupe de traitement\nEstimez deux modèles de régression logistique du décès à 1 an, ajustés sur les cinq variables précédentes (sans le traitement) : l’un chez les individus traités (trt == 1), stocké dans mod1, l’autre chez les individus non traités (trt == 0), stocké dans mod0. Vous pouvez utiliser l’option data = subset(df, trt == 1).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !mod1 &lt;- glm(deces1an ~ age + sexe.f + tabac.f + alcool.f + logbili,\n            data = subset(df, trt == 1), family = binomial) # chez les traités\nmod0 &lt;- glm(deces1an ~ age + sexe.f + tabac.f + alcool.f + logbili,\n            data = subset(df, trt == 0), family = binomial) # chez les non traités\n\n\n\n3.4.2 Étape 2 : prédire les devenirs potentiels de chaque individu\nPour chaque individu de df (traité ou non), prédisez sa probabilité de décès à 1 an s’il était traité (à partir de mod1) et s’il n’était pas traité (à partir de mod0). Utilisez la fonction predict(..., newdata = df, type = \"response\"). Stockez ces prédictions dans y1 et y0, puis affichez-les pour les 6 premiers individus, à côté de leur traitement et de leur devenir observés.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !y1 &lt;- predict(mod1, newdata = df, type = \"response\") # devenir potentiel si traité\ny0 &lt;- predict(mod0, newdata = df, type = \"response\") # devenir potentiel si non traité\nhead(data.frame(trt = df$trt, deces1an = df$deces1an, y1 = y1, y0 = y0))\n\n\nVoir le résultat\n\n  trt deces1an          y1          y0\n1   0        0 0.016633938 0.019114936\n2   1        0 0.407387903 0.456239597\n3   0        0 0.140099940 0.150277280\n4   0        0 0.003369953 0.003143545\n5   1        0 0.006719589 0.008028441\n6   0        0 0.020305521 0.011654936\n\n\nChaque individu dispose maintenant de deux prédictions : l’une pour la situation qu’il a réellement connue, l’autre pour la situation contrefactuelle.\n\n3.4.3 Étape 3 : moyenner les prédictions\nCalculez la moyenne de y1 et la moyenne de y0 : ce sont les estimations de \\(Pr(Y^1 = 1)\\) et \\(Pr(Y^0 = 1)\\). Stockez-les dans p1 et p0.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !p1 &lt;- mean(y1) # risque de décès si tout le monde était greffé\np0 &lt;- mean(y0) # risque de décès si personne n'était greffé\np1\np0\n\n\nVoir le résultat\n\n[1] 0.119097\n\n\n[1] 0.1325191\n\n\n\n3.4.4 Étape 4 : estimer la mesure d’association\nEstimez la différence de risques (DR), le risque relatif (RR) et l’odds ratio (OR) marginaux.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !p1 - p0                             # DR marginale (ATE)\np1 / p0                             # RR marginal\n(p1 / (1 - p1)) / (p0 / (1 - p0))   # OR marginal\n\n\nVoir le résultat\n\n[1] -0.01342211\n\n\n[1] 0.8987157\n\n\n[1] 0.8850221\n\n\nComparez la différence de risques standardisée à la différence de risques brute obtenue dans la partie précédente. Comparez aussi l’odds ratio marginal à l’odds ratio conditionnel du modèle mod.adj.\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseLa différence de risques brute était positive (les patients greffés décédaient plus souvent). Après standardisation, elle devient négative : la greffe diminue le risque de décès à 1 an. La différence brute était due à la confusion (les patients greffés avaient plus souvent des caractéristiques de mauvais pronostic).\nL’odds ratio marginal est proche, mais pas identique, à l’odds ratio conditionnel : ce sont deux estimands différents (non-collapsibilité de l’odds ratio), et aucun des deux n’est biaisé.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Standardisation : effet de la greffe sur le décès à 1 an</span>"
+    ]
+  },
+  {
+    "objectID": "standardisation.html#estimation-de-latt",
+    "href": "standardisation.html#estimation-de-latt",
+    "title": "\n3  Standardisation : effet de la greffe sur le décès à 1 an\n",
+    "section": "\n3.5 Estimation de l’ATT",
+    "text": "3.5 Estimation de l’ATT\nPour l’ATT, on ne s’intéresse qu’aux individus effectivement traités : les étapes 1 et 2 sont inchangées, mais à l’étape 3, on ne moyenne les prédictions que chez les traités.\nEstimez la différence de risques marginale chez les traités (ATT), en moyennant y1 et y0 uniquement chez les individus traités (df$trt == 1).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !p1.att &lt;- mean(y1[df$trt == 1]) # risque des traités s'ils sont greffés\np0.att &lt;- mean(y0[df$trt == 1]) # risque des traités s'ils n'avaient pas été greffés\np1.att - p0.att                 # DR marginale chez les traités (ATT)\n\n## Remarque : p1.att est exactement égal au risque observé chez les traités,\n## car mod1 a été estimé chez les traités (propriété de la régression logistique)\nmean(df$deces1an[df$trt == 1])\n\n\nVoir le résultat\n\n[1] -0.01177278\n\n\n[1] 0.1462141",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Standardisation : effet de la greffe sur le décès à 1 an</span>"
+    ]
+  },
+  {
+    "objectID": "standardisation.html#avec-le-package-marginaleffects",
+    "href": "standardisation.html#avec-le-package-marginaleffects",
+    "title": "\n3  Standardisation : effet de la greffe sur le décès à 1 an\n",
+    "section": "\n3.6 Avec le package marginaleffects\n",
+    "text": "3.6 Avec le package marginaleffects\n\nLe package marginaleffects automatise ces calculs, et fournit en plus un intervalle de confiance (par la méthode delta). On estime un unique modèle incluant toutes les interactions entre le traitement et les variables d’ajustement : c’est équivalent aux deux modèles séparés de l’étape 1. Vous pouvez directement exécuter le code ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nVérifiez que vous retrouvez les estimations obtenues “à la main”. La différence de risques est-elle statistiquement significative ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseLes estimations ponctuelles sont identiques à celles obtenues à la main (l’exponentielle du log(RR) redonne le RR marginal). L’intervalle de confiance à 95 % de la différence de risques contient 0 : la différence n’est pas statistiquement significative au seuil de 5 %. Pour un critère de jugement aussi peu fréquent, l’effectif est limité.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite (BONUS), appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Standardisation : effet de la greffe sur le décès à 1 an</span>"
+    ]
+  },
+  {
+    "objectID": "bonus.html",
+    "href": "bonus.html",
+    "title": "\n4  BONUS (facultatif, à faire chez vous)\n",
+    "section": "",
+    "text": "4.1 Intervalle de confiance par bootstrap\nCette partie est facultative. Elle présente deux prolongements : l’estimation de la variance par bootstrap, et la standardisation pour un critère de jugement censuré.\nDans la partie précédente, le package marginaleffects a fourni un intervalle de confiance par la méthode delta. Une alternative générale, utilisable quelle que soit la méthode, est le bootstrap.\nPrincipe général de la méthode de ré-échantillonnage bootstrap\nExécutez le code ci-dessous. La fonction fct réalise toutes les étapes de la standardisation, et la fonction boot du package boot l’applique à une série d’échantillons bootstrap.\nComparez cet intervalle de confiance à celui obtenu avec marginaleffects.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>BONUS (facultatif, à faire chez vous)</span>"
+    ]
+  },
+  {
+    "objectID": "bonus.html#intervalle-de-confiance-par-bootstrap",
+    "href": "bonus.html#intervalle-de-confiance-par-bootstrap",
+    "title": "\n4  BONUS (facultatif, à faire chez vous)\n",
+    "section": "",
+    "text": "Obtenir une estimation \\(\\hat{\\theta}_0\\) du paramètre d’intérêt \\(\\theta\\) (ici, la différence de risques marginale à 1 an).\nTirer un échantillon bootstrap : si l’échantillon d’origine contient \\(n\\) individus, on tire avec remise \\(n\\) individus de l’échantillon d’origine.\nObtenir une estimation \\(\\hat{\\theta}^{\\star}\\) du paramètre d’intérêt dans l’échantillon bootstrap, en répétant toutes les étapes de l’analyse (y compris l’estimation des modèles).\nRépéter les étapes 1) et 2) \\(R\\) fois (au moins 200 fois, mais 500 ou 1000, c’est mieux).\nLa variance des \\(R\\) estimations \\(\\hat{\\theta}^{\\star}\\) est une estimation de la variance de \\(\\hat{\\theta}_0\\).\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>BONUS (facultatif, à faire chez vous)</span>"
+    ]
+  },
+  {
+    "objectID": "bonus.html#standardisation-avec-un-critère-de-jugement-censuré",
+    "href": "bonus.html#standardisation-avec-un-critère-de-jugement-censuré",
+    "title": "\n4  BONUS (facultatif, à faire chez vous)\n",
+    "section": "\n4.2 Standardisation avec un critère de jugement censuré",
+    "text": "4.2 Standardisation avec un critère de jugement censuré\nLa base de données contient aussi le délai de suivi (time) et l’état aux dernières nouvelles (status), avec un suivi pouvant aller jusqu’à 15 ans. Les données de survie sont censurées : on ne peut plus simplement moyenner des probabilités de décès observées à un temps donné. Le principe de la standardisation reste pourtant le même : on remplace le modèle logistique par un modèle de Cox, et on moyenne les courbes de survie prédites.\n\n4.2.1 Modèle de Cox\nEstimez un modèle de Cox incluant le traitement et les cinq variables d’ajustement. Stockez le résultat dans un objet cox.adj.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !library(survival)\ncox.adj &lt;- coxph(Surv(time, status) ~ trt + age + sexe.f + tabac.f + alcool.f + logbili,\n                 data = df)\nsummary(cox.adj)\n\n\nVoir le résultat\n\nCall:\ncoxph(formula = Surv(time, status) ~ trt + age + sexe.f + tabac.f + \n    alcool.f + logbili, data = df)\n\n  n= 1913, number of events= 830 \n\n                   coef exp(coef) se(coef)      z Pr(&gt;|z|)    \ntrt            -0.24823   0.78018  0.08851 -2.805 0.005038 ** \nage             0.09190   1.09625  0.00533 17.241  &lt; 2e-16 ***\nsexe.fFemme    -0.39512   0.67360  0.06972 -5.667 1.45e-08 ***\ntabac.fFumeur   0.52992   1.69880  0.07406  7.155 8.34e-13 ***\nalcool.fModere  0.28125   1.32478  0.08227  3.419 0.000629 ***\nalcool.fTrop    0.62837   1.87455  0.10090  6.228 4.74e-10 ***\nlogbili         0.55698   1.74539  0.03120 17.851  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n               exp(coef) exp(-coef) lower .95 upper .95\ntrt               0.7802     1.2818    0.6559    0.9280\nage               1.0963     0.9122    1.0849    1.1078\nsexe.fFemme       0.6736     1.4846    0.5876    0.7722\ntabac.fFumeur     1.6988     0.5887    1.4693    1.9642\nalcool.fModere    1.3248     0.7548    1.1275    1.5566\nalcool.fTrop      1.8746     0.5335    1.5382    2.2845\nlogbili           1.7454     0.5729    1.6419    1.8555\n\nConcordance= 0.746  (se = 0.009 )\nLikelihood ratio test= 666.3  on 7 df,   p=&lt;2e-16\nWald test            = 598.4  on 7 df,   p=&lt;2e-16\nScore (logrank) test = 605.5  on 7 df,   p=&lt;2e-16\n\n\n\n4.2.2 Courbes de survie standardisées (ATE)\nCréez deux copies de df, l’une où tout le monde est traité (df.1, avec trt = 1), l’autre où personne ne l’est (df.0, avec trt = 0). Prédisez ensuite la courbe de survie de chaque individu dans chaque situation avec survfit(cox.adj, newdata = ..., censor = FALSE), puis moyennez ces courbes à chaque temps (fonction rowMeans appliquée à l’élément $surv du résultat). Tracez les deux courbes standardisées.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !df.1 &lt;- df\ndf.1$trt &lt;- 1\ndf.0 &lt;- df\ndf.0$trt &lt;- 0\nsurv.1 &lt;- survfit(cox.adj, newdata = df.1, censor = FALSE)\nsurv.0 &lt;- survfit(cox.adj, newdata = df.0, censor = FALSE)\n## surv.1$surv : une ligne par temps d'évènement, une colonne par individu\nsurvmean.1 &lt;- rowMeans(surv.1$surv)\nsurvmean.0 &lt;- rowMeans(surv.0$surv)\n\nplot(surv.1$time, survmean.1, type = \"s\", lwd = 2, col = 2, ylim = c(0, 1),\n     xlab = \"Temps (années)\", ylab = \"Probabilité de survie\")\nlines(surv.0$time, survmean.0, type = \"s\", lwd = 2, col = 1)\nlegend(\"bottomleft\", c(\"Greffe\", \"Pas de greffe\"), col = c(2, 1), lwd = 2, bty = \"n\")\n\n\nVoir le résultat\n\n\n\n\n\n\n\n\n4.2.3 Différence de survie à 10 ans\nEstimez les probabilités de survie standardisées à 10 ans dans les deux situations, ainsi que leur différence (ATE). Vous pouvez utiliser summary(surv.1, times = 10)$surv, qui contient la probabilité de survie à 10 ans de chaque individu.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !s1.t10 &lt;- mean(summary(surv.1, times = 10)$surv)\ns0.t10 &lt;- mean(summary(surv.0, times = 10)$surv)\ns1.t10\ns0.t10\ns1.t10 - s0.t10 # différence de survie à 10 ans (ATE)\n\n\nVoir le résultat\n\n[1] 0.500644\n\n\n[1] 0.4388304\n\n\n[1] 0.06181359\n\n\nComment obtiendriez-vous l’ATT ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseIl suffit de ne prédire (et moyenner) les courbes de survie que pour les individus effectivement traités : survfit(cox.adj, newdata = df.1[df$trt == 1, ], censor = FALSE), et de même avec df.0[df$trt == 1, ].\nNous retrouverons cette analyse de survie demain, dans le TP sur le score de propension.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>BONUS (facultatif, à faire chez vous)</span>"
+    ]
+  },
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusion",
+    "section": "",
+    "text": "Bravo, vous avez terminé ce TP consacré à la standardisation !\nÀ retenir :\n\nUn modèle de régression ajusté fournit un effet conditionnel ; la standardisation permet d’en déduire un effet marginal, de même nature que celui estimé dans un essai randomisé.\nL’algorithme est toujours le même : modéliser le critère de jugement selon l’exposition et les facteurs de confusion, prédire les devenirs potentiels de chaque individu, puis moyenner ces prédictions dans la population d’intérêt (tous les individus pour l’ATE, les traités pour l’ATT).\nLa validité du résultat repose sur les hypothèses fondamentales (échangeabilité conditionnelle, positivité, cohérence, absence d’interférence) et sur la bonne spécification du modèle du critère de jugement.\n\nDemain, nous estimerons les mêmes effets en modélisant non plus le critère de jugement, mais l’exposition : c’est le score de propension.\nLa base de données df.RData ainsi que le script R de correction de ce TP sont téléchargeables depuis la page d’accueil.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  }
+]
