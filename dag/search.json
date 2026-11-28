@@ -1,0 +1,102 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TD DAG – Exercice sur ordinateur",
+    "section": "",
+    "text": "Introduction\nCe site accompagne le dernier exercice du TD sur les diagrammes causaux (DAG), à faire sur ordinateur. Il n’y a rien à installer : R fonctionne directement dans votre navigateur, avec le package dagitty déjà disponible.\nL’exercice comporte deux parties :",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#en-ligne-ou-via-rstudio",
+    "href": "index.html#en-ligne-ou-via-rstudio",
+    "title": "TD DAG – Exercice sur ordinateur",
+    "section": "En ligne ou via Rstudio ?",
+    "text": "En ligne ou via Rstudio ?\nVous pouvez faire cet exercice depuis ces pages, avec les blocs de code interactifs, ou bien dans une session locale de Rstudio (il faudra alors installer le package dagitty avec install.packages(\"dagitty\")).\nSi vous préférez une interface de type Rstudio sans rien installer, vous pouvez aussi utiliser la version Rstudio en ligne : R y fonctionne directement dans votre navigateur, avec un éditeur de scripts, une console, l’environnement et les graphiques. Un script par partie y est déjà préparé, avec les consignes en commentaires. Gardez cette page ouverte dans un autre onglet pour lire les explications.\nOuvrir la version Rstudio en ligne Version Rstudio complète (R et packages inclus)\nLa version complète est plus longue à charger la première fois, mais ne dépend d’aucun autre site : utilisez-la si la version en ligne ne se charge pas.\nVoici ci-dessous un bloc de code interactif :\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nTapez la commande 2+2 ci-dessus. Pour exécuter le code, deux solutions :\n\nCliquer sur  (cela exécutera l’ensemble du code contenu dans le bloc de code interactif)\nUtiliser le raccourci clavier “Ctrl+Enter” (comme dans Rstudio, ce raccourci exécute le code ligne après ligne quand rien n’est sélectionné en surbrillance, ou alors le code que vous avez préalablement sélectionné en surbrillance avec votre souris).",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#solutions",
+    "href": "index.html#solutions",
+    "title": "TD DAG – Exercice sur ordinateur",
+    "section": "Solutions",
+    "text": "Solutions\nA chaque étape, un code de solution est proposé : pour le voir, cliquez sur “Montrez moi comment faire !”, puis sur “Voir le résultat” pour afficher ce que produit ce code. Essayez d’abord par vous-même !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !\n\n⬇ Télécharger la version PDF (avec les corrections) ⬇ Télécharger le script R de correction",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "dagitty.html",
+    "href": "dagitty.html",
+    "title": "\n1  DAGitty : vérifier l’exercice 4\n",
+    "section": "",
+    "text": "1.1 Coder le DAG\nLe package dagitty permet de coder un DAG, de le représenter, et d’appliquer automatiquement les règles de la d-séparation et le critère backdoor. Nous allons l’utiliser pour vérifier vos réponses à l’exercice 4 du TD, dont le DAG est rappelé ci-dessous (\\(U\\) n’est pas mesuré).\nUn DAG se code avec la fonction dagitty, qui prend en argument une chaîne de caractères décrivant les flèches. Par exemple, le DAG \\(L \\rightarrow A \\rightarrow Y\\), \\(L \\rightarrow Y\\), avec \\(L\\) non mesuré, s’écrit :\nL’écriture L -&gt; {A Y} est un raccourci pour les deux flèches L -&gt; A et L -&gt; Y.\nCodez le DAG de l’exercice 4 et stockez-le dans un objet g. Déclarez \\(U\\) comme non mesuré.\nMontrez moi comment faire !library(dagitty)\ng &lt;- dagitty(\"dag {\n  U [latent]\n  E -&gt; {A C}\n  F -&gt; {C Y}\n  C -&gt; {A Y}\n  U -&gt; {A G}\n  G -&gt; Y\n  A -&gt; {D H}\n  D -&gt; Y\n  Y -&gt; H\n  B -&gt; Y\n}\")\ng\nPour représenter le DAG, il faut donner la position des variables. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé g).\nComparez la figure obtenue avec le DAG de l’énoncé : si une flèche manque ou est en trop, corrigez votre code.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>DAGitty : vérifier l'exercice 4</span>"
+    ]
+  },
+  {
+    "objectID": "dagitty.html#coder-le-dag",
+    "href": "dagitty.html#coder-le-dag",
+    "title": "\n1  DAGitty : vérifier l’exercice 4\n",
+    "section": "",
+    "text": "dagitty(\"dag {\n  L [latent]\n  L -&gt; A\n  L -&gt; Y\n  A -&gt; Y\n}\")\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nVoir le résultat\n\ndag {\nA\nB\nC\nD\nE\nF\nG\nH\nU [latent]\nY\nA -&gt; D\nA -&gt; H\nB -&gt; Y\nC -&gt; A\nC -&gt; Y\nD -&gt; Y\nE -&gt; A\nE -&gt; C\nF -&gt; C\nF -&gt; Y\nG -&gt; Y\nU -&gt; A\nU -&gt; G\nY -&gt; H\n}\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>DAGitty : vérifier l'exercice 4</span>"
+    ]
+  },
+  {
+    "objectID": "dagitty.html#les-chemins-entre-a-et-y-question-1",
+    "href": "dagitty.html#les-chemins-entre-a-et-y-question-1",
+    "title": "\n1  DAGitty : vérifier l’exercice 4\n",
+    "section": "\n1.2 Les chemins entre A et Y (question 1)",
+    "text": "1.2 Les chemins entre A et Y (question 1)\nLa fonction paths(g, from = \"A\", to = \"Y\") liste tous les chemins entre \\(A\\) et \\(Y\\), et indique pour chacun s’il est ouvert (TRUE) ou bloqué (FALSE).\nListez les chemins entre \\(A\\) et \\(Y\\) sans ajustement. Comparez avec votre réponse à la question 1 de l’exercice 4.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !paths(g, from = \"A\", to = \"Y\")\n\n\nVoir le résultat\n\n$paths\n[1] \"A -&gt; D -&gt; Y\"           \"A -&gt; H &lt;- Y\"           \"A &lt;- C -&gt; Y\"          \n[4] \"A &lt;- C &lt;- F -&gt; Y\"      \"A &lt;- E -&gt; C -&gt; Y\"      \"A &lt;- E -&gt; C &lt;- F -&gt; Y\"\n[7] \"A &lt;- U -&gt; G -&gt; Y\"     \n\n$open\n[1]  TRUE FALSE  TRUE  TRUE  TRUE FALSE  TRUE\n\n\nQuels chemins de cette liste ne sont pas des chemins backdoor ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponsepaths liste tous les chemins, y compris ceux qui ne commencent pas par une flèche entrant dans \\(A\\) :\n\n\nA -&gt; D -&gt; Y est un chemin causal (ouvert : c’est une partie de l’effet que l’on veut estimer).\n\nA -&gt; H &lt;- Y est bloqué par le collider \\(H\\).\n\nLes cinq autres sont les chemins backdoor de la question 1. Seul A &lt;- E -&gt; C &lt;- F -&gt; Y est bloqué (collider \\(C\\)).\nL’argument Z permet d’indiquer un ensemble d’ajustement : paths(g, \"A\", \"Y\", Z = c(\"C\", \"G\")) indique quels chemins restent ouverts quand on ajuste sur \\(C\\) et \\(G\\). Essayez !\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>DAGitty : vérifier l'exercice 4</span>"
+    ]
+  },
+  {
+    "objectID": "dagitty.html#vérifier-un-ensemble-dajustement-question-2",
+    "href": "dagitty.html#vérifier-un-ensemble-dajustement-question-2",
+    "title": "\n1  DAGitty : vérifier l’exercice 4\n",
+    "section": "\n1.3 Vérifier un ensemble d’ajustement (question 2)",
+    "text": "1.3 Vérifier un ensemble d’ajustement (question 2)\nLa fonction isAdjustmentSet(g, Z, exposure = \"A\", outcome = \"Y\") indique si l’ensemble Z satisfait le critère backdoor pour l’effet total de \\(A\\) sur \\(Y\\).\nVérifiez vos réponses à la question 2 pour les sept ensembles (a) à (g).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !ensembles &lt;- list(a = c(\"C\", \"G\"),\n                  b = c(\"C\", \"E\", \"G\"),\n                  c = c(\"B\", \"C\", \"F\", \"G\"),\n                  d = c(\"E\", \"F\", \"G\"),\n                  e = c(\"C\", \"D\", \"E\", \"G\"),\n                  f = c(\"C\", \"E\", \"G\", \"H\"),\n                  g = c(\"C\", \"E\", \"F\", \"G\"))\nsapply(ensembles, function(Z) isAdjustmentSet(g, Z, exposure = \"A\", outcome = \"Y\"))\n\n\nVoir le résultat\n\n    a     b     c     d     e     f     g \nFALSE  TRUE  TRUE FALSE FALSE FALSE  TRUE \n\n\nPour l’ensemble (a), quel chemin reste ouvert ? Utilisez la fonction paths pour le vérifier.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !p &lt;- paths(g, from = \"A\", to = \"Y\", Z = c(\"C\", \"G\"))\np$paths[p$open] # chemins ouverts quand on ajuste sur C et G\n\n\nVoir le résultat\n\n[1] \"A -&gt; D -&gt; Y\"           \"A &lt;- E -&gt; C &lt;- F -&gt; Y\"",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>DAGitty : vérifier l'exercice 4</span>"
+    ]
+  },
+  {
+    "objectID": "dagitty.html#les-ensembles-minimaux-questions-3-et-4",
+    "href": "dagitty.html#les-ensembles-minimaux-questions-3-et-4",
+    "title": "\n1  DAGitty : vérifier l’exercice 4\n",
+    "section": "\n1.4 Les ensembles minimaux (questions 3 et 4)",
+    "text": "1.4 Les ensembles minimaux (questions 3 et 4)\nLa fonction adjustmentSets(g, exposure = \"A\", outcome = \"Y\") donne les ensembles d’ajustement minimaux, parmi les variables mesurées. Avec l’option type = \"all\", elle donne tous les ensembles valides.\nVérifiez votre réponse à la question 3.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !adjustmentSets(g, exposure = \"A\", outcome = \"Y\")\n\n\nVoir le résultat\n\n{ C, F, G }\n{ C, E, G }\n\n\nQuestion 4 : déclarez maintenant \\(E\\) et \\(F\\) comme non mesurés (fonction latents), et cherchez à nouveau les ensembles minimaux. Qu’en concluez-vous ?\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !g2 &lt;- g\nlatents(g2) &lt;- c(\"U\", \"E\", \"F\")\nadjustmentSets(g2, exposure = \"A\", outcome = \"Y\") # aucun ensemble\n\n\nVoir le résultat(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseadjustmentSets ne renvoie rien : aucun ensemble de variables mesurées ne satisfait le critère backdoor. Il faut ajuster sur \\(C\\), mais cela ouvre le chemin \\(A \\leftarrow E \\rightarrow C \\leftarrow F \\rightarrow Y\\), qui ne peut plus être refermé. L’effet n’est pas identifiable par ajustement.\nAttention : dagitty applique mécaniquement les règles graphiques. Le résultat n’est valide que si le DAG est correct, et c’est à vous de le construire à partir des connaissances du domaine.\nBravo, vous avez terminé cette partie !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>DAGitty : vérifier l'exercice 4</span>"
+    ]
+  },
+  {
+    "objectID": "simulation.html",
+    "href": "simulation.html",
+    "title": "\n2  Simulation du biais M\n",
+    "section": "",
+    "text": "2.1 Les données simulées\nOn simule des données selon le DAG du biais M ci-dessous (\\(U_1\\) et \\(U_2\\) ne sont pas mesurés en pratique), avec un vrai effet de \\(A\\) sur \\(Y\\) égal à 1. Vous pouvez directement exécuter le code ci-dessous, qui code et représente ce DAG.\nD’après dagitty, faut-il ajuster sur \\(C\\) ? Utilisez les fonctions adjustmentSets et isAdjustmentSet (il faut avoir exécuté le bloc précédent).\nL’ensemble vide {} signifie qu’aucun ajustement n’est nécessaire : le seul chemin backdoor \\(A \\leftarrow U_1 \\rightarrow C \\leftarrow U_2 \\rightarrow Y\\) est bloqué par le collider \\(C\\). Ajuster sur \\(C\\) ouvrirait ce chemin.\nVous pouvez directement exécuter le code ci-dessous, qui simule les données selon ce DAG.\n(a) Calculez les corrélations entre \\(C\\) et \\(A\\), et entre \\(C\\) et \\(Y\\) (fonction cor). Un critère “statistique” conduirait-il à ajuster sur \\(C\\) ?\nMontrez moi comment faire !cor(C, A)\ncor(C, Y)\n(Réfléchissez… puis cliquez pour avoir la réponse)\n(b) Estimez l’effet de \\(A\\) sur \\(Y\\) avec les modèles lm(Y ~ A), lm(Y ~ A + C) et lm(Y ~ A + C + U1). Commentez.\nMontrez moi comment faire !coef(lm(Y ~ A))[\"A\"]\ncoef(lm(Y ~ A + C))[\"A\"]\ncoef(lm(Y ~ A + C + U1))[\"A\"]\n(Réfléchissez… puis cliquez pour avoir la réponse)\nBravo, vous avez terminé l’exercice !\nLa version PDF et le script R de correction sont téléchargeables depuis la page d’accueil.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulation du biais M</span>"
+    ]
+  },
+  {
+    "objectID": "simulation.html#les-données-simulées",
+    "href": "simulation.html#les-données-simulées",
+    "title": "\n2  Simulation du biais M\n",
+    "section": "",
+    "text": "Please enable JavaScript to experience the dynamic code cell content on this page.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nVoir le résultat\n\n[1] 0.2401988\n\n\n[1] 0.5561423\n\n\n\nRéponse\\(C\\) est corrélé à \\(A\\) (\\(r \\approx\\) 0.24) et à \\(Y\\) (\\(r \\approx\\) 0.56). C’est une variable pré-exposition, associée à l’exposition et au critère de jugement : un critère “statistique” conduirait à ajuster sur \\(C\\).\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nVoir le résultat\n\n        A \n0.9910626 \n\n\n        A \n0.4029887 \n\n\n        A \n0.9839964 \n\n\n\nRéponse\n\nlm(Y ~ A) : estimation proche de 1, sans biais. Le seul chemin backdoor est bloqué par le collider \\(C\\).\n\nlm(Y ~ A + C) : estimation fortement biaisée. L’ajustement sur le collider \\(C\\) ouvre le chemin \\(A \\leftarrow U_1 \\rightarrow C \\leftarrow U_2 \\rightarrow Y\\).\n\nlm(Y ~ A + C + U1) : estimation à nouveau proche de 1. Le chemin ouvert par \\(C\\) est refermé par \\(U_1\\), mais \\(U_1\\) n’est pas mesuré en pratique.\n\nLe choix des variables d’ajustement doit reposer sur la structure causale (DAG), et non sur des critères statistiques. Dans la réalité, l’ampleur du biais M est le plus souvent faible : ici, les effets ont été choisis très forts pour le rendre visible.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulation du biais M</span>"
+    ]
+  }
+]
