@@ -2122,8 +2122,68 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
 <p>Pour les autres méthodes (appariement, stratification, autres poids), il suffit de modifier les deux dernières étapes de la fonction <code>fct</code>.</p>
 </section><section id="comparaison-avec-la-standardisation" class="level2" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="comparaison-avec-la-standardisation">
 <span class="header-section-number">7.2</span> Comparaison avec la standardisation</h2>
-<p>Dans le BONUS du TP d’hier, la standardisation à partir d’un modèle de Cox estimait l’ATE sous la forme d’une différence de survie à 10 ans. <em>Comparez cette estimation à celles obtenues aujourd’hui avec le score de propension.</em> Les deux approches estiment le même estimand (l’ATE), mais reposent sur des modèles différents : un modèle du critère de jugement pour la standardisation, un modèle de l’exposition pour le score de propension.</p>
-
+<p>Dans le BONUS du TP d’hier, la standardisation à partir d’un modèle de Cox estimait l’ATE sous la forme d’une différence de survie à 10 ans. <em>Comparez cette estimation à celles obtenues aujourd’hui avec le score de propension.</em> Les deux approches peuvent estimer les mêmes estimands (ATE, ATT), mais reposent sur des modèles différents : un modèle du critère de jugement pour la standardisation, un modèle de l’exposition pour le score de propension.</p>
+<p>(Réfléchissez… puis cliquez pour voir la comparaison)</p>
+<details><summary>Voir la comparaison</summary><div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 44%">
+<col style="width: 43%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Estimand</th>
+<th style="text-align: left;">Méthode</th>
+<th style="text-align: center;">Différence de survie à 10 ans</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ATE</td>
+<td style="text-align: left;">Standardisation (modèle de Cox)</td>
+<td style="text-align: center;">0.062</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ATE</td>
+<td style="text-align: left;">Stratification sur le score</td>
+<td style="text-align: center;">0.063</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ATE</td>
+<td style="text-align: left;">Pondération (poids ATE)</td>
+<td style="text-align: center;">0.074</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ATT</td>
+<td style="text-align: left;">Standardisation (modèle de Cox)</td>
+<td style="text-align: center;">0.063</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ATT</td>
+<td style="text-align: left;">Appariement sur le score</td>
+<td style="text-align: center;">0.094</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ATT</td>
+<td style="text-align: left;">Pondération (poids ATT)</td>
+<td style="text-align: center;">0.076</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Toutes les méthodes concluent à un bénéfice de la greffe, de l’ordre de 6 à 9 points de survie à 10 ans. Les différences entre méthodes restent faibles au regard de la précision des estimations : l’intervalle de confiance bootstrap de la pondération ATE (calculé ci-dessus) s’étend sur environ ±7 points.</p>
+<p>Ces estimations ne sont pas identiques pour plusieurs raisons :</p>
+<ul>
+<li>
+<strong>elles reposent sur des modèles différents</strong> : un modèle de Cox du critère de jugement (avec ses hypothèses : risques proportionnels, même hazard ratio du traitement pour tous, forme des relations avec les covariables) pour la standardisation, un modèle logistique de l’exposition pour le score de propension. Si les deux modèles étaient correctement spécifiés, les deux approches estimeraient le même effet.</li>
+<li>
+<strong>la stratification</strong> sur 5 strates laisse un peu de confusion résiduelle au sein des strates.</li>
+<li>
+<strong>l’appariement</strong> n’utilise que 766 individus (les non traités non appariés sont écartés) : son estimation est plus variable.</li>
+</ul>
+<p>Avec le même estimand, des méthodes qui reposent sur des hypothèses différentes et qui donnent des résultats proches renforcent la confiance dans les conclusions. Des résultats très différents inciteraient à examiner les modèles (spécification, équilibre, positivité).</p>
+</details>
 
 </section></main><!-- /main --><script>
 
