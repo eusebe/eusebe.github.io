@@ -1,0 +1,402 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TP – Score de propension",
+    "section": "",
+    "text": "Introduction\nBienvenue dans ce TP consacré aux méthodes basées sur le score de propension ! Vous allez appliquer pas à pas les étapes vues en cours : estimation du score de propension, utilisation du score (stratification, appariement, pondération), vérification de l’équilibre, puis estimation de l’effet causal marginal du traitement. Vous comparerez aussi plusieurs types de pondération (ATE, ATT, ATC, matching weights et overlap weights).\nLe jeu de données est le même que celui du TP d’hier sur la standardisation, mais le critère de jugement est cette fois la survie globale (critère censuré).",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#en-ligne-ou-via-rstudio",
+    "href": "index.html#en-ligne-ou-via-rstudio",
+    "title": "TP – Score de propension",
+    "section": "En ligne ou via Rstudio ?",
+    "text": "En ligne ou via Rstudio ?\nVous pouvez suivre ce TP en ligne depuis cette page en utilisant les blocs de code interactifs mis à disposition tout au long du TP, ou bien utiliser une session locale de Rstudio. Si vous préférez utiliser Rstudio, il faudra télécharger la base de données df.RData (via les liens en bas de cette page), et la charger avec la commande suivante :\n\n## Chargement de la base de données\n## Attention de modifier le chemin vers le dossier de téléchargement !\nload(\"chemin/vers/df.RData\")\n\nSi vous préférez une interface de type Rstudio sans rien installer, vous pouvez aussi utiliser la version Rstudio en ligne du TP : R y fonctionne directement dans votre navigateur, avec un éditeur de scripts, une console, l’environnement et les graphiques. Un script par partie du TP y est déjà préparé, avec les consignes en commentaires, et la base df.RData est déjà dans le dossier de travail. Gardez cette page ouverte dans un autre onglet pour lire les explications.\nOuvrir la version Rstudio en ligne Version Rstudio complète (R et packages inclus)\nLa version complète est plus longue à charger la première fois, mais ne dépend d’aucun autre site : utilisez-la si la version en ligne ne se charge pas.\nSi vous faites ce TP en ligne, voici ci-dessous un bloc de code interactif :\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nTapez la commande 2+2 ci-dessus. Pour exécuter le code, deux solutions :\n\nCliquer sur  (cela exécutera l’ensemble du code contenu dans le bloc de code interactif)\nUtiliser le raccourci clavier “Ctrl+Enter” (comme dans Rstudio, ce raccourci exécute le code ligne après ligne quand rien n’est sélectionné en surbrillance, ou alors le code que vous avez préalablement sélectionné en surbrillance avec votre souris).",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#solutions",
+    "href": "index.html#solutions",
+    "title": "TP – Score de propension",
+    "section": "Solutions",
+    "text": "Solutions\nCe TP peut être réalisé de manière autonome et à votre rythme (vous pourrez le terminer chez vous si la séance a été trop courte). A chaque étape, un code de solution est proposé : pour le voir, il suffit de cliquer sur “Montrez moi comment faire !”, puis sur “Voir le résultat” pour afficher ce que produit ce code. Il est possible de démasquer l’ensemble du code de solution d’une page en cliquant sur “&lt;/&gt; Code” puis “Montrer tout le code”. \nCe bouton est disponible en haut de chaque page web, à droite du titre. Ne restez pas bloqué trop longtemps, et consultez rapidement ces solutions : le but du TP est de comprendre le fonctionnement des méthodes et d’en voir un exemple d’application. Lisez attentivement les tâches à réaliser (écrites en italique), inspectez les variables créées par le code de solution, et lisez les commentaires.\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !\n\n⬇ Télécharger la version PDF du TP (avec les corrections) ⬇ Télécharger les données df.RData ⬇ Télécharger le script R de correction",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "donnees.html",
+    "href": "donnees.html",
+    "title": "\n1  Les données et le déséquilibre initial\n",
+    "section": "",
+    "text": "1.1 Présentation\nCe TP utilise le même jeu de données simulées que le TP d’hier sur la standardisation (fichier df.RData, 2000 individus). Le contexte (imaginaire) est le suivant :\nLes variables de la base de données sont listées dans le tableau ci-dessous.\nLes variables catégorielles sont présentes sous deux formes : numérique, et recodée en factor (nom se terminant par .f).\nVous pouvez supposer que les relations entre les variables sont représentées dans le DAG ci-dessous :",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données et le déséquilibre initial</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#présentation",
+    "href": "donnees.html#présentation",
+    "title": "\n1  Les données et le déséquilibre initial\n",
+    "section": "",
+    "text": "Patients atteints d’une pathologie hépatique, hospitalisés pour une encéphalopathie\nTraitement d’intérêt : greffe fécale\nÉtude de cohorte ayant inclus prospectivement 2000 patients\nObjectif principal : évaluer l’efficacité de la greffe fécale pour le traitement de l’encéphalopathie hépatique\nCritère de jugement principal : survie globale (critère de jugement censuré, suivi jusqu’à 15 ans)\n\n\n\n\n\n\n\n\n\nVariable\nLabel\nUnité/codage\n\n\n\nid\nNuméro d’identification\n\n\n\nage\nÂge\nAnnée\n\n\n\nsexe, sexe.f\n\nSexe\n\n0 : Homme, 1 : Femme\n\n\n\ntabac, tabac.f\n\nTabac\n\n0 : Non fumeur, 1 : Fumeur\n\n\n\nalcool, alcool.f\n\nAlcool\n\n0 : Jamais, 1 : Modéré, 2 : Trop\n\n\nlogbili\nBilirubine (transformation log)\n\\(\\mu mol/l\\)\n\n\n\nvih, vih.f\n\nVIH\n\n0 : Non, 1 : Oui\n\n\n\ntrt, trt.f\n\nTraitement d’intérêt (greffe fécale)\n\n0 : Non, 1 : Oui\n\n\nstatus\nÉtat aux dernières nouvelles\n\n0 : Vivant, 1 : Décédé\n\n\ntime\nDélai de suivi\nAnnée\n\n\ndeces1an\nDécès dans l’année suivant l’inclusion (critère du TP d’hier, non utilisé ici)\n\n0 : Non, 1 : Oui",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données et le déséquilibre initial</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#chargement-des-données",
+    "href": "donnees.html#chargement-des-données",
+    "title": "\n1  Les données et le déséquilibre initial\n",
+    "section": "\n1.2 Chargement des données",
+    "text": "1.2 Chargement des données\nChargez la base de données, puis excluez les individus VIH+ et supprimez les colonnes vih et vih.f. Vous n’avez rien à modifier dans le bloc de code interactif ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nPourquoi a-t-on exclu les individus VIH+ ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseAucun patient VIH+ n’a reçu de greffe fécale (contre-indication probable) : il existe un écart à l’hypothèse de positivité. On ne peut pas estimer l’effet de la greffe chez ces patients, et on les exclut donc de l’analyse (comme dans le TP d’hier).",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données et le déséquilibre initial</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#survie-globale",
+    "href": "donnees.html#survie-globale",
+    "title": "\n1  Les données et le déséquilibre initial\n",
+    "section": "\n1.3 Survie globale",
+    "text": "1.3 Survie globale\nEstimez la survie globale de l’ensemble des individus avec l’estimateur de Kaplan-Meier (fonction survfit du package survival), puis la survie globale selon le groupe de traitement (variable trt). Affichez les probabilités de survie à 5 et 10 ans (fonction summary avec l’option times), et tracez les courbes de Kaplan-Meier. Stockez les deux estimations dans des objets km et km.trt.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !library(survival)\nkm &lt;- survfit(Surv(time, status) ~ 1, data = df)\nsummary(km, times = c(5, 10))\nkm.trt &lt;- survfit(Surv(time, status) ~ trt, data = df)\nsummary(km.trt, times = c(5, 10))\nplot(km.trt, col = 1:2, xlab = \"Temps (années)\", ylab = \"Probabilité de survie\")\nlegend(\"topright\", legend = c(\"Non greffé\", \"Greffé\"), col = 1:2, lty = 1)\n\n\nVoir le résultat\n\nCall: survfit(formula = Surv(time, status) ~ 1, data = df)\n\n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    5    789     621    0.630  0.0121        0.607        0.654\n   10    260     175    0.446  0.0149        0.417        0.476\n\n\nCall: survfit(formula = Surv(time, status) ~ trt, data = df)\n\n                trt=0 \n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    5    632     497    0.629  0.0135        0.603        0.656\n   10    207     142    0.441  0.0168        0.409        0.475\n\n                trt=1 \n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    5    157     124    0.634  0.0268        0.583        0.688\n   10     53      33    0.464  0.0329        0.403        0.533\n\n\n\n\n\n\n\n\nSans ajustement, la survie paraît peu différente entre les deux groupes. Mais les deux groupes sont-ils comparables ?",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données et le déséquilibre initial</span>"
+    ]
+  },
+  {
+    "objectID": "donnees.html#équilibre-initial-entre-les-groupes",
+    "href": "donnees.html#équilibre-initial-entre-les-groupes",
+    "title": "\n1  Les données et le déséquilibre initial\n",
+    "section": "\n1.4 Équilibre initial entre les groupes",
+    "text": "1.4 Équilibre initial entre les groupes\n\n1.4.1 Tableau descriptif\nVous pouvez directement exécuter le code ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n\n\n\n\nCharacteristic\n\nNon expose\nN = 1,5301\n\n\nExpose\nN = 3831\n\n\n\n\nage\n60 (7)\n60 (7)\n\n\nsexe.f\n\n\n\n\n    Homme\n687 (45%)\n167 (44%)\n\n\n    Femme\n843 (55%)\n216 (56%)\n\n\ntabac.f\n\n\n\n\n    Non fumeur\n611 (40%)\n139 (36%)\n\n\n    Fumeur\n919 (60%)\n244 (64%)\n\n\nalcool.f\n\n\n\n\n    Jamais\n457 (30%)\n143 (37%)\n\n\n    Modere\n765 (50%)\n180 (47%)\n\n\n    Trop\n308 (20%)\n60 (16%)\n\n\nlogbili\n3.30 (1.53)\n3.85 (1.44)\n\n\n\n\n1 Mean (SD); n (%)\n\n\n\n\n\n\n1.4.2 Différences standardisées\nComme vu en cours, on ne compare pas les groupes avec des tests statistiques, mais avec des différences standardisées. Pour une variable continue : \\[d = \\frac{m_1 - m_0}{\\sqrt{\\frac{s^2_1+s^2_0}{2}}}\\] où \\(m_k\\) et \\(s^2_k\\) sont la moyenne et la variance dans le groupe de traitement \\(k\\).\nCalculez la différence standardisée pour l’âge.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !m1 &lt;- mean(df$age[df$trt == 1]) # moyenne chez les traités\nm0 &lt;- mean(df$age[df$trt == 0]) # moyenne chez les non traités\nv1 &lt;- var(df$age[df$trt == 1])  # variance chez les traités\nv0 &lt;- var(df$age[df$trt == 0])  # variance chez les non traités\n(m1 - m0) / sqrt((v1 + v0) / 2)\n\n\nVoir le résultat\n\n[1] -0.008478875\n\n\nLe calcul doit être réalisé pour chaque caractéristique. La fonction bal.tab du package cobalt le fait pour toutes les variables à la fois, et la fonction love.plot les représente graphiquement. Vous pouvez directement exécuter le code ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nNote: `s.d.denom` not specified; assuming \"pooled\".\n\n\nBalance Measures\n                   Type Diff.Un\nage             Contin. -0.0085\nsexe.f_Femme     Binary  0.0262\ntabac.f_Fumeur   Binary  0.0750\nalcool.f_Jamais  Binary  0.1586\nalcool.f_Modere  Binary -0.0601\nalcool.f_Trop    Binary -0.1167\nlogbili         Contin.  0.3699\n\nSample sizes\n    Control Treated\nAll    1530     383\n\n\n\n\n\n\n\n\nLe premier argument est une formule : à gauche l’exposition, à droite les variables à comparer. Pour les variables catégorielles, l’option binary = \"std\" demande des différences de proportions standardisées.\nLe déséquilibre peut aussi s’examiner sur toute la distribution d’une variable, et pas seulement sur sa moyenne :\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nQuelles variables sont déséquilibrées ? Lesquelles faudra-t-il inclure dans le modèle de propension ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseLa bilirubine et l’alcool sont nettement déséquilibrés (différences standardisées supérieures à 10 %), le tabac plus modérément. D’après le DAG, ces trois variables sont des facteurs de confusion : il faut les inclure dans le modèle de propension, même le tabac (une différence standardisée inférieure à 10 % ne signifie pas absence de confusion). L’âge et le sexe sont équilibrés, mais ce sont des facteurs pronostiques : les inclure améliore la précision de l’estimation de l’effet du traitement. On inclut donc les cinq variables.\nRappel : on ne choisit pas les variables du modèle de propension parce qu’elles prédisent bien l’exposition, mais d’après les connaissances a priori (DAG) : facteurs de confusion et facteurs pronostiques, mais pas de variable instrumentale ni de variable mesurée après l’exposition.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Les données et le déséquilibre initial</span>"
+    ]
+  },
+  {
+    "objectID": "score.html",
+    "href": "score.html",
+    "title": "\n2  Estimation du score de propension\n",
+    "section": "",
+    "text": "2.1 Note sur la session R\nSi vous réalisez ce TP depuis cette page web, la base de données df est déjà chargée, et les individus VIH+ en sont déjà exclus. Les autres objets que vous avez éventuellement créés dans la partie précédente ne sont pas disponibles (chaque page dispose de sa propre session R).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Estimation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "score.html#objectif",
+    "href": "score.html#objectif",
+    "title": "\n2  Estimation du score de propension\n",
+    "section": "\n2.2 Objectif",
+    "text": "2.2 Objectif\nL’objectif de ce TP est d’estimer l’effet marginal de la greffe fécale sur la survie globale, en utilisant le score de propension :\n\ndans l’ensemble de la population (ATE), en comparant les courbes de survie \\(S^{a=1}(t) = P(T^{a=1} &gt; t)\\) et \\(S^{a=0}(t) = P(T^{a=0} &gt; t)\\), où \\(T^{a}\\) est le délai de survie potentiel sous le traitement \\(a\\) ;\nchez les individus effectivement traités (ATT), en comparant \\(S^{a=1}(t | A = 1)\\) et \\(S^{a=0}(t | A = 1)\\).\n\nNous comparerons ces courbes à 10 ans (différence de survie à 10 ans).\nLa première étape est d’estimer le score de propension \\(e = Pr(A = 1 | L)\\) de chaque individu.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Estimation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "score.html#modèle-de-propension",
+    "href": "score.html#modèle-de-propension",
+    "title": "\n2  Estimation du score de propension\n",
+    "section": "\n2.3 Modèle de propension",
+    "text": "2.3 Modèle de propension\nL’exposition \\(A\\) est binaire : on peut estimer le modèle de propension par une régression logistique (fonction glm).\nEstimez le modèle de propension, avec la greffe (trt) comme variable à expliquer, et l’âge, le sexe, le tabac, l’alcool et la bilirubine comme variables explicatives. Stockez ce modèle dans un objet mod.trt.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !mod.trt &lt;- glm(trt ~ age + sexe.f + tabac.f + alcool.f + logbili,\n               data = df, family = binomial)\nsummary(mod.trt)\n\n\nVoir le résultat\n\n\nCall:\nglm(formula = trt ~ age + sexe.f + tabac.f + alcool.f + logbili, \n    family = binomial, data = df)\n\nCoefficients:\n                Estimate Std. Error z value Pr(&gt;|z|)    \n(Intercept)    -2.066345   0.535255  -3.860 0.000113 ***\nage            -0.001674   0.008206  -0.204 0.838327    \nsexe.fFemme     0.052243   0.116730   0.448 0.654474    \ntabac.fFumeur   0.160852   0.120221   1.338 0.180908    \nalcool.fModere -0.292117   0.128182  -2.279 0.022671 *  \nalcool.fTrop   -0.430817   0.172553  -2.497 0.012535 *  \nlogbili         0.243876   0.039351   6.197 5.74e-10 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 1915.6  on 1912  degrees of freedom\nResidual deviance: 1864.9  on 1906  degrees of freedom\nAIC: 1878.9\n\nNumber of Fisher Scoring iterations: 4",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Estimation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "score.html#score-de-propension",
+    "href": "score.html#score-de-propension",
+    "title": "\n2  Estimation du score de propension\n",
+    "section": "\n2.4 Score de propension",
+    "text": "2.4 Score de propension\nLancez, sans la modifier, la commande predict(mod.trt)[1:5] dans le bloc de code interactif ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nS’agit-il du score de propension estimé ?\n\nOui, puisque ces prédictions sont directement issues du modèle de propension.Non, car les valeurs produites ne sont pas des probabilités comprises entre 0 et 1.42\n\nLisez l’aide de la fonction ?predict.glm, en particulier les explications sur l’argument type. Relancez la commande predict(mod.trt, type = ...) en remplaçant ... par l’option produisant le score de propension estimé. Stockez le résultat dans une nouvelle colonne score de la dataframe df.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !df$score &lt;- predict(mod.trt, type = \"response\") # probabilité d'être traité\n## predict(mod.trt) (type = \"link\" par défaut) donne le logit du score\nsummary(df$score)\n\n\nVoir le résultat\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n0.05764 0.15257 0.19478 0.20021 0.24071 0.46649",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Estimation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "score.html#distribution-du-score-de-propension",
+    "href": "score.html#distribution-du-score-de-propension",
+    "title": "\n2  Estimation du score de propension\n",
+    "section": "\n2.5 Distribution du score de propension",
+    "text": "2.5 Distribution du score de propension\nAvant d’utiliser le score, examinons sa distribution dans chacun des deux groupes. Le package cobalt fournit la fonction bal.plot. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé la variable score).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n\nQue pensez-vous de ces distributions ? Que pouvez-vous en conclure sur l’hypothèse de positivité ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponse\nLes distributions du score de propension des traités et des non traités ne sont pas superposables : les traités ont en moyenne un score plus élevé (c’est le déséquilibre que l’on va corriger).\nEn revanche, les deux distributions se recouvrent largement : pour presque toutes les valeurs du score observées chez les traités, il existe des non traités ayant un score proche, et réciproquement. Il n’y a pas d’écart flagrant à l’hypothèse de positivité (après exclusion des patients VIH+).\nAucun individu n’a un score proche de 0 ou de 1 : il n’y aura pas de poids extrêmes.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Estimation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "utilisation.html",
+    "href": "utilisation.html",
+    "title": "\n3  Utilisation du score de propension\n",
+    "section": "",
+    "text": "3.1 Note sur la session R\nSi vous réalisez ce TP depuis cette page web, la base de données df (sans les individus VIH+), le modèle de propension mod.trt et le score de propension (colonne score de df) sont déjà disponibles dans la session.\nDans cette partie, nous allons utiliser le score de propension pour rétablir l’équilibre entre les deux groupes, avec trois méthodes : la stratification, l’appariement et la pondération. Pour chacune, nous vérifierons l’équilibre obtenu. L’estimation de l’effet du traitement sera faite dans la partie suivante.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Utilisation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "utilisation.html#stratification",
+    "href": "utilisation.html#stratification",
+    "title": "\n3  Utilisation du score de propension\n",
+    "section": "\n3.2 Stratification",
+    "text": "3.2 Stratification\nLa stratification partitionne les individus selon leur score de propension estimé, le plus souvent selon les quintiles du score. Au sein de chaque strate, les individus ont un score proche, et donc (par la propriété équilibrante du score) des caractéristiques initiales proches.\nCréez une nouvelle variable score.quint dans df, qui partitionne les individus en 5 groupes selon les quintiles du score de propension. Vous pouvez utiliser la fonction cut(x = ..., breaks = ..., include.lowest = TRUE), et la fonction quantile(x, probs = seq(0, 1, 0.2)) pour obtenir les seuils.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !df$score.quint &lt;- cut(x = df$score,\n                      breaks = quantile(df$score, probs = seq(0, 1, 0.2)),\n                      include.lowest = TRUE)\ntable(df$score.quint, df$trt) # effectifs par strate et par groupe\n\n\nVoir le résultat\n\n                \n                   0   1\n  [0.0576,0.143] 340  43\n  (0.143,0.177]  326  56\n  (0.177,0.209]  304  79\n  (0.209,0.253]  282 100\n  (0.253,0.466]  278 105\n\n\nExaminons l’équilibre dans chaque strate. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé la variable score.quint).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n\nLes déséquilibres ont été largement réduits en moyenne, mais pas toujours suffisamment dans chaque strate (confusion résiduelle possible au sein des strates).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Utilisation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "utilisation.html#appariement",
+    "href": "utilisation.html#appariement",
+    "title": "\n3  Utilisation du score de propension\n",
+    "section": "\n3.3 Appariement",
+    "text": "3.3 Appariement\nL’appariement associe à chaque individu traité un individu non traité ayant un score de propension proche. Nous allons utiliser le package MatchIt pour l’algorithme le plus utilisé dans la littérature : appariement 1:1 greedy, sans remise, sur le logit du score de propension, avec un caliper de 0,2 écart-type. Vous pouvez directement exécuter le code ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n              Control Treated\nAll (ESS)        1530     383\nAll              1530     383\nMatched (ESS)     383     383\nMatched           383     383\nUnmatched        1147       0\nDiscarded           0       0\n\n\nCombien d’individus traités n’ont pas été appariés ? Quelle population l’échantillon apparié représente-t-il ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseLe tableau summary(m.out)$nn donne, pour chaque groupe, le nombre d’individus appariés (Matched) et non appariés (Unmatched). Ici, tous les individus traités ont trouvé un non traité suffisamment proche (dans le caliper), et les non traités restants ne sont pas utilisés. L’échantillon apparié est construit autour des individus traités : l’appariement 1:1 sans remise estime donc l’ATT (si des traités n’avaient pas pu être appariés, la population cible serait un peu différente de l’ensemble des traités).\nL’objet m.out peut être utilisé avec bal.tab et love.plot pour étudier l’équilibre après appariement :\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Utilisation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "utilisation.html#pondération",
+    "href": "utilisation.html#pondération",
+    "title": "\n3  Utilisation du score de propension\n",
+    "section": "\n3.4 Pondération",
+    "text": "3.4 Pondération\nLa pondération attribue à chaque individu un poids calculé à partir de son score de propension \\(e\\) :\n\npoids “ATE” : \\(w_{ATE} = 1/e\\) chez les traités, \\(1/(1-e)\\) chez les non traités\npoids “ATT” : \\(w_{ATT} = 1\\) chez les traités, \\(e/(1-e)\\) chez les non traités\n\nCalculez le poids ATE et le poids ATT de chaque individu. Stockez-les dans deux nouvelles colonnes wate et watt de df. Vous pouvez utiliser la fonction ifelse(condition, valeur si vrai, valeur si faux).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !df$wate &lt;- ifelse(df$trt == 1, 1 / df$score, 1 / (1 - df$score))\ndf$watt &lt;- ifelse(df$trt == 1, 1, df$score / (1 - df$score))\nsummary(df$wate)\nsummary(df$watt)\n\n\nVoir le résultat\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  1.061   1.189   1.262   1.996   1.436  13.769 \n\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n0.06116 0.18880 0.26234 0.40076 0.43598 1.00000 \n\n\nExaminons l’équilibre après pondération. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé les variables wate et watt).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nNote: `s.d.denom` not specified; assuming \"pooled\".\n\n\n\n\n\n\n\n\nL’équilibre est-il satisfaisant après pondération ? Quelle méthode donne le meilleur équilibre ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseAprès pondération (ATE comme ATT), toutes les différences standardisées sont inférieures à 10 % : l’équilibre est satisfaisant sur les variables mesurées et incluses dans le modèle de propension. Ici, la pondération et l’appariement donnent un très bon équilibre, la stratification un équilibre moins bon dans certaines strates. Rappelons que l’équilibre n’est obtenu que sur les variables mesurées : le score de propension ne résout pas le problème de la confusion non mesurée.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Utilisation du score de propension</span>"
+    ]
+  },
+  {
+    "objectID": "effet.html",
+    "href": "effet.html",
+    "title": "\n4  Estimation de l’effet de la greffe\n",
+    "section": "",
+    "text": "4.1 Note sur la session R\nSi vous réalisez ce TP depuis cette page web, les objets créés par le code de correction des parties précédentes sont disponibles dans la session : la base df (avec les colonnes score, score.quint, logitscore, wate et watt), le modèle de propension mod.trt, l’objet d’appariement m.out et la base appariée df.app.\nMaintenant que l’équilibre a été rétabli, l’analyse est simple : on compare directement la survie des traités et des non traités, au sein des strates, dans l’échantillon apparié, ou dans l’échantillon pondéré. La mesure d’association principale est la différence de survie à 10 ans (traités moins non traités).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Estimation de l'effet de la greffe</span>"
+    ]
+  },
+  {
+    "objectID": "effet.html#stratification",
+    "href": "effet.html#stratification",
+    "title": "\n4  Estimation de l’effet de la greffe\n",
+    "section": "\n4.2 Stratification",
+    "text": "4.2 Stratification\nOn estime la différence de survie à 10 ans dans chaque strate, puis on fait la moyenne de ces 5 différences, pondérée par l’effectif de chaque strate (estimation de l’ATE).\nPour chacune des 5 strates de score.quint, estimez les courbes de Kaplan-Meier selon le traitement, puis la différence de survie à 10 ans. Faites ensuite la moyenne pondérée de ces 5 différences (fonction weighted.mean). Vous pouvez utiliser une boucle for, ou la fonction sapply.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !strates &lt;- levels(df$score.quint)\ndiff.strat &lt;- sapply(strates, function(s) {\n  km.s &lt;- survfit(Surv(time, status) ~ trt, data = df[df$score.quint == s, ])\n  diff(summary(km.s, times = 10)$surv) # survie à 10 ans : traités - non traités\n})\ndiff.strat                                         # une différence par strate\nweighted.mean(diff.strat, w = table(df$score.quint)) # ATE\n\n\nVoir le résultat\n\n[0.0576,0.143]  (0.143,0.177]  (0.177,0.209]  (0.209,0.253]  (0.253,0.466] \n    0.13326974     0.04926562     0.01586707     0.03293580     0.08488721 \n\n\n[1] 0.06326824\n\n\n\n\n\n\n\n\nNote\n\n\n\nLes strates ont été définies sur les quintiles du score : elles ont donc le même effectif (à 1 individu près), et la moyenne simple donnerait le même résultat. Pour estimer l’ATT, on pondérerait chaque strate par son nombre d’individus traités : weighted.mean(diff.strat, w = table(df$score.quint[df$trt == 1])).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Estimation de l'effet de la greffe</span>"
+    ]
+  },
+  {
+    "objectID": "effet.html#appariement",
+    "href": "effet.html#appariement",
+    "title": "\n4  Estimation de l’effet de la greffe\n",
+    "section": "\n4.3 Appariement",
+    "text": "4.3 Appariement\nDans la base appariée df.app, estimez les courbes de Kaplan-Meier selon le traitement (objet km.app), puis la différence de survie à 10 ans (estimation de l’ATT).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !km.app &lt;- survfit(Surv(time, status) ~ trt, data = df.app)\ndiff(summary(km.app, times = 10)$surv) # ATT\n\n\nVoir le résultat\n\n[1] 0.09411356",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Estimation de l'effet de la greffe</span>"
+    ]
+  },
+  {
+    "objectID": "effet.html#pondération",
+    "href": "effet.html#pondération",
+    "title": "\n4  Estimation de l’effet de la greffe\n",
+    "section": "\n4.4 Pondération",
+    "text": "4.4 Pondération\nEstimez les courbes de Kaplan-Meier pondérées selon le traitement, en indiquant successivement les poids wate et watt dans l’option weights de la fonction survfit. Stockez les résultats dans km.wate et km.watt, puis estimez la différence de survie à 10 ans (ATE et ATT).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !km.wate &lt;- survfit(Surv(time, status) ~ trt, data = df, weights = wate)\nkm.watt &lt;- survfit(Surv(time, status) ~ trt, data = df, weights = watt)\ndiff(summary(km.wate, times = 10)$surv) # ATE\ndiff(summary(km.watt, times = 10)$surv) # ATT\n\n\nVoir le résultat\n\n[1] 0.07411929\n\n\n[1] 0.07638087",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Estimation de l'effet de la greffe</span>"
+    ]
+  },
+  {
+    "objectID": "effet.html#hazard-ratio-et-variance-robuste",
+    "href": "effet.html#hazard-ratio-et-variance-robuste",
+    "title": "\n4  Estimation de l’effet de la greffe\n",
+    "section": "\n4.5 Hazard ratio et variance robuste",
+    "text": "4.5 Hazard ratio et variance robuste\nLa différence de survie à 10 ans n’est pas la seule mesure d’association possible : on peut aussi estimer un hazard ratio marginal avec un modèle de Cox ne contenant que le traitement, estimé dans l’échantillon apparié ou pondéré. Comme vu en cours, la variance doit tenir compte de l’appariement (paires corrélées) ou de la pondération (individus comptés plusieurs fois) : on utilise une variance robuste. Vous pouvez directement exécuter le code ci-dessous.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nNote\n\n\n\nCes variances robustes tiennent compte de la pondération ou de l’appariement, mais pas de l’estimation du score de propension. La façon la plus simple d’en tenir compte est le bootstrap (cf. partie BONUS).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Estimation de l'effet de la greffe</span>"
+    ]
+  },
+  {
+    "objectID": "effet.html#synthèse-ate-et-att",
+    "href": "effet.html#synthèse-ate-et-att",
+    "title": "\n4  Estimation de l’effet de la greffe\n",
+    "section": "\n4.6 Synthèse : ATE et ATT",
+    "text": "4.6 Synthèse : ATE et ATT\nTracer les courbes de Kaplan-Meier pondérées aide à comprendre la différence entre ATE et ATT. Vous pouvez directement exécuter le code ci-dessous : les courbes non ajustées sont en pointillés.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n\nPourquoi, avec la pondération ATT, la courbe des individus greffés est-elle identique à la courbe non ajustée ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponse\nAvec la pondération ATE, les deux groupes sont repondérés pour ressembler à l’ensemble de la population : les deux courbes changent par rapport à l’analyse non ajustée.\nAvec la pondération ATT, les individus traités gardent un poids de 1 (c’est la population cible) : leur courbe ne change pas. Seuls les non traités sont repondérés, pour ressembler aux traités.\n\nAprès ajustement, la greffe améliore nettement la survie, alors que l’analyse non ajustée ne montrait pas de différence évidente. Les estimations sont proches quelle que soit la méthode d’utilisation du score, mais ce n’est pas toujours le cas !\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Estimation de l'effet de la greffe</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html",
+    "href": "calcul.html",
+    "title": "\n5  La pondération à la main\n",
+    "section": "",
+    "text": "5.1 Rappel : le contexte\nDans les parties précédentes, R a calculé les poids et les estimations pondérées à notre place. Pour bien comprendre ce que fait la pondération, nous allons la réaliser à la main, sur l’exemple utilisé hier dans le TP sur la standardisation. Tous les calculs peuvent se faire avec une calculatrice, ou avec le bloc de code interactif ci-dessous.\nUne étude de cohorte a inclus 1000 personnes âgées de plus de 65 ans au début de l’hiver. On s’intéresse à l’effet de la vaccination antigrippale (\\(A = 1\\) : vacciné, \\(A = 0\\) : non vacciné) sur l’hospitalisation pour grippe au cours de l’hiver (\\(Y = 1\\) : hospitalisé, \\(Y = 0\\) : non hospitalisé). Aucune personne n’est perdue de vue. On suppose que la fragilité au début de l’hiver \\(L\\) (\\(L = 0\\) : robuste, \\(L = 1\\) : intermédiaire, \\(L = 2\\) : fragile) est le seul facteur de confusion, et que toutes les hypothèses de l’inférence causale sont vérifiées conditionnellement à \\(L\\).\nHier, la standardisation a donné \\(\\hat{P}(Y^1 = 1) = 0{,}105\\) et \\(\\hat{P}(Y^0 = 1) = 0{,}19\\), soit un ATE de \\(-0{,}085\\), et un ATT de \\(-0{,}07\\) (contre \\(-0{,}18\\) pour la différence de risques brute).\nDonnez les résultats arrondis à 0,01 près, avec le point comme séparateur décimal (par exemple -0.05). Les différences de risques sont calculées “vaccinés moins non vaccinés”.\nUn champ de réponse devient vert quand la réponse est juste.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#rappel-le-contexte",
+    "href": "calcul.html#rappel-le-contexte",
+    "title": "\n5  La pondération à la main\n",
+    "section": "",
+    "text": "Fragilité \\(L\\)\n\nVaccination \\(A\\)\n\nNombre de personnes\nNombre d’hospitalisations\n\n\n\n0\n1\n400\n20\n\n\n0\n0\n100\n10\n\n\n1\n1\n150\n15\n\n\n1\n0\n150\n30\n\n\n2\n1\n40\n10\n\n\n2\n0\n160\n64\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#score-de-propension",
+    "href": "calcul.html#score-de-propension",
+    "title": "\n5  La pondération à la main\n",
+    "section": "\n5.2 Score de propension",
+    "text": "5.2 Score de propension\nScore de propension estimé des personnes robustes (\\(L = 0\\)) : \nScore de propension estimé des personnes intermédiaires (\\(L = 1\\)) : \nScore de propension estimé des personnes fragiles (\\(L = 2\\)) : \n(Calculez… puis cliquez pour avoir la réponse)\nRéponseLe score de propension est la probabilité d’être vacciné sachant \\(L\\). Avec un seul facteur de confusion catégoriel, c’est simplement la proportion de vaccinés dans chaque strate : \\(\\hat{e}(0) = 400/500 = 0{,}80\\), \\(\\hat{e}(1) = 150/300 = 0{,}50\\) et \\(\\hat{e}(2) = 40/200 = 0{,}20\\).",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#poids-visant-late",
+    "href": "calcul.html#poids-visant-late",
+    "title": "\n5  La pondération à la main\n",
+    "section": "\n5.3 Poids visant l’ATE",
+    "text": "5.3 Poids visant l’ATE\nRappel : \\(w = 1/e\\) chez les vaccinés, et \\(w = 1/(1-e)\\) chez les non vaccinés.\n\n\n\n\n\n\n\nFragilité \\(L\\)\n\nPoids d’un vacciné\nPoids d’un non vacciné\n\n\n\n0\n\n\n\n\n1\n\n\n\n\n2\n\n\n\n\n\nChaque personne “compte” maintenant pour \\(w\\) personnes : on obtient une pseudo-population. En multipliant les effectifs et les nombres d’hospitalisations du tableau par les poids, calculez :\nEffectif de la pseudo-population des vaccinés : \nEffectif de la pseudo-population des non vaccinés : \nNombre de personnes robustes dans chacune de ces deux pseudo-populations : \n(Calculez… puis cliquez pour avoir la réponse)\nRéponse\n\n\n\n\n\n\n\n\n\n\n\n\\(L\\)\n\\(A\\)\n\\(n\\)\nHospit.\n\\(e\\)\nPoids \\(w\\)\n\n\\(n \\times w\\)\nHospit. \\(\\times\\, w\\)\n\n\n\n\n0\n1\n400\n20\n0,80\n\\(1/0{,}80 = 1{,}25\\)\n500\n25\n\n\n1\n1\n150\n15\n0,50\n\\(1/0{,}50 = 2\\)\n300\n30\n\n\n2\n1\n40\n10\n0,20\n\\(1/0{,}20 = 5\\)\n200\n50\n\n\n0\n0\n100\n10\n0,80\n\\(1/0{,}20 = 5\\)\n500\n50\n\n\n1\n0\n150\n30\n0,50\n\\(1/0{,}50 = 2\\)\n300\n60\n\n\n2\n0\n160\n64\n0,20\n\\(1/0{,}80 = 1{,}25\\)\n200\n80\n\n\n\nLes deux pseudo-populations comptent chacune 1000 personnes : 500 robustes, 300 intermédiaires et 200 fragiles. C’est exactement la distribution de \\(L\\) dans la population entière. Dans la pseudo-population, la fragilité n’est plus associée à la vaccination : la confusion par \\(L\\) a disparu.\nLes personnes rares dans leur strate (les non vaccinés robustes, les vaccinés fragiles) reçoivent les poids les plus élevés : elles “représentent” les nombreuses personnes qui leur ressemblent dans l’autre groupe.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#estimation-dans-la-pseudo-population",
+    "href": "calcul.html#estimation-dans-la-pseudo-population",
+    "title": "\n5  La pondération à la main\n",
+    "section": "\n5.4 Estimation dans la pseudo-population",
+    "text": "5.4 Estimation dans la pseudo-population\nRisque d’hospitalisation pondéré chez les vaccinés : \nRisque d’hospitalisation pondéré chez les non vaccinés : \nDifférence de risques pondérée (ATE) : \nComparez ces résultats à ceux de la standardisation (TP d’hier). Quelle proposition explique le mieux ce résultat ?\n\nAvec un unique facteur de confusion catégoriel, aucune hypothèse de forme de modèle n'est nécessaire : les deux méthodes, qui reposent sur les mêmes hypothèses d'identification, donnent exactement la même estimation.C'est une coïncidence liée aux effectifs choisis.La pondération ne nécessite pas l'hypothèse d'échangeabilité conditionnelle.La pondération estime l'ATT, et la standardisation l'ATE : ces deux effets sont toujours égaux.\n\n(Calculez et réfléchissez… puis cliquez pour avoir la réponse)\nRéponseVaccinés : \\((25 + 30 + 50)/1000 = 105/1000 = 0{,}105\\). Non vaccinés : \\((50 + 60 + 80)/1000 = 190/1000 = 0{,}19\\). ATE \\(= -0{,}085\\).\nOn retrouve exactement les risques standardisés d’hier. Le calcul de la pseudo-population des vaccinés est d’ailleurs le même que celui de la standardisation : “si les 1000 personnes (500 robustes, 300 intermédiaires, 200 fragiles) étaient vaccinées, il y aurait \\(25 + 30 + 50 = 105\\) hospitalisations”.\nLes deux méthodes reposent sur les mêmes hypothèses d’identification. Avec un seul facteur de confusion catégoriel, les risques et les scores de propension s’estiment directement dans chaque strate, sans hypothèse de forme de modèle. Avec de nombreux facteurs de confusion (et des modèles de régression), les deux estimations différeraient, car elles reposent sur des modèles différents : un modèle du critère de jugement pour la standardisation, un modèle de l’exposition pour la pondération.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#poids-visant-latt",
+    "href": "calcul.html#poids-visant-latt",
+    "title": "\n5  La pondération à la main\n",
+    "section": "\n5.5 Poids visant l’ATT",
+    "text": "5.5 Poids visant l’ATT\nRappel : \\(w = 1\\) chez les vaccinés, et \\(w = e/(1-e)\\) chez les non vaccinés.\nPoids d’un non vacciné robuste (\\(L = 0\\)) : \nPoids d’un non vacciné intermédiaire (\\(L = 1\\)) : \nPoids d’un non vacciné fragile (\\(L = 2\\)) : \nRisque d’hospitalisation pondéré chez les non vaccinés : \nDifférence de risques (ATT) estimée par pondération : \n(Calculez… puis cliquez pour avoir la réponse)\nRéponsePoids des non vaccinés : \\(0{,}80/0{,}20 = 4\\) (robustes), \\(0{,}50/0{,}50 = 1\\) (intermédiaires) et \\(0{,}20/0{,}80 = 0{,}25\\) (fragiles).\nPseudo-population des non vaccinés : \\(100 \\times 4 + 150 \\times 1 + 160 \\times 0{,}25 = 400 + 150 + 40 = 590\\) personnes, avec la même distribution de fragilité que les vaccinés (400, 150 et 40). Elle compte \\(10 \\times 4 + 30 \\times 1 + 64 \\times 0{,}25 = 40 + 30 + 16 = 86\\) hospitalisations, soit un risque de \\(86/590 = 0.146\\).\nLes vaccinés gardent tous un poids de 1 : leur risque pondéré est leur risque observé, \\(45/590 = 0.076\\). ATT \\(= -0.069\\) : on retrouve l’ATT obtenu hier par standardisation.\nContrairement à la pondération visant l’ATE, seuls les non vaccinés sont repondérés, pour ressembler à la population cible (les vaccinés).",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "calcul.html#vérification-avec-r",
+    "href": "calcul.html#vérification-avec-r",
+    "title": "\n5  La pondération à la main\n",
+    "section": "\n5.6 Vérification avec R",
+    "text": "5.6 Vérification avec R\nLe code ci-dessous crée la base de données individuelles correspondant au tableau (une ligne par personne), estime le score de propension par régression logistique, puis calcule les risques pondérés. Vous pouvez directement l’exécuter : on retrouve exactement les résultats du calcul à la main.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>La pondération à la main</span>"
+    ]
+  },
+  {
+    "objectID": "ponderations.html",
+    "href": "ponderations.html",
+    "title": "\n6  Autres pondérations : ATC, matching weights et overlap weights\n",
+    "section": "",
+    "text": "6.1 Note sur la session R\nSi vous réalisez ce TP depuis cette page web, la base df (avec les colonnes score, wate et watt) et le modèle de propension mod.trt sont déjà disponibles dans la session.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Autres pondérations : ATC, matching weights et overlap weights</span>"
+    ]
+  },
+  {
+    "objectID": "ponderations.html#un-cadre-général",
+    "href": "ponderations.html#un-cadre-général",
+    "title": "\n6  Autres pondérations : ATC, matching weights et overlap weights\n",
+    "section": "\n6.2 Un cadre général",
+    "text": "6.2 Un cadre général\nComme vu en cours, toutes les pondérations s’écrivent de la même façon : \\(w = h(e)/e\\) chez les traités et \\(w = h(e)/(1-e)\\) chez les non traités. Le choix de la fonction \\(h(e)\\) définit la population cible :\n\n\nPondération\n\\(h(e)\\)\nPopulation cible\n\n\n\nATE\n\\(1\\)\ntoute la population\n\n\nATT\n\\(e\\)\nles traités\n\n\nATC\n\\(1-e\\)\nles non traités\n\n\n\nMatching weights (ATM)\n\\(\\min(e, 1-e)\\)\nla population “appariable”\n\n\n\nOverlap weights (ATO)\n\\(e(1-e)\\)\nla population en overlap",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Autres pondérations : ATC, matching weights et overlap weights</span>"
+    ]
+  },
+  {
+    "objectID": "ponderations.html#calcul-des-poids",
+    "href": "ponderations.html#calcul-des-poids",
+    "title": "\n6  Autres pondérations : ATC, matching weights et overlap weights\n",
+    "section": "\n6.3 Calcul des poids",
+    "text": "6.3 Calcul des poids\nCalculez les poids ATC, matching weights et overlap weights de chaque individu, en appliquant la formule générale. Stockez-les dans trois nouvelles colonnes watc, watm et wato de df. Vous pouvez d’abord calculer \\(h(e)\\) dans un vecteur, puis appliquer la formule avec ifelse. La fonction pmin(x, y) calcule le minimum de deux vecteurs, élément par élément.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !e &lt;- df$score\n## Formule générale : h(e)/e chez les traités, h(e)/(1 - e) chez les non traités\npoids &lt;- function(h) ifelse(df$trt == 1, h / e, h / (1 - e))\ndf$watc &lt;- poids(1 - e)          # ATC\ndf$watm &lt;- poids(pmin(e, 1 - e)) # matching weights\ndf$wato &lt;- poids(e * (1 - e))    # overlap weights\n## Vérification : on retrouve les poids ATE et ATT de la partie précédente\nall.equal(poids(1), df$wate)\nall.equal(poids(e), df$watt)\n\n\nVoir le résultat\n\n[1] TRUE\n\n\n[1] TRUE",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Autres pondérations : ATC, matching weights et overlap weights</span>"
+    ]
+  },
+  {
+    "objectID": "ponderations.html#distribution-des-poids",
+    "href": "ponderations.html#distribution-des-poids",
+    "title": "\n6  Autres pondérations : ATC, matching weights et overlap weights\n",
+    "section": "\n6.4 Distribution des poids",
+    "text": "6.4 Distribution des poids\nVous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé les colonnes watc, watm et wato).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n                    wate  watt   watc  watm  wato\nmax                 13.8   1.0   12.8   1.0   0.9\nsomme.traites     1903.9 383.0 1520.9 383.0 298.3\nsomme.non.traites 1913.7 383.7 1530.0 383.7 298.3\n\n\nComparez les poids maximaux et la taille des pseudo-populations obtenues. Comment l’expliquez-vous ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponse\nAvec les poids ATE, chaque groupe est repondéré pour représenter toute la population (la somme des poids est proche de l’effectif total dans chaque groupe). Avec les poids ATT, chaque groupe représente les traités, et avec les poids ATC, les non traités.\nLes matching weights et les overlap weights sont toujours inférieurs ou égaux à 1 : il n’y a jamais de poids extrêmes. Les pseudo-populations sont plus petites : elles se concentrent sur les individus dont le score est intermédiaire, là où traités et non traités se recouvrent.\nLes poids ATE et ATC sont les plus élevés : un individu traité avec un score faible “représente” beaucoup de non traités qui lui ressemblent.\nIci, les matching weights sont identiques aux poids ATT : tous les scores de propension sont inférieurs à 0,5 (le maximum est 0.47), donc \\(\\min(e, 1-e) = e\\) pour tout le monde. La population “appariable” est alors celle des traités (comme avec l’appariement 1:1 de la partie précédente, où tous les traités ont été appariés).",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Autres pondérations : ATC, matching weights et overlap weights</span>"
+    ]
+  },
+  {
+    "objectID": "ponderations.html#équilibre",
+    "href": "ponderations.html#équilibre",
+    "title": "\n6  Autres pondérations : ATC, matching weights et overlap weights\n",
+    "section": "\n6.5 Équilibre",
+    "text": "6.5 Équilibre\nVous pouvez directement exécuter le code ci-dessous, qui affiche les différences standardisées après pondération pour les cinq types de poids.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nNote: `s.d.denom` not specified; assuming \"pooled\" for `wate`, \"treated\" for\n`watt`, \"control\" for `watc`, \"treated\" for `watm`, and \"pooled\" for `wato`.\n\n\n\n\n\n\n\n\nQue remarquez-vous pour les overlap weights ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseToutes les pondérations donnent un bon équilibre (différences standardisées inférieures à 10 %). Avec les overlap weights, les différences standardisées sont exactement nulles pour toutes les variables du modèle de propension : c’est une propriété de ces poids lorsque le score est estimé par régression logistique (équilibre exact des moyennes).",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Autres pondérations : ATC, matching weights et overlap weights</span>"
+    ]
+  },
+  {
+    "objectID": "ponderations.html#estimation-de-leffet",
+    "href": "ponderations.html#estimation-de-leffet",
+    "title": "\n6  Autres pondérations : ATC, matching weights et overlap weights\n",
+    "section": "\n6.6 Estimation de l’effet",
+    "text": "6.6 Estimation de l’effet\nPour chacun des cinq types de poids, estimez la différence de survie à 10 ans entre traités et non traités (courbes de Kaplan-Meier pondérées). Vous pouvez écrire une fonction qui prend en argument le nom de la colonne de poids, puis l’appliquer avec sapply.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMontrez moi comment faire !diff10 &lt;- function(w) {\n  km.w &lt;- survfit(Surv(time, status) ~ trt, data = df, weights = df[[w]])\n  diff(summary(km.w, times = 10)$surv) # survie à 10 ans : traités - non traités\n}\nres &lt;- sapply(c(ATE = \"wate\", ATT = \"watt\", ATC = \"watc\", ATM = \"watm\", ATO = \"wato\"),\n              diff10)\nround(res, 3)\n\n\nVoir le résultat\n\n  ATE   ATT   ATC   ATM   ATO \n0.074 0.076 0.074 0.076 0.075 \n\n\nCes estimations sont-elles contradictoires ?\n(Réfléchissez… puis cliquez pour avoir la réponse)\nRéponseNon : chaque pondération estime l’effet dans une population cible différente (toute la population, les traités, les non traités, la population appariable, la population en overlap). Ces estimands n’ont pas de raison d’être égaux, même si aucune estimation n’est biaisée : la différence de survie dépend du risque de décès de la population considérée. Le choix de la pondération doit donc découler de la question de recherche (quelle population veut-on traiter ?), et non des résultats.\nIci, les cinq estimations sont très proches, et l’ATM est égal à l’ATT (tous les scores sont inférieurs à 0,5). Les matching weights et overlap weights sont particulièrement utiles quand certains scores sont proches de 0 ou de 1 (écarts à la positivité, poids ATE extrêmes) ; ce n’est pas le cas ici.\nBravo, vous avez terminé cette partie du TP !\nPour passer à la suite (BONUS), appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Autres pondérations : ATC, matching weights et overlap weights</span>"
+    ]
+  },
+  {
+    "objectID": "bonus.html",
+    "href": "bonus.html",
+    "title": "\n7  BONUS (facultatif, à faire chez vous)\n",
+    "section": "",
+    "text": "7.1 Intervalle de confiance par bootstrap\nDans les parties précédentes, nous avons estimé des différences de survie à 10 ans sans intervalle de confiance. Il existe des estimateurs analytiques de la variance, mais ils ne sont pas tous disponibles simplement dans R, et ils doivent tenir compte de l’estimation du score de propension. La solution la plus simple est le bootstrap, en ré-estimant le modèle de propension dans chaque échantillon bootstrap.\nPrincipe général de la méthode de ré-échantillonnage bootstrap\nExécutez le code ci-dessous. La fonction fct réalise toutes les étapes de l’analyse, et la fonction boot du package boot l’applique à une série d’échantillons bootstrap.\nPour les autres méthodes (appariement, stratification, autres poids), il suffit de modifier les deux dernières étapes de la fonction fct.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>BONUS (facultatif, à faire chez vous)</span>"
+    ]
+  },
+  {
+    "objectID": "bonus.html#intervalle-de-confiance-par-bootstrap",
+    "href": "bonus.html#intervalle-de-confiance-par-bootstrap",
+    "title": "\n7  BONUS (facultatif, à faire chez vous)\n",
+    "section": "",
+    "text": "Obtenir une estimation \\(\\hat{\\theta}_0\\) du paramètre d’intérêt \\(\\theta\\) (ici, la différence de survie à 10 ans dans l’échantillon pondéré par \\(w_{ATE}\\)).\nTirer un échantillon bootstrap : si l’échantillon d’origine contient \\(n\\) individus, on tire avec remise \\(n\\) individus de l’échantillon d’origine.\nObtenir une estimation \\(\\hat{\\theta}^{\\star}\\) du paramètre d’intérêt dans l’échantillon bootstrap, en répétant toutes les étapes de l’analyse (y compris l’estimation du modèle de propension).\nRépéter les étapes 1) et 2) \\(R\\) fois (au moins 200 fois, mais 500 ou 1000, c’est mieux).\nLa variance des \\(R\\) estimations \\(\\hat{\\theta}^{\\star}\\) est une estimation de la variance de \\(\\hat{\\theta}_0\\).\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>BONUS (facultatif, à faire chez vous)</span>"
+    ]
+  },
+  {
+    "objectID": "bonus.html#comparaison-avec-la-standardisation",
+    "href": "bonus.html#comparaison-avec-la-standardisation",
+    "title": "\n7  BONUS (facultatif, à faire chez vous)\n",
+    "section": "\n7.2 Comparaison avec la standardisation",
+    "text": "7.2 Comparaison avec la standardisation\nDans le BONUS du TP d’hier, la standardisation à partir d’un modèle de Cox estimait l’ATE sous la forme d’une différence de survie à 10 ans. Comparez cette estimation à celles obtenues aujourd’hui avec le score de propension. Les deux approches estiment le même estimand (l’ATE), mais reposent sur des modèles différents : un modèle du critère de jugement pour la standardisation, un modèle de l’exposition pour le score de propension.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>BONUS (facultatif, à faire chez vous)</span>"
+    ]
+  },
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusion",
+    "section": "",
+    "text": "Bravo, vous avez terminé ce TP consacré au score de propension !\nÀ retenir :\n\nLe score de propension résume l’ensemble des facteurs de confusion mesurés en une seule variable : la probabilité d’être traité.\nLe choix des variables du modèle de propension repose sur les connaissances a priori (DAG), et non sur la capacité à prédire l’exposition.\nUne fois le score estimé, on l’utilise pour rétablir l’équilibre (stratification, appariement, pondération), on vérifie l’équilibre (différences standardisées), puis on compare directement les groupes.\nLe choix de la méthode et de la pondération définit la population cible (ATE, ATT, ATC, ATM, ATO) : il doit découler de la question de recherche.\nLe score de propension ne règle pas le problème de la confusion non mesurée.\n\nLa base de données df.RData ainsi que le script R de correction de ce TP sont téléchargeables depuis la page d’accueil.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  }
+]
