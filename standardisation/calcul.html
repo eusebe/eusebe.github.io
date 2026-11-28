@@ -2107,17 +2107,17 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <span class="header-section-number">2.2</span> Analyse brute</h2>
 <p>Risque d’hospitalisation chez les vaccinés : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.0763&quot;,&quot;.0763&quot;]"></p>
 <p>Risque d’hospitalisation chez les non vaccinés : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.2537&quot;,&quot;.2537&quot;]"></p>
-<p>Différence de risques brute : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.1774&quot;,&quot;-.1774&quot;]"></p>
+<p>Différence de risques brute (risque des vaccinés moins risque des non vaccinés) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.1774&quot;,&quot;-.1774&quot;]"></p>
 <p>(Calculez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p>Vaccinés : <span class="math inline">\((20 + 15 + 10)/(400 + 150 + 40) = 45/590 = 0.076\)</span>. Non vaccinés : <span class="math inline">\((10 + 30 + 64)/(100 + 150 + 160) = 104/410 = 0.254\)</span>. Différence de risques brute : <span class="math inline">\(-0.177\)</span>, soit environ 18 points de moins chez les vaccinés.</p>
 </details></section><section id="analyse-stratifiée" class="level2" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="analyse-stratifiée">
 <span class="header-section-number">2.3</span> Analyse stratifiée</h2>
-<p>Différence de risques dans la strate <span class="math inline">\(L = 0\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.05&quot;,&quot;-.05&quot;]"></p>
-<p>Différence de risques dans la strate <span class="math inline">\(L = 1\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.1&quot;,&quot;-.1&quot;]"></p>
-<p>Différence de risques dans la strate <span class="math inline">\(L = 2\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.15&quot;,&quot;-.15&quot;]"></p>
-Pourquoi la différence de risques brute est-elle beaucoup plus forte (en valeur absolue) que dans chacune des strates ?
-<div id="radio_WVITTSOOKR" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_WVITTSOOKR" value="answer"><span>Les personnes fragiles sont moins souvent vaccinées et plus souvent hospitalisées : la fragilité est un facteur de confusion, qui exagère le bénéfice apparent du vaccin.</span></label><label><input type="radio" autocomplete="off" name="radio_WVITTSOOKR" value=""><span>La fragilité modifie l'effet du vaccin : la différence brute est la moyenne des différences des strates.</span></label><label><input type="radio" autocomplete="off" name="radio_WVITTSOOKR" value=""><span>La vaccination diminue la fragilité.</span></label><label><input type="radio" autocomplete="off" name="radio_WVITTSOOKR" value=""><span>Ce résultat s'explique par les fluctuations d'échantillonnage.</span></label>
+<p>Différence de risques dans la strate <span class="math inline">\(L = 0\)</span> (vaccinés moins non vaccinés) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.05&quot;,&quot;-.05&quot;]"></p>
+<p>Différence de risques dans la strate <span class="math inline">\(L = 1\)</span> (vaccinés moins non vaccinés) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.1&quot;,&quot;-.1&quot;]"></p>
+<p>Différence de risques dans la strate <span class="math inline">\(L = 2\)</span> (vaccinés moins non vaccinés) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.15&quot;,&quot;-.15&quot;]"></p>
+Pourquoi la différence de risques brute est-elle plus forte (en valeur absolue) que dans chacune des strates ?
+<div id="radio_QNRMMZTUZB" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_QNRMMZTUZB" value="answer"><span>Les personnes fragiles sont moins souvent vaccinées et plus souvent hospitalisées : la fragilité est un facteur de confusion, qui exagère le bénéfice apparent du vaccin.</span></label><label><input type="radio" autocomplete="off" name="radio_QNRMMZTUZB" value=""><span>La fragilité modifie l'effet du vaccin : la différence brute est la moyenne des différences des strates.</span></label><label><input type="radio" autocomplete="off" name="radio_QNRMMZTUZB" value=""><span>La vaccination diminue la fragilité.</span></label><label><input type="radio" autocomplete="off" name="radio_QNRMMZTUZB" value=""><span>Ce résultat s'explique par les fluctuations d'échantillonnage.</span></label>
 </div>
 <p>(Réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p>Strate <span class="math inline">\(L = 0\)</span> : <span class="math inline">\(20/400 - 10/100 = 0{,}05 - 0{,}10 = -0{,}05\)</span>. Strate <span class="math inline">\(L = 1\)</span> : <span class="math inline">\(15/150 - 30/150 = 0{,}10 - 0{,}20 = -0{,}10\)</span>. Strate <span class="math inline">\(L = 2\)</span> : <span class="math inline">\(10/40 - 64/160 = 0{,}25 - 0{,}40 = -0{,}15\)</span>.</p>
@@ -2131,7 +2131,7 @@ Pourquoi la différence de risques brute est-elle beaucoup plus forte (en valeur
 <p>Proportion de personnes fragiles (<span class="math inline">\(L = 2\)</span>) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.2&quot;,&quot;.2&quot;]"></p>
 <p>Risque standardisé si toute la population était vaccinée, <span class="math inline">\(\hat{P}(Y^1 = 1)\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.105&quot;,&quot;.105&quot;]"></p>
 <p>Risque standardisé si personne n’était vacciné, <span class="math inline">\(\hat{P}(Y^0 = 1)\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.19&quot;,&quot;.19&quot;]"></p>
-<p>Différence de risques marginale (ATE) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.085&quot;,&quot;-.085&quot;]"></p>
+<p>Différence de risques marginale (ATE), <span class="math inline">\(\hat{P}(Y^1 = 1) - \hat{P}(Y^0 = 1)\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.085&quot;,&quot;-.085&quot;]"></p>
 <p>(Calculez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p><span class="math inline">\(P(L = 0) = 500/1000 = 0{,}50\)</span>, <span class="math inline">\(P(L = 1) = 300/1000 = 0{,}30\)</span> et <span class="math inline">\(P(L = 2) = 200/1000 = 0{,}20\)</span>.</p>
 <table class="caption-top table">
@@ -2179,7 +2179,7 @@ Pourquoi la différence de risques brute est-elle beaucoup plus forte (en valeur
 <p>Proportion de personnes robustes parmi les vaccinés : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.678&quot;,&quot;.678&quot;]"></p>
 <p>Proportion de personnes fragiles parmi les vaccinés : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.0678&quot;,&quot;.0678&quot;]"></p>
 <p>Risque standardisé qu’auraient eu les vaccinés s’ils n’avaient pas été vaccinés, <span class="math inline">\(\hat{P}(Y^0 = 1 \mid A = 1)\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.1458&quot;,&quot;.1458&quot;]"></p>
-<p>Différence de risques marginale chez les vaccinés (ATT) : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.0695&quot;,&quot;-.0695&quot;]"></p>
+<p>Différence de risques marginale chez les vaccinés (ATT), <span class="math inline">\(\hat{P}(Y^1 = 1 \mid A = 1) - \hat{P}(Y^0 = 1 \mid A = 1)\)</span> : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.0695&quot;,&quot;-.0695&quot;]"></p>
 <p><em>Pourquoi l’ATT est-il plus faible (en valeur absolue) que l’ATE ?</em></p>
 <p>(Calculez et réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p>Parmi les 590 vaccinés : <span class="math inline">\(P(L = 0 \mid A = 1) = 400/590 = 0.678\)</span>, <span class="math inline">\(P(L = 1 \mid A = 1) = 150/590 = 0.254\)</span> et <span class="math inline">\(P(L = 2 \mid A = 1) = 40/590 = 0.068\)</span>.</p>
