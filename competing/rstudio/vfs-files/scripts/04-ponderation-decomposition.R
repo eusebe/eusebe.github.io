@@ -51,7 +51,7 @@ gcomp_CIF <- function(a_Y, a_D) {
 # Étape 1 - Modèle de censure et poids IPCW
 # ------------------------------------------------------------------------
 
-# Modélisez Pr(C=1 | k, A, L) et calculez le poids IPCW cumulé (poids « effet
+# Modélisez Pr(C=1 | A, L) et calculez le poids IPCW cumulé (poids « effet
 # total »).
 
 # ------------------------------------------------------------------------
@@ -59,7 +59,7 @@ gcomp_CIF <- function(a_Y, a_D) {
 # ------------------------------------------------------------------------
 
 ## Modele de censure, restreint a la periode reellement a risque (k > 50) :
-## C ~ k + A + L1 + L2 + L3 + L4, sur df
+## C ~ A + L1 + L2 + L3 + L4, sur df
 ## Poids IPCW cumule (produit de 1/(1-p_cens) periode par periode, par individu)
 ## À vous :
 

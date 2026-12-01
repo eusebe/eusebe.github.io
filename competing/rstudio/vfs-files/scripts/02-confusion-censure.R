@@ -85,8 +85,8 @@ df_base <- df |>
 # Étape 4 - Censure dépendante : IPCW
 # ------------------------------------------------------------------------
 
-# Modélisez Pr(C=1 | k, A, L) par régression logistique poolée, puis calculez
-# le poids IPCW cumulé pour chaque période de suivi.
+# Modélisez Pr(C=1 | A, L) par régression logistique poolée, puis calculez le
+# poids IPCW cumulé pour chaque période de suivi.
 
 # ------------------------------------------------------------------------
 # Sur quelle période ajuster le modèle de censure ?
@@ -98,9 +98,10 @@ df_base <- df |>
 # ------------------------------------------------------------------------
 
 ## Modele de censure, restreint a la periode reellement a risque (ici k > 50 :
-## personne n'est censure avant, cf. range(df$k[df$C == 1])) : C ~ k + A + L1 + L2 + L3 + L4
+## personne n'est censure avant, cf. range(df$k[df$C == 1]))
 ## Poids IPCW a la periode k pour l'individu i :
-##   produit, de la 1ere periode a k, de 1 / (1 - p_C(k, A_i, L_i))
+##   produit, de la 1ere periode a k, de 1 / (1 - p_C(A_i, L_i))
+##   (pas de terme en k : risque de censure suppose constant apres le mois 50)
 ## À vous :
 
 

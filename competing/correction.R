@@ -134,7 +134,7 @@ c(S1 = mean(s1_gform), S0 = mean(s0_gform))
 
 ## Modele de la censure, restreint a la periode reellement a risque
 late <- subset(df, k > 50)
-cens_mod <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late, family = binomial)
+cens_mod <- glm(C ~ A + L1 + L2 + L3 + L4, data = late, family = binomial)
 df$p_cens <- 0
 df$p_cens[df$k > 50] <- predict(cens_mod, newdata = df[df$k > 50, ], type = "response")
 
@@ -288,7 +288,7 @@ gcomp_CIF <- function(a_Y, a_D) {
 # --- Étape 1 - Modèle de censure et poids IPCW
 
 late <- subset(df, k > 50)
-modC <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late, family = binomial)
+modC <- glm(C ~ A + L1 + L2 + L3 + L4, data = late, family = binomial)
 df$predC <- 1
 df$predC[df$k > 50] <- 1 - predict(modC, newdata = df[df$k > 50, ], type = "response")
 df <- df |>
@@ -423,7 +423,7 @@ s36_gform <- c(mean(predict_gform(0, haz_mod)), mean(predict_gform(1, haz_mod)))
 ## Modele de censure restreint a la periode reellement a risque (k > 50 : personne
 ## n'est censure avant, cf. Partie 1)
 late_cens <- subset(df, k > 50)
-cens_mod <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late_cens, family = binomial)
+cens_mod <- glm(C ~ A + L1 + L2 + L3 + L4, data = late_cens, family = binomial)
 df$p_cens <- 0
 df$p_cens[df$k > 50] <- predict(cens_mod, newdata = df[df$k > 50, ], type = "response")
 df <- df |>
@@ -482,7 +482,7 @@ direct_aD0   <- g_sep - g_tot_0
 ## ---- Les 3 estimands par IPW ----------------------------------------------------
 ## Meme restriction que ci-dessus pour le modele de censure (k > 50)
 late <- subset(df, k > 50)
-modC <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late, family = binomial)
+modC <- glm(C ~ A + L1 + L2 + L3 + L4, data = late, family = binomial)
 df$predC <- 1
 df$predC[df$k > 50] <- 1 - predict(modC, newdata = df[df$k > 50, ], type = "response")
 df <- df |> group_by(id) |> mutate(cumPredC = cumprod(predC)) |> ungroup()
