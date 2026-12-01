@@ -16,6 +16,30 @@ library(survival)
 library(dplyr)
 df <- read.csv("df.csv")
 K <- 36
+df_base <- df |>
+  group_by(id) |>
+  summarise(A = first(A), L1 = first(L1), L2 = first(L2), L3 = first(L3), L4 = first(L4),
+            time = last(k), Y = last(Y), D = last(D), C = last(C)) |>
+  ungroup()
+## Modeles de hazard et fonction gcomp_CIF de la Partie 2 (utilises a l'Etape 6)
+haz_mod_Y <- glm(Y ~ A + k + I(k^2) + I(k^3) + A:k + A:I(k^2) + L1 + L2 + L3 + L4,
+                 data = subset(df, D == 0 & C == 0), family = binomial)
+haz_mod_D <- glm(D ~ A + k + I(k^2) + L1 + L2 + L3 + L4,
+                 data = subset(df, C == 0), family = binomial)
+gcomp_CIF <- function(a_Y, a_D) {
+  Spred <- rep(1, nrow(df_base)); CIF <- rep(0, nrow(df_base))
+  for (kk in 1:K) {
+    newD <- data.frame(A = a_D, k = kk, L1 = df_base$L1, L2 = df_base$L2,
+                        L3 = df_base$L3, L4 = df_base$L4)
+    newY <- data.frame(A = a_Y, k = kk, L1 = df_base$L1, L2 = df_base$L2,
+                        L3 = df_base$L3, L4 = df_base$L4)
+    hazD <- predict(haz_mod_D, newdata = newD, type = "response")
+    hazY <- predict(haz_mod_Y, newdata = newY, type = "response")
+    CIF   <- CIF + Spred * (1 - hazD) * hazY
+    Spred <- Spred * (1 - hazD) * (1 - hazY)
+  }
+  mean(CIF)
+}
 
 
 # ------------------------------------------------------------------------
@@ -27,7 +51,7 @@ K <- 36
 # Étape 1 - Modèle de censure et poids IPCW
 # ------------------------------------------------------------------------
 
-# Modélisez Pr(C=1 | A, L) et calculez le poids IPCW cumulé (poids « effet
+# Modélisez Pr(C=1 | k, A, L) et calculez le poids IPCW cumulé (poids « effet
 # total »).
 
 # ------------------------------------------------------------------------
@@ -35,7 +59,7 @@ K <- 36
 # ------------------------------------------------------------------------
 
 ## Modele de censure, restreint a la periode reellement a risque (k > 50) :
-## C ~ A + L1 + L2 + L3 + L4, sur df
+## C ~ k + A + L1 + L2 + L3 + L4, sur df
 ## Poids IPCW cumule (produit de 1/(1-p_cens) periode par periode, par individu)
 ## À vous :
 
@@ -110,3 +134,9 @@ K <- 36
 # gcomp_CIF(1,0)-gcomp_CIF(0,0) + gcomp_CIF(1,1)-gcomp_CIF(1,0), et
 # gcomp_CIF(0,1)-gcomp_CIF(0,0) + gcomp_CIF(1,1)-gcomp_CIF(0,1). Vérifiez
 # qu'elles tombent toutes deux exactement sur l'effet total de la Partie 2.
+## gcomp_CIF(a_Y, a_D) est disponible : calculez les 4 coins du carre (a_Y, a_D),
+## puis les deux decompositions et l'effet total gcomp_CIF(1,1) - gcomp_CIF(0,0)
+## À vous :
+
+
+

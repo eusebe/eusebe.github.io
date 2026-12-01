@@ -2192,7 +2192,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Chaque individu a autant de lignes que de mois suivis avant l’évènement, le décès, la censure, ou la fin d’étude. La dernière ligne d’un individu indique son statut final (<span class="math inline">\(Y\)</span>, <span class="math inline">\(D\)</span>, ou <span class="math inline">\(C\)</span> à 1 si l’évènement correspondant est survenu pendant cette période).</p>
+<p>Chaque individu a autant de lignes que de mois suivis avant l’évènement, le décès, la censure, ou la fin d’étude. La dernière ligne d’un individu indique son statut final (<span class="math inline">\(Y\)</span>, <span class="math inline">\(D\)</span>, ou <span class="math inline">\(C\)</span> à 1 si l’évènement correspondant est survenu pendant cette période). Les 10 patients dont la durée de suivi enregistrée valait 0 mois ont été rattachés au mois 1.</p>
 </div>
 </div>
 </section><section id="construire-une-base-à-une-ligne-par-individu" class="level2"><h2 class="anchored" data-anchor-id="construire-une-base-à-une-ligne-par-individu">Construire une base à une ligne par individu</h2>
@@ -2292,7 +2292,7 @@ upper 95% CI
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>On observe une différence de survie entre les groupes <span class="math inline">\(A=0\)</span> et <span class="math inline">\(A=1\)</span>. Comme <span class="math inline">\(A\)</span> est randomisé, cette différence a bien une interprétation causale, mais pour une quantité mal choisie, où <span class="math inline">\(Y\)</span> serait le seul évènement possible. Or <span class="math inline">\(D\)</span> (décès par une autre cause) est un risque compétitif, pas une censure ordinaire. Le traiter comme une censure revient à supposer que les patients décédés d’une autre cause auraient pu, plus tard, mourir du cancer de la prostate.</p>
+<p>On observe une différence de survie entre les groupes <span class="math inline">\(A=0\)</span> et <span class="math inline">\(A=1\)</span>. Même si <span class="math inline">\(A\)</span> est randomisé, cette différence n’a d’interprétation causale que pour une quantité mal choisie, où <span class="math inline">\(Y\)</span> serait le seul évènement possible, et seulement si la censure par <span class="math inline">\(D\)</span> est non informative. Ce n’est pas le cas ici : <span class="math inline">\(L\)</span> influence à la fois <span class="math inline">\(Y\)</span> et <span class="math inline">\(D\)</span>. Surtout, <span class="math inline">\(D\)</span> (décès par une autre cause) est un risque compétitif, pas une censure ordinaire. Le traiter comme une censure revient à supposer que les patients décédés d’une autre cause auraient pu, plus tard, mourir du cancer de la prostate.</p>
 <p>La Partie 1 conserve cette simplification pour pratiquer l’IPTW, la g-formula et l’IPCW. La Partie 2 montrera comment estimer le risque de <span class="math inline">\(Y\)</span> en tenant compte de <span class="math inline">\(D\)</span>.</p>
 </div>
 </div>

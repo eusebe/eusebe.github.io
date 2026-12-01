@@ -134,7 +134,7 @@ c(S1 = mean(s1_gform), S0 = mean(s0_gform))
 
 ## Modele de la censure, restreint a la periode reellement a risque
 late <- subset(df, k > 50)
-cens_mod <- glm(C ~ A + L1 + L2 + L3 + L4, data = late, family = binomial)
+cens_mod <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late, family = binomial)
 df$p_cens <- 0
 df$p_cens[df$k > 50] <- predict(cens_mod, newdata = df[df$k > 50, ], type = "response")
 
@@ -260,11 +260,35 @@ library(survival)
 library(dplyr)
 df <- read.csv("df.csv")
 K <- 36
+df_base <- df |>
+  group_by(id) |>
+  summarise(A = first(A), L1 = first(L1), L2 = first(L2), L3 = first(L3), L4 = first(L4),
+            time = last(k), Y = last(Y), D = last(D), C = last(C)) |>
+  ungroup()
+## Modeles de hazard et fonction gcomp_CIF de la Partie 2 (utilises a l'Etape 6)
+haz_mod_Y <- glm(Y ~ A + k + I(k^2) + I(k^3) + A:k + A:I(k^2) + L1 + L2 + L3 + L4,
+                 data = subset(df, D == 0 & C == 0), family = binomial)
+haz_mod_D <- glm(D ~ A + k + I(k^2) + L1 + L2 + L3 + L4,
+                 data = subset(df, C == 0), family = binomial)
+gcomp_CIF <- function(a_Y, a_D) {
+  Spred <- rep(1, nrow(df_base)); CIF <- rep(0, nrow(df_base))
+  for (kk in 1:K) {
+    newD <- data.frame(A = a_D, k = kk, L1 = df_base$L1, L2 = df_base$L2,
+                        L3 = df_base$L3, L4 = df_base$L4)
+    newY <- data.frame(A = a_Y, k = kk, L1 = df_base$L1, L2 = df_base$L2,
+                        L3 = df_base$L3, L4 = df_base$L4)
+    hazD <- predict(haz_mod_D, newdata = newD, type = "response")
+    hazY <- predict(haz_mod_Y, newdata = newY, type = "response")
+    CIF   <- CIF + Spred * (1 - hazD) * hazY
+    Spred <- Spred * (1 - hazD) * (1 - hazY)
+  }
+  mean(CIF)
+}
 
 # --- Étape 1 - Modèle de censure et poids IPCW
 
 late <- subset(df, k > 50)
-modC <- glm(C ~ A + L1 + L2 + L3 + L4, data = late, family = binomial)
+modC <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late, family = binomial)
 df$predC <- 1
 df$predC[df$k > 50] <- 1 - predict(modC, newdata = df[df$k > 50, ], type = "response")
 df <- df |>
@@ -330,6 +354,21 @@ ipw_sep <- sum(sapply(1:K, function(kk) {
 effet_separable_ipw <- ipw_sep - ipw_tot_0
 effet_separable_ipw
 
+# --- Étape 6 - Décomposer l'effet total en direct + indirect
+
+## Les 4 coins du carre (a_Y, a_D)
+g00 <- gcomp_CIF(0, 0); g11 <- gcomp_CIF(1, 1)   # bras observes
+g10 <- gcomp_CIF(1, 0); g01 <- gcomp_CIF(0, 1)   # combinaisons "croisees"
+
+direct_aD0   <- g10 - g00   # effet direct separable (a_D = 0)
+indirect_aY1 <- g11 - g10   # effet indirect separable (a_Y = 1)
+indirect_aY0 <- g01 - g00   # effet indirect separable (a_Y = 0)
+direct_aD1   <- g11 - g01   # effet direct separable (a_D = 1)
+
+c(effet_total     = g11 - g00,
+  decomposition_1 = direct_aD0 + indirect_aY1,
+  decomposition_2 = indirect_aY0 + direct_aD1)
+
 
 # ========================================================================
 # Conclusion : comparaison des methodes
@@ -384,7 +423,7 @@ s36_gform <- c(mean(predict_gform(0, haz_mod)), mean(predict_gform(1, haz_mod)))
 ## Modele de censure restreint a la periode reellement a risque (k > 50 : personne
 ## n'est censure avant, cf. Partie 1)
 late_cens <- subset(df, k > 50)
-cens_mod <- glm(C ~ A + L1 + L2 + L3 + L4, data = late_cens, family = binomial)
+cens_mod <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late_cens, family = binomial)
 df$p_cens <- 0
 df$p_cens[df$k > 50] <- predict(cens_mod, newdata = df[df$k > 50, ], type = "response")
 df <- df |>
@@ -443,7 +482,7 @@ direct_aD0   <- g_sep - g_tot_0
 ## ---- Les 3 estimands par IPW ----------------------------------------------------
 ## Meme restriction que ci-dessus pour le modele de censure (k > 50)
 late <- subset(df, k > 50)
-modC <- glm(C ~ A + L1 + L2 + L3 + L4, data = late, family = binomial)
+modC <- glm(C ~ k + A + L1 + L2 + L3 + L4, data = late, family = binomial)
 df$predC <- 1
 df$predC[df$k > 50] <- 1 - predict(modC, newdata = df[df$k > 50, ], type = "response")
 df <- df |> group_by(id) |> mutate(cumPredC = cumprod(predC)) |> ungroup()
