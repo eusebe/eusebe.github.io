@@ -60,6 +60,7 @@ paths(g, from = "A", to = "Y", Z = c("C", "G"))
 
 
 
+# Pourquoi deux chemins sont-ils ouverts ?
 
 # ------------------------------------------------------------------------
 # Les ensembles minimaux (questions 3 et 4)

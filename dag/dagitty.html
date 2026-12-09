@@ -2068,7 +2068,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">09 décembre 2026</p>
     </div>
   </div>
     
@@ -2229,7 +2229,14 @@ FALSE  TRUE  TRUE FALSE FALSE FALSE  TRUE </code></pre>
 <pre><code>[1] "A -&gt; D -&gt; Y"           "A &lt;- E -&gt; C &lt;- F -&gt; Y"</code></pre>
 </div>
 </div>
-</details></section><section id="les-ensembles-minimaux-questions-3-et-4" class="level2" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="les-ensembles-minimaux-questions-3-et-4">
+</details><p><em>Pourquoi deux chemins sont-ils ouverts ?</em></p>
+<p>(Réfléchissez… puis cliquez pour avoir la réponse)</p>
+<details><summary>Réponse</summary><ul>
+<li>
+<code>A -&gt; D -&gt; Y</code> est le chemin <strong>causal</strong> : il doit rester ouvert, ce n’est pas un problème.</li>
+<li>
+<code>A &lt;- E -&gt; C &lt;- F -&gt; Y</code> est le chemin <strong>non causal</strong> ouvert par l’ajustement sur le collider <span class="math inline">\(C\)</span> : c’est lui qui rend l’ensemble (a) non valide.</li>
+</ul></details></section><section id="les-ensembles-minimaux-questions-3-et-4" class="level2" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="les-ensembles-minimaux-questions-3-et-4">
 <span class="header-section-number">1.4</span> Les ensembles minimaux (questions 3 et 4)</h2>
 <p>La fonction <code>adjustmentSets(g, exposure = "A", outcome = "Y")</code> donne les ensembles d’ajustement <strong>minimaux</strong>, parmi les variables mesurées. Avec l’option <code>type = "all"</code>, elle donne tous les ensembles valides.</p>
 <p><em>Vérifiez votre réponse à la question 3.</em></p>
@@ -2245,7 +2252,8 @@ FALSE  TRUE  TRUE FALSE FALSE FALSE  TRUE </code></pre>
 { C, E, G }</code></pre>
 </div>
 </div>
-</details><p><em>Question 4 : déclarez maintenant <span class="math inline">\(E\)</span> et <span class="math inline">\(F\)</span> comme non mesurés (fonction <code>latents</code>), et cherchez à nouveau les ensembles minimaux. Qu’en concluez-vous ?</em></p>
+</details><p><code>adjustmentSets</code> ne s’intéresse qu’au biais, pas à la précision : c’est à vous de voir qu’on peut ajouter <span class="math inline">\(B\)</span> à ces ensembles (facteur pronostique, cause de <span class="math inline">\(Y\)</span> uniquement), ce qui améliore la précision sans introduire de biais.</p>
+<p><em>Question 4 : déclarez maintenant <span class="math inline">\(E\)</span> et <span class="math inline">\(F\)</span> comme non mesurés (fonction <code>latents</code>), et cherchez à nouveau les ensembles minimaux. Qu’en concluez-vous ?</em></p>
 <div id="qwebr-insertion-location-8"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div class="cell">
