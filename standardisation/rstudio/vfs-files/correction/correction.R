@@ -29,7 +29,9 @@ library(gtsummary)
 tbl_summary(df,
             include = c(age, sexe.f, tabac.f, alcool.f, logbili, vih.f, deces1an),
             by = trt.f,
-            statistic = all_continuous() ~ "{mean} ({sd})")
+            statistic = all_continuous() ~ "{mean} ({sd})") |>
+  as_gt() |>
+  print(view = TRUE)
 
 df <- df[df$vih == 0, ] # uniquement les lignes où vih vaut 0
 df$vih <- NULL          # suppression de la colonne vih
