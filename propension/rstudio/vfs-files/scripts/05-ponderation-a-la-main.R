@@ -61,12 +61,20 @@ mod.vac <- glm(A ~ L, data = vac, family = binomial)
 vac$score <- predict(mod.vac, type = "response")
 tapply(vac$score, vac$L, mean) # un score par strate
 
-## Poids, et risques pondérés dans chaque groupe
+## Poids
 vac$wate <- ifelse(vac$A == 1, 1 / vac$score, 1 / (1 - vac$score))
 vac$watt <- ifelse(vac$A == 1, 1, vac$score / (1 - vac$score))
-tapply(vac$Y * vac$wate, vac$A, sum) / tapply(vac$wate, vac$A, sum) # ATE
-tapply(vac$Y * vac$watt, vac$A, sum) / tapply(vac$watt, vac$A, sum) # ATT
 
-## Taille des pseudo-populations, par groupe et par strate
+## Taille des pseudo-populations (poids ATE), par strate et par groupe
 xtabs(wate ~ L + A, data = vac)
+
+## Risques pondérés dans chaque groupe (0 : non vaccinés, 1 : vaccinés)
+r.ate <- tapply(vac$Y * vac$wate, vac$A, sum) / tapply(vac$wate, vac$A, sum)
+r.att <- tapply(vac$Y * vac$watt, vac$A, sum) / tapply(vac$watt, vac$A, sum)
+r.ate
+r.att
+
+## Différences de risques : vaccinés moins non vaccinés
+r.ate["1"] - r.ate["0"] # ATE
+r.att["1"] - r.att["0"] # ATT
 

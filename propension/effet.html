@@ -2061,7 +2061,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">10 décembre 2026</p>
     </div>
   </div>
     
@@ -2180,7 +2180,17 @@ Note
 <p>La différence de survie à 10 ans n’est pas la seule mesure d’association possible : on peut aussi estimer un <strong>hazard ratio marginal</strong> avec un modèle de Cox ne contenant que le traitement, estimé dans l’échantillon apparié ou pondéré. Comme vu en cours, la variance doit tenir compte de l’appariement (paires corrélées) ou de la pondération (individus comptés plusieurs fois) : on utilise une <strong>variance robuste</strong>. Vous pouvez directement exécuter le code ci-dessous.</p>
 <div id="qwebr-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="callout callout-style-default callout-note callout-titled">
+<details><summary>Voir le résultat</summary><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>    exp(coef) exp(-coef) lower .95 upper .95
+trt 0.8095438   1.235264 0.6735716 0.9729643</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    exp(coef) exp(-coef) lower .95 upper .95
+trt 0.8462995   1.181615 0.6941594  1.031784</code></pre>
+</div>
+</div>
+</details><div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2198,7 +2208,7 @@ Note
 <p>Tracer les courbes de Kaplan-Meier pondérées aide à comprendre la différence entre ATE et ATT. Vous pouvez directement exécuter le code ci-dessous : les courbes non ajustées sont en pointillés.</p>
 <div id="qwebr-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="effet_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="864"></p>
@@ -2206,7 +2216,7 @@ Note
 </div>
 </div>
 </div>
-<p><em>Pourquoi, avec la pondération ATT, la courbe des individus greffés est-elle identique à la courbe non ajustée ?</em></p>
+</details><p><em>Pourquoi, avec la pondération ATT, la courbe des individus greffés est-elle identique à la courbe non ajustée ?</em></p>
 <p>(Réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><ul>
 <li>Avec la pondération <strong>ATE</strong>, les deux groupes sont repondérés pour ressembler à l’ensemble de la population : les deux courbes changent par rapport à l’analyse non ajustée.</li>

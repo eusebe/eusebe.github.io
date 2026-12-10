@@ -370,7 +370,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"## Vous pouvez utiliser ce bloc comme calculatrice, par exemple :\n400 / 500","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"## Base individuelle : une ligne par personne\ntab \u003c- data.frame(L = c(0, 0, 1, 1, 2, 2), A = c(1, 0, 1, 0, 1, 0),\n                  n = c(400, 100, 150, 150, 40, 160),\n                  y = c(20, 10, 15, 30, 10, 64))\nvac \u003c- do.call(rbind, lapply(1:6, function(i)\n  data.frame(L = factor(tab$L[i]), A = tab$A[i],\n             Y = rep(c(1, 0), c(tab$y[i], tab$n[i] - tab$y[i])))))\n\n## Score de propension\nmod.vac \u003c- glm(A ~ L, data = vac, family = binomial)\nvac$score \u003c- predict(mod.vac, type = \"response\")\ntapply(vac$score, vac$L, mean) # un score par strate\n\n## Poids, et risques pondérés dans chaque groupe\nvac$wate \u003c- ifelse(vac$A == 1, 1 / vac$score, 1 / (1 - vac$score))\nvac$watt \u003c- ifelse(vac$A == 1, 1, vac$score / (1 - vac$score))\ntapply(vac$Y * vac$wate, vac$A, sum) / tapply(vac$wate, vac$A, sum) # ATE\ntapply(vac$Y * vac$watt, vac$A, sum) / tapply(vac$watt, vac$A, sum) # ATT\n\n## Taille des pseudo-populations, par groupe et par strate\nxtabs(wate ~ L + A, data = vac)","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qwebrCellDetails = [{"code":"## Vous pouvez utiliser ce bloc comme calculatrice, par exemple :\n400 / 500","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"## Base individuelle : une ligne par personne\ntab \u003c- data.frame(L = c(0, 0, 1, 1, 2, 2), A = c(1, 0, 1, 0, 1, 0),\n                  n = c(400, 100, 150, 150, 40, 160),\n                  y = c(20, 10, 15, 30, 10, 64))\nvac \u003c- do.call(rbind, lapply(1:6, function(i)\n  data.frame(L = factor(tab$L[i]), A = tab$A[i],\n             Y = rep(c(1, 0), c(tab$y[i], tab$n[i] - tab$y[i])))))\n\n## Score de propension\nmod.vac \u003c- glm(A ~ L, data = vac, family = binomial)\nvac$score \u003c- predict(mod.vac, type = \"response\")\ntapply(vac$score, vac$L, mean) # un score par strate\n\n## Poids\nvac$wate \u003c- ifelse(vac$A == 1, 1 / vac$score, 1 / (1 - vac$score))\nvac$watt \u003c- ifelse(vac$A == 1, 1, vac$score / (1 - vac$score))\n\n## Taille des pseudo-populations (poids ATE), par strate et par groupe\nxtabs(wate ~ L + A, data = vac)\n\n## Risques pondérés dans chaque groupe (0 : non vaccinés, 1 : vaccinés)\nr.ate \u003c- tapply(vac$Y * vac$wate, vac$A, sum) / tapply(vac$wate, vac$A, sum)\nr.att \u003c- tapply(vac$Y * vac$watt, vac$A, sum) / tapply(vac$watt, vac$A, sum)\nr.ate\nr.att\n\n## Différences de risques : vaccinés moins non vaccinés\nr.ate[\"1\"] - r.ate[\"0\"] # ATE\nr.att[\"1\"] - r.att[\"0\"] # ATT","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 </script><script type="module">
 // Declare startupMessageQWebR globally
@@ -2051,7 +2051,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">10 décembre 2026</p>
     </div>
   </div>
     
@@ -2261,8 +2261,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <p>Risque d’hospitalisation pondéré chez les non vaccinés : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.19&quot;,&quot;.19&quot;]"></p>
 <p>Différence de risques pondérée (ATE), risque pondéré des vaccinés moins risque pondéré des non vaccinés : <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;-0.085&quot;,&quot;-.085&quot;]"></p>
 Comparez ces résultats à ceux de la standardisation (TP d’hier). Quelle proposition explique le mieux ce résultat ?
-<div id="radio_UWUSJKAKCS" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_UWUSJKAKCS" value="answer"><span>Avec un unique facteur de confusion catégoriel, aucune hypothèse de forme de modèle n'est nécessaire : les deux méthodes, qui reposent sur les mêmes hypothèses d'identification, donnent exactement la même estimation.</span></label><label><input type="radio" autocomplete="off" name="radio_UWUSJKAKCS" value=""><span>C'est une coïncidence liée aux effectifs choisis.</span></label><label><input type="radio" autocomplete="off" name="radio_UWUSJKAKCS" value=""><span>La pondération ne nécessite pas l'hypothèse d'échangeabilité conditionnelle.</span></label><label><input type="radio" autocomplete="off" name="radio_UWUSJKAKCS" value=""><span>La pondération estime l'ATT, et la standardisation l'ATE : ces deux effets sont toujours égaux.</span></label>
+<div id="radio_MPNBATJGFS" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_MPNBATJGFS" value="answer"><span>Avec un unique facteur de confusion catégoriel, aucune hypothèse de forme de modèle n'est nécessaire : les deux méthodes, qui reposent sur les mêmes hypothèses d'identification, donnent exactement la même estimation.</span></label><label><input type="radio" autocomplete="off" name="radio_MPNBATJGFS" value=""><span>C'est une coïncidence liée aux effectifs choisis.</span></label><label><input type="radio" autocomplete="off" name="radio_MPNBATJGFS" value=""><span>La pondération ne nécessite pas l'hypothèse d'échangeabilité conditionnelle.</span></label><label><input type="radio" autocomplete="off" name="radio_MPNBATJGFS" value=""><span>La pondération estime l'ATT, et la standardisation l'ATE : ces deux effets sont toujours égaux.</span></label>
 </div>
 <p>(Calculez et réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p>Vaccinés : <span class="math inline">\((25 + 30 + 50)/1000 = 105/1000 = 0{,}105\)</span>. Non vaccinés : <span class="math inline">\((50 + 60 + 80)/1000 = 190/1000 = 0{,}19\)</span>. ATE <span class="math inline">\(= -0{,}085\)</span>.</p>
@@ -2283,10 +2283,39 @@ Comparez ces résultats à ceux de la standardisation (TP d’hier). Quelle prop
 <p>Contrairement à la pondération visant l’ATE, seuls les non vaccinés sont repondérés, pour ressembler à la population cible (les vaccinés).</p>
 </details></section><section id="vérification-avec-r" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="vérification-avec-r">
 <span class="header-section-number">5.6</span> Vérification avec R</h2>
-<p>Le code ci-dessous crée la base de données individuelles correspondant au tableau (une ligne par personne), estime le score de propension par régression logistique, puis calcule les risques pondérés. Vous pouvez directement l’exécuter : on retrouve exactement les résultats du calcul à la main.</p>
+<p>Le code ci-dessous crée la base de données individuelles correspondant au tableau (une ligne par personne), estime le score de propension par régression logistique, puis calcule les poids, les risques pondérés et les différences de risques (ATE et ATT). Vous pouvez directement l’exécuter : on retrouve exactement les résultats du calcul à la main.</p>
 <div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Bravo, vous avez terminé cette partie du TP !</p>
+<details><summary>Voir le résultat</summary><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>  0   1   2 
+0.8 0.5 0.2 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   A
+L     0   1
+  0 500 500
+  1 300 300
+  2 200 200</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    0     1 
+0.190 0.105 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         0          1 
+0.14576271 0.07627119 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     1 
+-0.085 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          1 
+-0.06949153 </code></pre>
+</div>
+</div>
+</details><p>Bravo, vous avez terminé cette partie du TP !</p>
 <p>Pour passer à la suite, appuyez sur le lien en bas à droite de cette page (ou sur la partie suivante à gauche) !</p>
 
 

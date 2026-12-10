@@ -405,7 +405,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"if (Sys.info()[\"nodename\"] == \"emscripten\") {\n  base_url \u003c- sub(\"/[^/]*$\", \"/\", quarto_page_url)\n  download.file(paste0(base_url, \"df.RData\"), \"df.RData\", quiet = TRUE)\n}\nload(\"df.RData\")","id":1,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"load(\"df.RData\")\ndf \u003c- df[df$vih == 0, ]\ndf$vih \u003c- NULL\ndf$vih.f \u003c- NULL\nnrow(df)","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":3,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"library(gtsummary)\ntbl_summary(df,\n            include = c(age, sexe.f, tabac.f, alcool.f, logbili),\n            by = trt.f,\n            statistic = all_continuous() ~ \"{mean} ({sd})\")","id":4,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-4","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":5,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-5","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"library(cobalt)\ndiffs \u003c- bal.tab(trt ~ age + sexe.f + tabac.f + alcool.f + logbili,\n                 data = df, binary = \"std\")\ndiffs\nlove.plot(diffs, thresholds = 0.1)","id":6,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-6","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"library(ggplot2)\nggplot(df, aes(x = logbili, fill = trt.f)) +\n  geom_density(alpha = 0.5) +\n  theme(legend.position = \"bottom\")","id":7,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-7","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qwebrCellDetails = [{"code":"if (Sys.info()[\"nodename\"] == \"emscripten\") {\n  base_url \u003c- sub(\"/[^/]*$\", \"/\", quarto_page_url)\n  download.file(paste0(base_url, \"df.RData\"), \"df.RData\", quiet = TRUE)\n}\nload(\"df.RData\")","id":1,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"load(\"df.RData\")\ndf \u003c- df[df$vih == 0, ]\ndf$vih \u003c- NULL\ndf$vih.f \u003c- NULL\nnrow(df)","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":3,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"library(gtsummary)\ntbl_summary(df,\n            include = c(age, sexe.f, tabac.f, alcool.f, logbili),\n            by = trt.f,\n            statistic = all_continuous() ~ \"{mean} ({sd})\") |>\n  as_gt() |>\n  print(view = TRUE)","id":4,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-4","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":5,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-5","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"library(cobalt)\ndiffs \u003c- bal.tab(trt ~ age + sexe.f + tabac.f + alcool.f + logbili,\n                 data = df, binary = \"std\")\ndiffs\nlove.plot(diffs, thresholds = 0.1)","id":6,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-6","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"library(ggplot2)\nggplot(df, aes(x = logbili, fill = trt.f)) +\n  geom_density(alpha = 0.5) +\n  theme(legend.position = \"bottom\")","id":7,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-7","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 </script><script type="module">
 // Declare startupMessageQWebR globally
@@ -2090,7 +2090,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">10 décembre 2026</p>
     </div>
   </div>
     
@@ -2275,25 +2275,25 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
 <p>Vous pouvez directement exécuter le code ci-dessous.</p>
 <div id="qwebr-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
 <div class="cell-output-display">
-<div id="fyycjpawht" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fyycjpawht table {
+<div id="mmzyfdlyod" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mmzyfdlyod table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fyycjpawht thead, #fyycjpawht tbody, #fyycjpawht tfoot, #fyycjpawht tr, #fyycjpawht td, #fyycjpawht th {
+#mmzyfdlyod thead, #mmzyfdlyod tbody, #mmzyfdlyod tfoot, #mmzyfdlyod tr, #mmzyfdlyod td, #mmzyfdlyod th {
   border-style: none;
 }
 
-#fyycjpawht p {
+#mmzyfdlyod p {
   margin: 0;
   padding: 0;
 }
 
-#fyycjpawht .gt_table {
+#mmzyfdlyod .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2319,12 +2319,12 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-left-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_caption {
+#mmzyfdlyod .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fyycjpawht .gt_title {
+#mmzyfdlyod .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2336,7 +2336,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-bottom-width: 0;
 }
 
-#fyycjpawht .gt_subtitle {
+#mmzyfdlyod .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2348,7 +2348,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-top-width: 0;
 }
 
-#fyycjpawht .gt_heading {
+#mmzyfdlyod .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2360,13 +2360,13 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-right-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_bottom_border {
+#mmzyfdlyod .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_col_headings {
+#mmzyfdlyod .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2381,7 +2381,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-right-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_col_heading {
+#mmzyfdlyod .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2401,7 +2401,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   overflow-x: hidden;
 }
 
-#fyycjpawht .gt_column_spanner_outer {
+#mmzyfdlyod .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2413,15 +2413,15 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   padding-right: 4px;
 }
 
-#fyycjpawht .gt_column_spanner_outer:first-child {
+#mmzyfdlyod .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fyycjpawht .gt_column_spanner_outer:last-child {
+#mmzyfdlyod .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fyycjpawht .gt_column_spanner {
+#mmzyfdlyod .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2433,11 +2433,11 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   width: 100%;
 }
 
-#fyycjpawht .gt_spanner_row {
+#mmzyfdlyod .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fyycjpawht .gt_group_heading {
+#mmzyfdlyod .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2463,7 +2463,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   text-align: left;
 }
 
-#fyycjpawht .gt_empty_group_heading {
+#mmzyfdlyod .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2478,15 +2478,15 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   vertical-align: middle;
 }
 
-#fyycjpawht .gt_from_md > :first-child {
+#mmzyfdlyod .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fyycjpawht .gt_from_md > :last-child {
+#mmzyfdlyod .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fyycjpawht .gt_row {
+#mmzyfdlyod .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2505,7 +2505,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   overflow-x: hidden;
 }
 
-#fyycjpawht .gt_stub {
+#mmzyfdlyod .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2518,7 +2518,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   padding-right: 5px;
 }
 
-#fyycjpawht .gt_stub_row_group {
+#mmzyfdlyod .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2532,15 +2532,15 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   vertical-align: top;
 }
 
-#fyycjpawht .gt_row_group_first td {
+#mmzyfdlyod .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fyycjpawht .gt_row_group_first th {
+#mmzyfdlyod .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fyycjpawht .gt_summary_row {
+#mmzyfdlyod .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2550,16 +2550,16 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   padding-right: 5px;
 }
 
-#fyycjpawht .gt_first_summary_row {
+#mmzyfdlyod .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_first_summary_row.thick {
+#mmzyfdlyod .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fyycjpawht .gt_last_summary_row {
+#mmzyfdlyod .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2569,7 +2569,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-bottom-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_grand_summary_row {
+#mmzyfdlyod .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2579,7 +2579,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   padding-right: 5px;
 }
 
-#fyycjpawht .gt_first_grand_summary_row {
+#mmzyfdlyod .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2589,7 +2589,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-top-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_last_grand_summary_row_top {
+#mmzyfdlyod .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2599,11 +2599,11 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-bottom-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_striped {
+#mmzyfdlyod .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fyycjpawht .gt_table_body {
+#mmzyfdlyod .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2612,7 +2612,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-bottom-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_footnotes {
+#mmzyfdlyod .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2626,7 +2626,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-right-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_footnote {
+#mmzyfdlyod .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2635,7 +2635,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   padding-right: 5px;
 }
 
-#fyycjpawht .gt_sourcenotes {
+#mmzyfdlyod .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2649,7 +2649,7 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   border-right-color: #D3D3D3;
 }
 
-#fyycjpawht .gt_sourcenote {
+#mmzyfdlyod .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2657,72 +2657,72 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
   padding-right: 5px;
 }
 
-#fyycjpawht .gt_left {
+#mmzyfdlyod .gt_left {
   text-align: left;
 }
 
-#fyycjpawht .gt_center {
+#mmzyfdlyod .gt_center {
   text-align: center;
 }
 
-#fyycjpawht .gt_right {
+#mmzyfdlyod .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fyycjpawht .gt_font_normal {
+#mmzyfdlyod .gt_font_normal {
   font-weight: normal;
 }
 
-#fyycjpawht .gt_font_bold {
+#mmzyfdlyod .gt_font_bold {
   font-weight: bold;
 }
 
-#fyycjpawht .gt_font_italic {
+#mmzyfdlyod .gt_font_italic {
   font-style: italic;
 }
 
-#fyycjpawht .gt_super {
+#mmzyfdlyod .gt_super {
   font-size: 65%;
 }
 
-#fyycjpawht .gt_footnote_marks {
+#mmzyfdlyod .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fyycjpawht .gt_asterisk {
+#mmzyfdlyod .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fyycjpawht .gt_indent_1 {
+#mmzyfdlyod .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fyycjpawht .gt_indent_2 {
+#mmzyfdlyod .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fyycjpawht .gt_indent_3 {
+#mmzyfdlyod .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fyycjpawht .gt_indent_4 {
+#mmzyfdlyod .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fyycjpawht .gt_indent_5 {
+#mmzyfdlyod .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fyycjpawht .katex-display {
+#mmzyfdlyod .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fyycjpawht div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mmzyfdlyod div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2813,7 +2813,7 @@ N = 383<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </div>
 </div>
 </div>
-</section><section id="différences-standardisées" class="level3" data-number="1.4.2"><h3 data-number="1.4.2" class="anchored" data-anchor-id="différences-standardisées">
+</details></section><section id="différences-standardisées" class="level3" data-number="1.4.2"><h3 data-number="1.4.2" class="anchored" data-anchor-id="différences-standardisées">
 <span class="header-section-number">1.4.2</span> Différences standardisées</h3>
 <p>Comme vu en cours, on ne compare pas les groupes avec des tests statistiques, mais avec des <strong>différences standardisées</strong>. Pour une variable continue : <span class="math display">\[d = \frac{m_1 - m_0}{\sqrt{\frac{s^2_1+s^2_0}{2}}}\]</span> où <span class="math inline">\(m_k\)</span> et <span class="math inline">\(s^2_k\)</span> sont la moyenne et la variance dans le groupe de traitement <span class="math inline">\(k\)</span>.</p>
 <p><em>Calculez la différence standardisée pour l’âge.</em></p>
@@ -2835,7 +2835,7 @@ N = 383<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </details><p>Le calcul doit être réalisé pour chaque caractéristique. La fonction <code>bal.tab</code> du package <code>cobalt</code> le fait pour toutes les variables à la fois, et la fonction <code>love.plot</code> les représente graphiquement. Vous pouvez directement exécuter le code ci-dessous.</p>
 <div id="qwebr-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Note: `s.d.denom` not specified; assuming "pooled".</code></pre>
 </div>
@@ -2861,7 +2861,7 @@ All    1530     383</code></pre>
 </div>
 </div>
 </div>
-<p>Le premier argument est une formule : à gauche l’exposition, à droite les variables à comparer. Pour les variables catégorielles, l’option <code>binary = "std"</code> demande des différences de proportions <em>standardisées</em>.</p>
+</details><p>Le premier argument est une formule : à gauche l’exposition, à droite les variables à comparer. Pour les variables catégorielles, l’option <code>binary = "std"</code> demande des différences de proportions <em>standardisées</em>.</p>
 <p>Le déséquilibre peut aussi s’examiner sur toute la distribution d’une variable, et pas seulement sur sa moyenne :</p>
 <div id="qwebr-insertion-location-7"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>

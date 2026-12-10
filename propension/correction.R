@@ -41,7 +41,9 @@ library(gtsummary)
 tbl_summary(df,
             include = c(age, sexe.f, tabac.f, alcool.f, logbili),
             by = trt.f,
-            statistic = all_continuous() ~ "{mean} ({sd})")
+            statistic = all_continuous() ~ "{mean} ({sd})") |>
+  as_gt() |>
+  print(view = TRUE)
 
 # --- Différences standardisées
 
@@ -228,14 +230,22 @@ mod.vac <- glm(A ~ L, data = vac, family = binomial)
 vac$score <- predict(mod.vac, type = "response")
 tapply(vac$score, vac$L, mean) # un score par strate
 
-## Poids, et risques pondérés dans chaque groupe
+## Poids
 vac$wate <- ifelse(vac$A == 1, 1 / vac$score, 1 / (1 - vac$score))
 vac$watt <- ifelse(vac$A == 1, 1, vac$score / (1 - vac$score))
-tapply(vac$Y * vac$wate, vac$A, sum) / tapply(vac$wate, vac$A, sum) # ATE
-tapply(vac$Y * vac$watt, vac$A, sum) / tapply(vac$watt, vac$A, sum) # ATT
 
-## Taille des pseudo-populations, par groupe et par strate
+## Taille des pseudo-populations (poids ATE), par strate et par groupe
 xtabs(wate ~ L + A, data = vac)
+
+## Risques pondérés dans chaque groupe (0 : non vaccinés, 1 : vaccinés)
+r.ate <- tapply(vac$Y * vac$wate, vac$A, sum) / tapply(vac$wate, vac$A, sum)
+r.att <- tapply(vac$Y * vac$watt, vac$A, sum) / tapply(vac$watt, vac$A, sum)
+r.ate
+r.att
+
+## Différences de risques : vaccinés moins non vaccinés
+r.ate["1"] - r.ate["0"] # ATE
+r.att["1"] - r.att["0"] # ATT
 
 
 # ========================================================================
@@ -245,14 +255,15 @@ xtabs(wate ~ L + A, data = vac)
 # --- Calcul des poids
 
 e <- df$score
+## h(e) pour chaque pondération
+h.atc <- 1 - e            # ATC
+h.atm <- pmin(e, 1 - e)   # matching weights
+h.ato <- e * (1 - e)      # overlap weights
 ## Formule générale : h(e)/e chez les traités, h(e)/(1 - e) chez les non traités
-poids <- function(h) ifelse(df$trt == 1, h / e, h / (1 - e))
-df$watc <- poids(1 - e)          # ATC
-df$watm <- poids(pmin(e, 1 - e)) # matching weights
-df$wato <- poids(e * (1 - e))    # overlap weights
-## Vérification : on retrouve les poids ATE et ATT de la partie précédente
-all.equal(poids(1), df$wate)
-all.equal(poids(e), df$watt)
+df$watc <- ifelse(df$trt == 1, h.atc / e, h.atc / (1 - e))
+df$watm <- ifelse(df$trt == 1, h.atm / e, h.atm / (1 - e))
+df$wato <- ifelse(df$trt == 1, h.ato / e, h.ato / (1 - e))
+summary(df[, c("watc", "watm", "wato")])
 
 # --- Distribution des poids
 

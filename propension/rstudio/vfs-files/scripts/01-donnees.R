@@ -71,7 +71,9 @@ library(gtsummary)
 tbl_summary(df,
             include = c(age, sexe.f, tabac.f, alcool.f, logbili),
             by = trt.f,
-            statistic = all_continuous() ~ "{mean} ({sd})")
+            statistic = all_continuous() ~ "{mean} ({sd})") |>
+  as_gt() |>
+  print(view = TRUE)
 
 
 # ------------------------------------------------------------------------

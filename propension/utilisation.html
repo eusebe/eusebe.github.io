@@ -2084,7 +2084,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">10 décembre 2026</p>
     </div>
   </div>
     
@@ -2141,7 +2141,79 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
 </details><p>Examinons l’équilibre dans chaque strate. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé la variable <code>score.quint</code>).</p>
 <div id="qwebr-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Balance by subclass
+ - - - Subclass 1 - - - 
+                   Type Diff.Adj
+age             Contin.  -0.0366
+sexe.f_Femme     Binary  -0.1467
+tabac.f_Fumeur   Binary   0.0427
+alcool.f_Jamais  Binary  -0.0080
+alcool.f_Modere  Binary   0.2614
+alcool.f_Trop    Binary  -0.3314
+logbili         Contin.   0.0937
+
+ - - - Subclass 2 - - - 
+                   Type Diff.Adj
+age             Contin.   0.0696
+sexe.f_Femme     Binary   0.0635
+tabac.f_Fumeur   Binary   0.0892
+alcool.f_Jamais  Binary   0.0945
+alcool.f_Modere  Binary  -0.1290
+alcool.f_Trop    Binary   0.0521
+logbili         Contin.  -0.0283
+
+ - - - Subclass 3 - - - 
+                   Type Diff.Adj
+age             Contin.   0.0711
+sexe.f_Femme     Binary  -0.0810
+tabac.f_Fumeur   Binary  -0.0812
+alcool.f_Jamais  Binary  -0.2158
+alcool.f_Modere  Binary  -0.0223
+alcool.f_Trop    Binary   0.2945
+logbili         Contin.   0.1787
+
+ - - - Subclass 4 - - - 
+                   Type Diff.Adj
+age             Contin.  -0.0602
+sexe.f_Femme     Binary  -0.0363
+tabac.f_Fumeur   Binary   0.0906
+alcool.f_Jamais  Binary   0.1450
+alcool.f_Modere  Binary  -0.0930
+alcool.f_Trop    Binary  -0.0571
+logbili         Contin.  -0.1004
+
+ - - - Subclass 5 - - - 
+                   Type Diff.Adj
+age             Contin.  -0.0217
+sexe.f_Femme     Binary   0.1524
+tabac.f_Fumeur   Binary  -0.0895
+alcool.f_Jamais  Binary   0.0798
+alcool.f_Modere  Binary  -0.0075
+alcool.f_Trop    Binary  -0.0884
+logbili         Contin.   0.0774
+
+Balance measures across subclasses
+                   Type Diff.Un Diff.Adj
+age             Contin. -0.0085   0.0045
+sexe.f_Femme     Binary  0.0262  -0.0096
+tabac.f_Fumeur   Binary  0.0750   0.0103
+alcool.f_Jamais  Binary  0.1586   0.0190
+alcool.f_Modere  Binary -0.0601   0.0021
+alcool.f_Trop    Binary -0.1167  -0.0261
+logbili         Contin.  0.3699   0.0443
+
+Sample sizes by subclass
+        [0.0576,0.143] (0.143,0.177] (0.177,0.209] (0.209,0.253] (0.253,0.466]
+Control            340           326           304           282           278
+Treated             43            56            79           100           105
+Total              383           382           383           382           383
+         All
+Control 1530
+Treated  383
+Total   1913</code></pre>
+</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="utilisation_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -2149,13 +2221,22 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
 </div>
 </div>
 </div>
-<p>Les déséquilibres ont été largement réduits en moyenne, mais pas toujours suffisamment dans chaque strate (<strong>confusion résiduelle</strong> possible au sein des strates).</p>
+</details><p>Les déséquilibres ont été largement réduits en moyenne, mais pas toujours suffisamment dans chaque strate (<strong>confusion résiduelle</strong> possible au sein des strates).</p>
 </section><section id="appariement" class="level2" data-number="3.3"><h2 data-number="3.3" class="anchored" data-anchor-id="appariement">
 <span class="header-section-number">3.3</span> Appariement</h2>
 <p>L’appariement associe à chaque individu traité un individu non traité ayant un score de propension proche. Nous allons utiliser le package <code>MatchIt</code> pour l’algorithme le plus utilisé dans la littérature : appariement 1:1 <em>greedy</em>, sans remise, sur le logit du score de propension, avec un <em>caliper</em> de 0,2 écart-type. Vous pouvez directement exécuter le code ci-dessous.</p>
 <div id="qwebr-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>A `matchit` object
+ - method: 1:1 nearest neighbor matching without replacement
+ - distance: User-defined [caliper]
+ - caliper: &lt;distance&gt; (0.084)
+ - number of obs.: 1913 (original), 766 (matched)
+ - target estimand: ATT
+ - covariates: age, sexe.f, tabac.f, alcool.f, logbili</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>              Control Treated
 All (ESS)        1530     383
@@ -2166,13 +2247,31 @@ Unmatched        1147       0
 Discarded           0       0</code></pre>
 </div>
 </div>
-<p><em>Combien d’individus traités n’ont pas été appariés ? Quelle population l’échantillon apparié représente-t-il ?</em></p>
+</details><p><em>Combien d’individus traités n’ont pas été appariés ? Quelle population l’échantillon apparié représente-t-il ?</em></p>
 <p>(Réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p>Le tableau <code>summary(m.out)$nn</code> donne, pour chaque groupe, le nombre d’individus appariés (<em>Matched</em>) et non appariés (<em>Unmatched</em>). Ici, tous les individus traités ont trouvé un non traité suffisamment proche (dans le caliper), et les non traités restants ne sont pas utilisés. L’échantillon apparié est construit autour des individus traités : l’appariement 1:1 sans remise estime donc l’<strong>ATT</strong> (si des traités n’avaient pas pu être appariés, la population cible serait un peu différente de l’ensemble des traités).</p>
 </details><p>L’objet <code>m.out</code> peut être utilisé avec <code>bal.tab</code> et <code>love.plot</code> pour étudier l’équilibre après appariement :</p>
 <div id="qwebr-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Balance Measures
+                    Type Diff.Un Diff.Adj
+distance        Distance  0.4305   0.0017
+age              Contin. -0.0085   0.0491
+sexe.f_Femme      Binary  0.0262  -0.0053
+tabac.f_Fumeur    Binary  0.0757  -0.0597
+alcool.f_Jamais   Binary  0.1544   0.0270
+alcool.f_Modere   Binary -0.0602  -0.0262
+alcool.f_Trop     Binary -0.1228   0.0000
+logbili          Contin.  0.3808   0.0062
+
+Sample sizes
+          Control Treated
+All          1530     383
+Matched       383     383
+Unmatched    1147       0</code></pre>
+</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="utilisation_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
@@ -2180,7 +2279,7 @@ Discarded           0       0</code></pre>
 </div>
 </div>
 </div>
-</section><section id="pondération" class="level2" data-number="3.4"><h2 data-number="3.4" class="anchored" data-anchor-id="pondération">
+</details></section><section id="pondération" class="level2" data-number="3.4"><h2 data-number="3.4" class="anchored" data-anchor-id="pondération">
 <span class="header-section-number">3.4</span> Pondération</h2>
 <p>La pondération attribue à chaque individu un poids calculé à partir de son score de propension <span class="math inline">\(e\)</span> :</p>
 <ul>
@@ -2191,7 +2290,7 @@ Discarded           0       0</code></pre>
 <div id="qwebr-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div class="cell">
-<details class="code-fold"><summary>Montrez moi comment faire !</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span><span class="op">$</span><span class="va">wate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">trt</span> <span class="op">==</span> <span class="fl">1</span>, <span class="fl">1</span> <span class="op">/</span> <span class="va">df</span><span class="op">$</span><span class="va">score</span>, <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">df</span><span class="op">$</span><span class="va">score</span><span class="op">)</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Montrez moi comment faire !</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span><span class="op">$</span><span class="va">wate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">trt</span> <span class="op">==</span> <span class="fl">1</span>, <span class="fl">1</span> <span class="op">/</span> <span class="va">df</span><span class="op">$</span><span class="va">score</span>, <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">df</span><span class="op">$</span><span class="va">score</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">df</span><span class="op">$</span><span class="va">watt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">trt</span> <span class="op">==</span> <span class="fl">1</span>, <span class="fl">1</span>, <span class="va">df</span><span class="op">$</span><span class="va">score</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">df</span><span class="op">$</span><span class="va">score</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">wate</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">watt</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2210,9 +2309,25 @@ Discarded           0       0</code></pre>
 </details><p>Examinons l’équilibre après pondération. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé les variables <code>wate</code> et <code>watt</code>).</p>
 <div id="qwebr-insertion-location-7"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Note: `s.d.denom` not specified; assuming "pooled".</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Balance Measures
+                   Type Diff.Un Diff.Adj
+age             Contin. -0.0085  -0.0027
+sexe.f_Femme     Binary  0.0262  -0.0181
+tabac.f_Fumeur   Binary  0.0750   0.0126
+alcool.f_Jamais  Binary  0.1586   0.0083
+alcool.f_Modere  Binary -0.0601   0.0053
+alcool.f_Trop    Binary -0.1167  -0.0171
+logbili         Contin.  0.3699   0.0166
+
+Effective sample sizes
+           Control Treated
+Unadjusted 1530.    383.  
+Adjusted   1518.76  344.31</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
@@ -2220,8 +2335,30 @@ Discarded           0       0</code></pre>
 </figure>
 </div>
 </div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Balance Measures
+                   Type Diff.Un Diff.Adj
+age             Contin. -0.0085  -0.0008
+sexe.f_Femme     Binary  0.0262   0.0015
+tabac.f_Fumeur   Binary  0.0757  -0.0034
+alcool.f_Jamais  Binary  0.1544  -0.0021
+alcool.f_Modere  Binary -0.0602   0.0009
+alcool.f_Trop    Binary -0.1228   0.0016
+logbili         Contin.  0.3808  -0.0085
+
+Effective sample sizes
+           Control Treated
+Unadjusted 1530.       383
+Adjusted   1292.04     383</code></pre>
 </div>
-<p><em>L’équilibre est-il satisfaisant après pondération ? Quelle méthode donne le meilleur équilibre ?</em></p>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="utilisation_files/figure-html/unnamed-chunk-8-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</details><p><em>L’équilibre est-il satisfaisant après pondération ? Quelle méthode donne le meilleur équilibre ?</em></p>
 <p>(Réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><p>Après pondération (ATE comme ATT), toutes les différences standardisées sont inférieures à 10 % : l’équilibre est satisfaisant sur les variables mesurées et incluses dans le modèle de propension. Ici, la pondération et l’appariement donnent un très bon équilibre, la stratification un équilibre moins bon dans certaines strates. Rappelons que l’équilibre n’est obtenu que sur les variables <strong>mesurées</strong> : le score de propension ne résout pas le problème de la confusion non mesurée.</p>
 </details><p>Bravo, vous avez terminé cette partie du TP !</p>

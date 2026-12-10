@@ -2085,7 +2085,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">10 décembre 2026</p>
     </div>
   </div>
     
@@ -2166,8 +2166,8 @@ Number of Fisher Scoring iterations: 4</code></pre>
 <div id="qwebr-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 S’agit-il du score de propension estimé ?
-<div id="radio_EQYBNEFFHK" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_EQYBNEFFHK" value=""><span>Oui, puisque ces prédictions sont directement issues du modèle de propension.</span></label><label><input type="radio" autocomplete="off" name="radio_EQYBNEFFHK" value="answer"><span>Non, car les valeurs produites ne sont pas des probabilités comprises entre 0 et 1.</span></label><label><input type="radio" autocomplete="off" name="radio_EQYBNEFFHK" value=""><span>42</span></label>
+<div id="radio_FZEQSNRIVN" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_FZEQSNRIVN" value=""><span>Oui, puisque ces prédictions sont directement issues du modèle de propension.</span></label><label><input type="radio" autocomplete="off" name="radio_FZEQSNRIVN" value="answer"><span>Non, car les valeurs produites ne sont pas des probabilités comprises entre 0 et 1.</span></label><label><input type="radio" autocomplete="off" name="radio_FZEQSNRIVN" value=""><span>42</span></label>
 </div>
 <p><em>Lisez l’aide de la fonction <code><a href="https://rdrr.io/r/stats/predict.glm.html">?predict.glm</a></code>, en particulier les explications sur l’argument <code>type</code>. Relancez la commande <code>predict(mod.trt, type = ...)</code> en remplaçant <code>...</code> par l’option produisant le score de propension estimé. Stockez le résultat dans une nouvelle colonne <code>score</code> de la dataframe <code>df</code>.</em></p>
 <div id="qwebr-insertion-location-4"></div>
@@ -2189,15 +2189,21 @@ S’agit-il du score de propension estimé ?
 <p>Avant d’utiliser le score, examinons sa distribution dans chacun des deux groupes. Le package <code>cobalt</code> fournit la fonction <code>bal.plot</code>. Vous pouvez directement exécuter le code ci-dessous (il ne fonctionne que si vous avez créé la variable <code>score</code>).</p>
 <div id="qwebr-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="cell">
+<details><summary>Voir le résultat</summary><div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="score_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="score_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
-<p><em>Que pensez-vous de ces distributions ? Que pouvez-vous en conclure sur l’hypothèse de positivité ?</em></p>
+</div>
+</div>
+</details><p><em>Que pensez-vous de ces distributions ? Que pouvez-vous en conclure sur l’hypothèse de positivité ?</em></p>
 <p>(Réfléchissez… puis cliquez pour avoir la réponse)</p>
 <details><summary>Réponse</summary><ul>
 <li>Les distributions du score de propension des traités et des non traités ne sont pas superposables : les traités ont en moyenne un score plus élevé (c’est le déséquilibre que l’on va corriger).</li>
