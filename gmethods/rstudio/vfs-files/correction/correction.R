@@ -111,12 +111,23 @@ glm(Y ~ A0 + A1 + A2, data = df, weights = sw)
 # --- BONUS (facultatif, à faire chez vous) -- Pondération avec le package WeightIt
 
 library(WeightIt)
-W <- weightitMSM(list(A0 ~ L0,
-                      A1 ~ A0 + L1,
-                      A2 ~ A1 + L2),
-                 data = df, method = "glm", stabilize = TRUE)
-summary(W$weights)  # poids stabilisés
-fit <- glm_weightit(Y ~ A0 + A1 + A2, data = df, weightit = W)
+## Modèles du dénominateur
+den.list <- list(A0 ~ L0,
+                 A1 ~ A0 + L1,
+                 A2 ~ A1 + L2)
+
+## Poids non stabilisés (stabilize = FALSE par défaut)
+W <- weightitMSM(den.list, data = df, method = "glm")
+max(abs(W$weights - df$w))  # écart avec les poids w calculés à la main
+
+## Poids stabilisés : modèles du numérateur identiques à ceux de cette partie
+## (A0 ~ 1, A1 ~ A0, A2 ~ A1)
+Ws <- weightitMSM(den.list, data = df, method = "glm",
+                  stabilize = list(~ 1, ~ A0, ~ A1))
+max(abs(Ws$weights - df$sw))  # écart avec les poids sw calculés à la main
+
+## MSM pondéré par les poids stabilisés, avec écarts-types robustes
+fit <- glm_weightit(Y ~ A0 + A1 + A2, data = df, weightit = Ws)
 summary(fit)
 
 
