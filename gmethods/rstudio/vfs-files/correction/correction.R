@@ -414,9 +414,9 @@ round(summary(glm(A2 ~ A1 + L2 + Hm1, data = df, family = "binomial"))$coef, 3)
 gest_boot <- function(data, i) {
   d <- data[i, ] # échantillon bootstrap (lignes d'indices i)
   ## Étape 1 : scores de propension
-  d$P0 <- fitted(glm(A0 ~ L0, data = d, family = "binomial"))
-  d$P1 <- fitted(glm(A1 ~ A0 + L1, data = d, family = "binomial"))
-  d$P2 <- fitted(glm(A2 ~ A1 + L2, data = d, family = "binomial"))
+  d$P0 <- predict(glm(A0 ~ L0, data = d, family = "binomial"), type = "response")
+  d$P1 <- predict(glm(A1 ~ A0 + L1, data = d, family = "binomial"), type = "response")
+  d$P2 <- predict(glm(A2 ~ A1 + L2, data = d, family = "binomial"), type = "response")
   ## Étapes 2 à 5 : en remontant le temps
   psi2 <- coef(lm(Y ~ A2 + P2 + A0 + A1 + L0 + L1 + L2, data = d))["A2"]
   d$H1 <- d$Y - psi2 * d$A2
@@ -445,13 +445,13 @@ gest_dr <- function(data, score_L = TRUE, devenir_L = TRUE) {
   d <- data
   ## Modèles de l'exposition, avec ou sans les L
   if (score_L) {
-    d$P0 <- fitted(glm(A0 ~ L0, data = d, family = "binomial"))
-    d$P1 <- fitted(glm(A1 ~ A0 + L1, data = d, family = "binomial"))
-    d$P2 <- fitted(glm(A2 ~ A1 + L2, data = d, family = "binomial"))
+    d$P0 <- predict(glm(A0 ~ L0, data = d, family = "binomial"), type = "response")
+    d$P1 <- predict(glm(A1 ~ A0 + L1, data = d, family = "binomial"), type = "response")
+    d$P2 <- predict(glm(A2 ~ A1 + L2, data = d, family = "binomial"), type = "response")
   } else {
-    d$P0 <- fitted(glm(A0 ~ 1, data = d, family = "binomial"))
-    d$P1 <- fitted(glm(A1 ~ A0, data = d, family = "binomial"))
-    d$P2 <- fitted(glm(A2 ~ A1, data = d, family = "binomial"))
+    d$P0 <- predict(glm(A0 ~ 1, data = d, family = "binomial"), type = "response")
+    d$P1 <- predict(glm(A1 ~ A0, data = d, family = "binomial"), type = "response")
+    d$P2 <- predict(glm(A2 ~ A1, data = d, family = "binomial"), type = "response")
   }
   ## Modèles du devenir, avec ou sans les L
   L2 <- if (devenir_L) " + L0 + L1 + L2" else ""
