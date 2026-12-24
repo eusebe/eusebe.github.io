@@ -67,7 +67,7 @@ df <- df[, c("id", "visit", "T.start", "T.stop", "D", "X", "L", "A")]
 
 # 4) Utilisez la fonction rbind() pour créer une dataframe nommée dfpool
 # empilant les dataframes dft0, dft1 et dft2. Affichez les lignes des
-# individus 17, 91 et 9, et vérifiez qu'elles correspondent à la figure
+# individus 19, 2 et 4, et vérifiez qu'elles correspondent à la figure
 # ci-dessus.
 ## A vous de jouer !
 

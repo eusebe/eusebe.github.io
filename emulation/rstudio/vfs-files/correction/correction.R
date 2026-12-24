@@ -759,7 +759,7 @@ head(dft2)
 # head(dft2)
 
 dfpool <- rbind(dft0, dft1, dft2)
-dfpool[dfpool$id %in% c(17, 91, 9), ]
+dfpool[dfpool$id %in% c(19, 2, 4), ]
 
 debut <- dfpool[dfpool$T.start == 0, ] # une ligne par individu et par essai
 ## Effectifs par essai, selon le traitement initié au début de l'essai
