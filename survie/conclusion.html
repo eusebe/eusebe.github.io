@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -188,7 +188,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modifié</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">28 novembre 2026</p>
+      <p class="date-modified">26 décembre 2026</p>
     </div>
   </div>
     
@@ -495,26 +495,275 @@ function googleTranslateElementInit() {
 </script>
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
 </script>
+<style>
+.tp-toggle { float: right; margin-top: .4em; }
+.tp-toggle .dropdown-toggle { font-size: .85em; }
+</style>
 <script>
-// Ajoute "Montrer / Cacher tous les résultats" au menu "Code" de Quarto.
-// Ne cible que les blocs <details> intitulés "Voir le résultat".
+// Menu « Corrections et résultats », à droite du titre de la page :
+//   - Déplier / Replier toutes les corrections : encadrés verts « Montrez
+//     moi comment faire ! » (callout .correction) ;
+//   - Montrer / Cacher tous les résultats : blocs <details> « Voir le
+//     résultat » des commandes de démonstration.
+// (Le menu « Code » de Quarto n'existe que s'il y a du code replié, ce qui
+// n'est plus le cas depuis les encadrés à onglets.)
 document.addEventListener("DOMContentLoaded", () => {
-  const hide = document.getElementById("quarto-hide-all-code");
-  if (!hide) return;
-  const menu = hide.closest("ul");
+  const title = document.querySelector("#title-block-header .quarto-title, header .quarto-title");
+  if (!title) return;
+
+  const corrections = () => [...document.querySelectorAll(".callout.correction .callout-collapse")];
   const results = () => [...document.querySelectorAll("details")]
     .filter(d => d.querySelector("summary")?.textContent.trim() === "Voir le résultat");
-  if (results().length === 0) return;
-  const add = (label, open) => {
+  if (corrections().length === 0 && results().length === 0) return;
+
+  const setCorrections = open => corrections().forEach(el => {
+    const c = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+    open ? c.show() : c.hide();
+  });
+
+  const box = document.createElement("div");
+  box.className = "dropdown tp-toggle";
+  box.innerHTML = `<button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+      data-bs-toggle="dropdown" aria-expanded="false">Corrections et résultats</button>
+    <ul class="dropdown-menu dropdown-menu-end"></ul>`;
+  const menu = box.querySelector("ul");
+  const add = (label, action) => {
     const li = document.createElement("li");
     li.innerHTML = `<a class="dropdown-item" href="javascript:void(0)" role="button">${label}</a>`;
-    li.firstChild.addEventListener("click", () => results().forEach(d => d.open = open));
+    li.firstChild.addEventListener("click", action);
     menu.appendChild(li);
   };
-  menu.insertAdjacentHTML("beforeend", '<li><hr class="dropdown-divider"></li>');
-  add("Montrer tous les résultats", true);
-  add("Cacher tous les résultats", false);
+  if (corrections().length > 0) {
+    add("Déplier toutes les corrections", () => setCorrections(true));
+    add("Replier toutes les corrections", () => setCorrections(false));
+  }
+  if (corrections().length > 0 && results().length > 0) {
+    menu.insertAdjacentHTML("beforeend", '<li><hr class="dropdown-divider"></li>');
+  }
+  if (results().length > 0) {
+    add("Montrer tous les résultats", () => results().forEach(d => d.open = true));
+    add("Cacher tous les résultats", () => results().forEach(d => d.open = false));
+  }
+  title.prepend(box);
 });
+</script>
+<!-- include/boutons.html : boutons ajoutés aux cellules webR du TP.
+     1. « ⤴ Copier la correction dans ma cellule » (bandeau de chaque encadré
+        « Montrez moi comment faire ! », même replié) : remplace le code de la
+        cellule webR située juste au-dessus, sans faire défiler la page ;
+        bouton « Annuler » pour remettre le code de l'étudiant.
+     2. « ▲ Cellules au-dessus » (barre de chaque cellule) : lance dans
+        l'ordre les cellules visibles situées au-dessus (pas celle-ci), comme
+        « Run all chunks above » de RStudio ; s'arrête à la première erreur,
+        avec un bouton pour aller à la cellule en erreur (cadre rouge).
+     3. Après « Reset », le résultat (de l'ancien code) est grisé jusqu'au
+        prochain lancement de la cellule.
+     S'appuie sur des fonctions internes de quarto-webr 0.4.5 (qwebrPanel,
+     qwebrEditorInstances, qwebrExecuteCode, qwebrCellDetails) : à revérifier
+     avec tests/ à chaque mise à jour de l'extension. -->
+<style>
+.callout.correction .callout-header { align-items: center; }
+.corr-copy.corr-copied { color: #fff; background: #2e7d32; border-color: #2e7d32; }
+.corr-copy { font-size: .78em; padding: .1em .6em; margin: 0 .6em; background: #fff; white-space: nowrap; }
+.cell-note { font-size: .85em; margin: .2em 0 .3em; color: #555; }
+.cell-note[data-kind="ok"] { color: #2e7d32; }
+.cell-note[data-kind="error"] { color: #AC182E; }
+.cell-note a { cursor: pointer; }
+.cell-undo, .cell-goto { font-size: .9em; padding: 0 .5em; margin-left: .4em; vertical-align: baseline; }
+.qwebr-interactive-area.flash-error { outline: 3px solid #AC182E; outline-offset: 2px; transition: outline-color 1.5s; }
+.qwebr-interactive-area.flash { outline: 3px solid #81c784; outline-offset: 2px; transition: outline-color 1.5s; }
+.qwebr-button-run-above { white-space: nowrap; }
+.qwebr-stale { opacity: .4; filter: grayscale(1); }
+.stale-note { font-size: .85em; color: #8a5a00; background: #fff4e5; padding: .3em .8em; border-bottom: 1px solid #f0ad4e; }
+</style>
+
+<script>
+(() => {
+  const AREA = ".qwebr-interactive-area";
+  const idOf = (area) => +area.id.replace("qwebr-interactive-area-", "");
+  const areaOf = (id) => document.getElementById(`qwebr-interactive-area-${id}`);
+  const isBefore = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+  // Ligne de message juste au-dessus d'une cellule
+  function note(area, html, kind = "") {
+    let line = area.previousElementSibling;
+    if (!line?.classList.contains("cell-note")) {
+      line = document.createElement("div");
+      line.className = "cell-note";
+      area.before(line);
+    }
+    line.dataset.kind = kind;
+    line.innerHTML = html;
+    return line;
+  }
+
+  // ── 1. Copier le code d'une correction dans la cellule au-dessus ──────────
+  function cellAbove(element) {
+    return [...document.querySelectorAll(AREA)].filter((area) => isBefore(area, element)).pop();
+  }
+
+  function copyInto(callout, code) {
+    const area = cellAbove(callout);
+    if (!area) return false;
+    const id = idOf(area);
+    const editor = globalThis.qwebrEditorInstances?.[id];
+    if (!editor) { note(area, "La cellule n'est pas encore prête : réessayez dans un instant.", "error"); return false; }
+    const before = editor.getValue();
+    // Remplacement direct dans l'éditeur, sans faire défiler la page ni y
+    // placer le curseur (qwebrReplaceCode fait les deux). Cmd/Ctrl+Z l'annule.
+    editor.pushUndoStop();
+    editor.executeEdits("copie-correction", [{ range: editor.getModel().getFullModelRange(), text: code.textContent.replace(/\n+$/, "") }]);
+    editor.pushUndoStop();
+    area.classList.add("flash");
+    setTimeout(() => area.classList.remove("flash"), 1500);
+    const line = note(area, before.trim()
+      ? '✓ Code de la correction copié ici, à la place du vôtre. Appuyez sur <b>Run</b> pour le lancer. <button type="button" class="btn btn-sm btn-outline-secondary cell-undo">↶ Annuler : remettre mon code</button>'
+      : '✓ Code de la correction copié ici. Appuyez sur <b>Run</b> pour le lancer.', "ok");
+    line.querySelector(".cell-undo")?.addEventListener("click", () => {
+      editor.setValue(before);
+      note(area, "Votre code a été remis.");
+    });
+    return true;
+  }
+
+  // Bootstrap déplie l'encadré par un écouteur en phase de capture sur
+  // document : on intercepte le clic avant lui, sur window.
+  window.addEventListener("click", (event) => {
+    const button = event.target.closest?.(".corr-copy");
+    if (!button) return;
+    event.stopPropagation();
+    event.preventDefault();
+    const callout = button.closest(".callout.correction");
+    const done = copyInto(callout, callout.querySelector(".callout-body-container pre code"));
+    // Retour visible sur le bouton lui-même (la cellule peut être hors écran)
+    button.dataset.label ??= button.textContent;
+    button.textContent = done ? "✓ Copié" : "⚠ Cellule pas encore prête";
+    button.classList.toggle("corr-copied", done);
+    clearTimeout(button._timer);
+    button._timer = setTimeout(() => {
+      button.textContent = button.dataset.label;
+      button.classList.remove("corr-copied");
+    }, 1500);
+  }, true);
+
+  // Le bouton est dans le bandeau vert : utilisable encadré replié ou déplié.
+  // Le code est lu dans l'onglet « Code », présent dans la page même replié.
+  function addCopyButtons() {
+    for (const callout of document.querySelectorAll(".callout.correction")) {
+      const header = callout.querySelector(".callout-header");
+      const code = callout.querySelector(".callout-body-container pre code");
+      if (!header || !code || header.querySelector(".corr-copy")) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn-sm btn-outline-primary corr-copy";
+      button.textContent = "⤴ Copier la correction dans ma cellule";
+      button.title = "Copier le code de la correction dans la cellule au-dessus (sans le lancer)";
+      const toggle = header.querySelector(".callout-btn-toggle");
+      toggle ? toggle.before(button) : header.append(button);
+    }
+  }
+
+  // ── 2. Lancer toutes les cellules au-dessus ────────────────────────────────
+  async function runAbove(area) {
+    const panel = globalThis.qwebrPanel;
+    if (!panel) return;
+    if (panel.busy) { note(area, "R est occupé : réessayez quand les cellules en cours ont fini.", "error"); return; }
+    const cells = panel.cells.filter(({ id }) => {
+      const other = areaOf(id);
+      return other && other !== area && isBefore(other, area);
+    });
+    if (!cells.length) { note(area, "Il n'y a pas de cellule au-dessus."); return; }
+    note(area, `Lancement de ${cells.length} cellule(s) au-dessus…`);
+    panel.stoppedAt = null;
+    await panel.runAll(cells);
+    const failed = panel.stoppedAt && cells.includes(panel.stoppedAt) ? panel.stoppedAt : null;
+    if (failed) {
+      const line = note(area, `⚠ Arrêt sur une erreur dans la cellule ${cells.indexOf(failed) + 1} sur ${cells.length} : corrigez-la (ou copiez-y la correction), puis relancez. <button type="button" class="btn btn-sm btn-outline-danger cell-goto">↑ Aller à la cellule en erreur</button>`, "error");
+      line.querySelector(".cell-goto").addEventListener("click", () => {
+        const target = areaOf(failed.id);
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("flash-error");
+        setTimeout(() => target.classList.remove("flash-error"), 1500);
+      });
+    } else {
+      note(area, `✓ ${cells.length} cellule(s) au-dessus lancée(s). Appuyez sur <b>Run</b> pour lancer celle-ci.`, "ok");
+    }
+  }
+
+  function addRunAboveButtons() {
+    let missing = 0;
+    for (const area of document.querySelectorAll(AREA)) {
+      if (area.querySelector(".qwebr-button-run-above")) continue;
+      const run = area.querySelector(".qwebr-button-run");
+      if (!run) { missing++; continue; }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = run.className.replace(/qwebr-button-run\b/, "qwebr-button-run-above");
+      button.removeAttribute?.("id");
+      button.title = "Lancer dans l'ordre toutes les cellules au-dessus (comme « Run all chunks above » dans RStudio)";
+      button.textContent = "▲ Cellules au-dessus";
+      button.addEventListener("click", () => runAbove(area));
+      run.after(button);
+    }
+    return missing;
+  }
+
+  // ── 3. Après Reset : griser le résultat de l'ancien code ──────────────────
+  // Reset (quarto-webr) remet le code d'origine mais laisse le résultat déjà
+  // affiché. On le grise, avec une mention, jusqu'à la prochaine exécution.
+  const outputsOf = (id) => [`qwebr-output-code-area-${id}`, `qwebr-output-graph-area-${id}`]
+    .map((name) => document.getElementById(name)).filter(Boolean);
+
+  function markStale(id) {
+    const outputs = outputsOf(id).filter((output) => output.textContent.trim() || output.querySelector("img, canvas, svg"));
+    if (!outputs.length) return;
+    outputs.forEach((output) => output.classList.add("qwebr-stale"));
+    if (!document.getElementById(`stale-note-${id}`)) {
+      const line = document.createElement("div");
+      line.id = `stale-note-${id}`;
+      line.className = "stale-note";
+      line.innerHTML = "↺ Code remis à l'origine : le résultat ci-dessous est celui de <b>l'ancien code</b>. Appuyez sur <b>Run</b> pour l'actualiser.";
+      outputs[0].before(line);
+    }
+  }
+
+  function clearStale(id) {
+    outputsOf(id).forEach((output) => output.classList.remove("qwebr-stale"));
+    document.getElementById(`stale-note-${id}`)?.remove();
+  }
+
+  document.addEventListener("click", (event) => {
+    const reset = event.target.closest?.(".qwebr-button-reset");
+    const area = reset?.closest(AREA);
+    if (area) markStale(idOf(area));
+  });
+
+  // Toute exécution d'une cellule (Run, Ctrl+Entrée, cellules au-dessus…)
+  // passe par qwebrExecuteCode : on l'enveloppe pour retirer le grisage.
+  let wrapTries = 0;
+  (function wrapExecute() {
+    const original = globalThis.qwebrExecuteCode;
+    if (typeof original !== "function") {
+      // pages sans cellule webR (accueil, conclusion) : on abandonne après 60 s
+      if (++wrapTries < 300) setTimeout(wrapExecute, 200);
+      return;
+    }
+    globalThis.qwebrExecuteCode = function (code, id, ...rest) {
+      clearStale(id);
+      return original.call(this, code, id, ...rest);
+    };
+  })();
+
+  // Les cellules sont créées par quarto-webr après le chargement : on vérifie
+  // régulièrement pendant 30 s.
+  let tries = 0;
+  const timer = setInterval(() => {
+    addCopyButtons();
+    const missing = addRunAboveButtons();
+    const expected = (globalThis.qwebrCellDetails ?? []).filter((c) => c.options.context === "interactive").length;
+    if ((expected && document.querySelectorAll(".qwebr-button-run-above").length >= expected && !missing) || ++tries > 100) clearInterval(timer);
+  }, 300);
+})();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

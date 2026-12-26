@@ -18,43 +18,32 @@
 ## Préparation (déjà faite dans la page web)
 library(ggplot2)
 library(ggsurvfit)
+bone <- read.csv2("data_bone.csv")
+bone$dat_sel <- as.Date(bone$dat_sel, format = "%d/%m/%Y")
+bone$date_dc <- as.Date(bone$date_dc, format = "%d/%m/%Y")
+bone$ddn <- as.Date(bone$ddn, format = "%d/%m/%Y")
+bone$date_rec <- as.Date(bone$date_rec, format = "%d/%m/%Y")
+bone$date_fn <- as.Date(bone$date_fn, format = "%d/%m/%Y")
+bone$date_cc <- as.Date(bone$date_cc, format = "%d/%m/%Y")
+bone$date_ca <- as.Date(bone$date_ca, format = "%d/%m/%Y")
 library(survival)
 library(dplyr)
 
-bone <- read.csv2("data_bone.csv")
-bone$dat_sel<-as.Date(bone$dat_sel, format="%d/%m/%Y")
-bone$date_dc<-as.Date(bone$date_dc, format="%d/%m/%Y")
-bone$ddn<-as.Date(bone$ddn, format="%d/%m/%Y")
-bone$date_rec<-as.Date(bone$date_rec, format="%d/%m/%Y")
-bone$date_fn<-as.Date(bone$date_fn, format="%d/%m/%Y")
-bone$date_cc<-as.Date(bone$date_cc, format="%d/%m/%Y")
-bone$date_ca<-as.Date(bone$date_ca, format="%d/%m/%Y")
+# délai de survie
+bone$delsv <- difftime(bone$date_dc, bone$dat_sel, units = "days")
+bone$delsv <- ifelse(bone$etat == 1, bone$delsv, 
+                     difftime(bone$ddn, bone$dat_sel, units = "days"))
 
 
 # ------------------------------------------------------------------------
-# Construction du délai de survie
+# Le délai de survie
 # ------------------------------------------------------------------------
 
-# Evaluez la cohérence du contenu des variables date_dc et ddn pour les
-# patients décédés, en vérifiant que les colonnes date_dc et ddn ont la même
-# valeur chez eux.
-## À vous :
-
-
-
-# Quel est le contenu de la variable date_dc chez les patients vivants aux
-# dernières nouvelles ?
-## À vous :
-
-
-
-# En utilisant la fonction difftime(), calculez le délai de suivi de chaque
-# patient en jours, et stockez le dans la base de données dans une variable
-# nommée delsv. La fonction a trois arguments : time1 (la première date),
-# time2 (la seconde date), et units (utilisez "days").
-## À vous :
-
-
+# Lancez la commande ci-dessous pour voir le délai et le statut des premiers
+# patients.
+# Vous n'avez rien besoin d'écrire ici, appuyez juste sur le bouton 'Run'
+head(bone[, c("dat_sel", "ddn", "etat", "delsv")])
+summary(bone[, c("delsv", "etat")])
 
 
 # ------------------------------------------------------------------------

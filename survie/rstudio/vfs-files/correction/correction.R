@@ -45,46 +45,16 @@ head(bone, n = 10)
 # Description de la survie
 # ========================================================================
 
-# --- Construction du délai de survie
+## Variables creees en debut de partie
+bone$delsv <- difftime(bone$date_dc, bone$dat_sel, units = "days")
+bone$delsv <- ifelse(bone$etat == 1, bone$delsv, 
+                     difftime(bone$ddn, bone$dat_sel, units = "days"))
 
-## Avec les commandes R de base
+# --- Le délai de survie
 
-bone_dc <- bone[bone$etat == 1, c("date_dc", "ddn")] ## Sélection des patients 
-                                                     ## décédés et des colonnes 
-                                                     ## "date_dc" et "ddn"
-head(bone_dc) ## Premières lignes
-tail(bone_dc) ## Dernières lignes
-table(bone_dc$date_dc == bone_dc$ddn, useNA = "ifany") 
-## Les dates de ces deux colonnes sont toutes identiques chez les individus décédés
-
-## Même chose avec dplyr
-# library(dplyr)
-bone %>% 
-  filter(etat == 1) %>%
-  mutate(same_date = date_dc == ddn) %>%
-  count(same_date)
-
-bone_vv <- bone[bone$etat == 0, c("date_dc", "ddn")] ## Sélection des patients 
-                                                     ## vivants et des colonnes 
-                                                     ## "date_dc" et "ddn"
-head(bone_vv)
-tail(bone_vv)
-table(bone_vv$date_dc, useNA = "ifany") ## Il n'y a que des NA. C'est normal !
-
-## Même chose avec dplyr
-# library(dplyr)
-bone %>% 
-  filter(etat == 0) %>%
-  count(date_dc)
-
-bone$delsv <- difftime(bone$ddn, bone$dat_sel, units = "days")
-head(bone[, c("dat_sel", "ddn", "delsv", "etat")])
-tail(bone[, c("dat_sel", "ddn", "delsv", "etat")])
-
-## Même chose avec dplyr
-# library(dplyr)
-bone <- bone %>% 
-  mutate(delsv = difftime(ddn, dat_sel, units = "days"))
+# Vous n'avez rien besoin d'écrire ici, appuyez juste sur le bouton 'Run'
+head(bone[, c("dat_sel", "ddn", "etat", "delsv")])
+summary(bone[, c("delsv", "etat")])
 
 # --- Estimation de la survie globale par la méthode de Kaplan-Meïer
 
@@ -285,39 +255,8 @@ bone$fab.f <- factor(bone$fab, 0:1, c("Grade 4 ou 5 ou LMA ", "Autres"))
 bone$delrec <- difftime(bone$date_rec, bone$dat_sel, units = "days")
 bone$delrec <- ifelse(bone$rec == 1, bone$delrec, 
                       difftime(bone$ddn, bone$dat_sel, units = "days"))
-
-# --- Délai jusqu'à récidive, survie sans récidive
-
-head(bone[, c("delrec", "rec")])
-summary(bone[, c("delrec", "rec")])
-
-## Calcul du délai jusqu'au premier évènement
-bone$deldfs <- pmin(bone$delrec, bone$delsv) ## pour chaque patient, délai 
-                                             ## minimal entre delrec et delsv
-### Alternative : apply(bone[, c("delrec", "delsv")], 1, min)
-
-## Evènement : récidive OU décès
-bone$dfs <- ifelse(bone$rec == 1 | bone$etat == 1 , 1, 0)
-plot(survfit(Surv(deldfs, dfs) ~ 1, data = bone)) ## Fonction de survie 
-                                                  ## (comme d'habitude)
-
-## Même chose avec dplyr
-# library(dplyr)
-bone <- bone %>% 
-    rowwise() %>%
-    mutate(
-      deldfs = min(delrec, delsv), 
-      dfs = case_when(
-        rec == 1 | etat == 1 ~ 1, 
-        rec == 0 & etat == 0 ~ 0
-      )
-    )
-
-## Fonction d'incidence cumulée (F(t) = 1-S(t))
-plot(survfit(Surv(deldfs, dfs) ~ 1, data = bone), fun = "F") 
-
-# --- Délai jusqu'à récidive ou décès sans récidive en risques compétitifs
-
+bone$deldfs <- pmin(bone$delrec, bone$delsv)
+bone$dfs <- ifelse(bone$rec == 1 | bone$etat == 1, 1, 0)
 bone$compevent <- NA
 bone$compevent[bone$etat == 0 & bone$rec == 0] <- 0
 bone$compevent[bone$rec == 1] <- 1
@@ -325,16 +264,22 @@ bone$compevent[bone$etat == 1 & bone$rec == 0] <- 2
 bone$compevent <- factor(bone$compevent, c(0, 1, 2), 
                          c("censor", "relapse", "death without relapse"))
 
-## Même chose avec dplyr
-# library(dplyr)
-bone <- bone %>% 
-  mutate(
-    compevent = factor(case_when(
-      etat == 0 & rec == 0 ~ "censor", 
-      rec == 1 ~ "relapse", 
-      etat == 1 & rec == 0 ~ "death without relapse"
-    ))
-  )
+# --- Délai jusqu'à récidive, survie sans récidive
+
+head(bone[, c("delrec", "rec")])
+summary(bone[, c("delrec", "rec")])
+
+fit_dfs <- survfit(Surv(deldfs, dfs) ~ 1, data = bone)
+fit_dfs
+plot(fit_dfs) ## Fonction de survie (comme d'habitude)
+
+## Fonction d'incidence cumulée (F(t) = 1-S(t))
+plot(survfit(Surv(deldfs, dfs) ~ 1, data = bone), fun = "F") 
+
+# --- Délai jusqu'à récidive ou décès sans récidive en risques compétitifs
+
+# Vous n'avez rien besoin d'écrire ici, appuyez juste sur le bouton 'Run'
+table(bone$compevent, bone$etat)
 
 # --- Approche 'naïve'
 

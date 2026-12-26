@@ -16,17 +16,16 @@
 # ========================================================================
 
 ## Préparation (déjà faite dans la page web)
+bone <- read.csv2("data_bone.csv")
+bone$dat_sel <- as.Date(bone$dat_sel, format = "%d/%m/%Y")
+bone$date_dc <- as.Date(bone$date_dc, format = "%d/%m/%Y")
+bone$ddn <- as.Date(bone$ddn, format = "%d/%m/%Y")
+bone$date_rec <- as.Date(bone$date_rec, format = "%d/%m/%Y")
+bone$date_fn <- as.Date(bone$date_fn, format = "%d/%m/%Y")
+bone$date_cc <- as.Date(bone$date_cc, format = "%d/%m/%Y")
+bone$date_ca <- as.Date(bone$date_ca, format = "%d/%m/%Y")
 library(survival)
 library(dplyr)
-
-bone <- read.csv2("data_bone.csv")
-bone$dat_sel<-as.Date(bone$dat_sel, format="%d/%m/%Y")
-bone$date_dc<-as.Date(bone$date_dc, format="%d/%m/%Y")
-bone$ddn<-as.Date(bone$ddn, format="%d/%m/%Y")
-bone$date_rec<-as.Date(bone$date_rec, format="%d/%m/%Y")
-bone$date_fn<-as.Date(bone$date_fn, format="%d/%m/%Y")
-bone$date_cc<-as.Date(bone$date_cc, format="%d/%m/%Y")
-bone$date_ca<-as.Date(bone$date_ca, format="%d/%m/%Y")
 
 # Vous pouvez écrire et lancer du code dans la boite ci-dessous. Pour le
 # moment, n'ajoutez aucun code ci-dessous, cliquez juste sur le bouton Run

@@ -18,18 +18,18 @@
 ## Préparation (déjà faite dans la page web)
 library(ggplot2)
 library(tidycmprsk)
+bone <- read.csv2("data_bone.csv")
+bone$dat_sel <- as.Date(bone$dat_sel, format = "%d/%m/%Y")
+bone$date_dc <- as.Date(bone$date_dc, format = "%d/%m/%Y")
+bone$ddn <- as.Date(bone$ddn, format = "%d/%m/%Y")
+bone$date_rec <- as.Date(bone$date_rec, format = "%d/%m/%Y")
+bone$date_fn <- as.Date(bone$date_fn, format = "%d/%m/%Y")
+bone$date_cc <- as.Date(bone$date_cc, format = "%d/%m/%Y")
+bone$date_ca <- as.Date(bone$date_ca, format = "%d/%m/%Y")
 library(survival)
 library(dplyr)
 library(ggsurvfit)
 
-bone <- read.csv2("data_bone.csv")
-bone$dat_sel<-as.Date(bone$dat_sel, format="%d/%m/%Y")
-bone$date_dc<-as.Date(bone$date_dc, format="%d/%m/%Y")
-bone$ddn<-as.Date(bone$ddn, format="%d/%m/%Y")
-bone$date_rec<-as.Date(bone$date_rec, format="%d/%m/%Y")
-bone$date_fn<-as.Date(bone$date_fn, format="%d/%m/%Y")
-bone$date_cc<-as.Date(bone$date_cc, format="%d/%m/%Y")
-bone$date_ca<-as.Date(bone$date_ca, format="%d/%m/%Y")
 
 # délai de survie
 bone$delsv<-difftime( bone$date_dc, bone$dat_sel,units="days")
@@ -50,6 +50,16 @@ fit_km_leuc2 <- survfit2(Surv(delsv, etat) ~ leuc.f, data = bone)
 bone$delrec <- difftime(bone$date_rec, bone$dat_sel, units="days")
 bone$delrec <-ifelse(bone$rec == 1, bone$delrec, difftime(bone$ddn, bone$dat_sel,units="days"))
 
+# survie sans récidive et évènements en compétition
+bone$deldfs <- pmin(bone$delrec, bone$delsv)
+bone$dfs <- ifelse(bone$rec == 1 | bone$etat == 1, 1, 0)
+bone$compevent <- NA
+bone$compevent[bone$etat == 0 & bone$rec == 0] <- 0
+bone$compevent[bone$rec == 1] <- 1
+bone$compevent[bone$etat == 1 & bone$rec == 0] <- 2
+bone$compevent <- factor(bone$compevent, c(0, 1, 2), 
+                         c("censor", "relapse", "death without relapse"))
+
 
 # ------------------------------------------------------------------------
 # Délai jusqu'à récidive, survie sans récidive
@@ -58,10 +68,8 @@ bone$delrec <-ifelse(bone$rec == 1, bone$delrec, difftime(bone$ddn, bone$dat_sel
 head(bone[, c("delrec", "rec")])
 summary(bone[, c("delrec", "rec")])
 
-# Créez le critère composite 'délai jusqu'à récidive OU décès sans récidive',
-# puis décrivez le avec la méthode de Kaplan-Meïer. La fonction pmin() pourra
-# être très utile pour calculer le délai jusqu'au premier des deux
-# évènements.
+# Décrivez la survie sans récidive (variables deldfs et dfs) avec la méthode
+# de Kaplan-Meïer, et tracez sa courbe.
 ## À vous :
 
 
@@ -74,9 +82,10 @@ plot(survfit(Surv(deldfs, dfs) ~ 1, data = bone), fun = "F")
 # Délai jusqu'à récidive ou décès sans récidive en risques compétitifs
 # ------------------------------------------------------------------------
 
-## À vous :
-
-
+# Lancez la commande ci-dessous pour voir la répartition des évènements,
+# croisée avec le statut vital etat.
+# Vous n'avez rien besoin d'écrire ici, appuyez juste sur le bouton 'Run'
+table(bone$compevent, bone$etat)
 
 
 # ------------------------------------------------------------------------
