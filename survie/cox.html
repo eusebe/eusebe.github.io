@@ -10105,6 +10105,8 @@ div.blue { background-color:#e6f0ff; border-radius: 20px; padding: 20px;}
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_leuc</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">leuc.f</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="va">fit_cox_leuc</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(delsv, etat) ~ leuc.f, data = bone)
@@ -10132,28 +10134,28 @@ n= 137, number of events= 81 </code></pre>
 <li>la p-value associée au ‘Likelihood ratio test’</li>
 </ul>
 Pourquoi aucun résultat n’est-il affiché pour la catégorie <code>LAM B</code> ?
-<div id="radio_MWFLUAWXBK" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_MWFLUAWXBK" value=""><span>Cette catégorie ne comporte aucun patient.</span></label><label><input type="radio" autocomplete="off" name="radio_MWFLUAWXBK" value=""><span>Cette catégorie ne comporte aucun évènement.</span></label><label><input type="radio" autocomplete="off" name="radio_MWFLUAWXBK" value=""><span>Cette catégorie n'a aucun intérêt, c'est bien connu.</span></label><label><input type="radio" autocomplete="off" name="radio_MWFLUAWXBK" value="answer"><span>Cette catégorie est la catégorie de référence.</span></label><label><input type="radio" autocomplete="off" name="radio_MWFLUAWXBK" value=""><span>42</span></label>
+<div id="radio_DAWIAFJYTR" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_DAWIAFJYTR" value=""><span>Cette catégorie ne comporte aucun patient.</span></label><label><input type="radio" autocomplete="off" name="radio_DAWIAFJYTR" value=""><span>Cette catégorie ne comporte aucun évènement.</span></label><label><input type="radio" autocomplete="off" name="radio_DAWIAFJYTR" value=""><span>Cette catégorie n'a aucun intérêt, c'est bien connu.</span></label><label><input type="radio" autocomplete="off" name="radio_DAWIAFJYTR" value="answer"><span>Cette catégorie est la catégorie de référence.</span></label><label><input type="radio" autocomplete="off" name="radio_DAWIAFJYTR" value=""><span>42</span></label>
 </div>
 Que représente l’exponentiel de chaque coefficient ?
-<div id="radio_CIMFKKPSCG" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_CIMFKKPSCG" value=""><span>Une probabilité d'évènement.</span></label><label><input type="radio" autocomplete="off" name="radio_CIMFKKPSCG" value=""><span>Un odds ratio</span></label><label><input type="radio" autocomplete="off" name="radio_CIMFKKPSCG" value=""><span>Un risque relatif</span></label><label><input type="radio" autocomplete="off" name="radio_CIMFKKPSCG" value=""><span>Une différence de risque.</span></label><label><input type="radio" autocomplete="off" name="radio_CIMFKKPSCG" value="answer"><span>Un rapport de risque instantané (hazard ratio).</span></label>
+<div id="radio_IPSVXMZOWR" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_IPSVXMZOWR" value=""><span>Une probabilité d'évènement.</span></label><label><input type="radio" autocomplete="off" name="radio_IPSVXMZOWR" value=""><span>Un odds ratio</span></label><label><input type="radio" autocomplete="off" name="radio_IPSVXMZOWR" value=""><span>Un risque relatif</span></label><label><input type="radio" autocomplete="off" name="radio_IPSVXMZOWR" value=""><span>Une différence de risque.</span></label><label><input type="radio" autocomplete="off" name="radio_IPSVXMZOWR" value="answer"><span>Un rapport de risque instantané (hazard ratio).</span></label>
 </div>
 A quoi peut bien servir l’écart-type des coefficients ?
-<div id="radio_VTEUHHLNOQ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_VTEUHHLNOQ" value=""><span>à calculer un intervalle de pari</span></label><label><input type="radio" autocomplete="off" name="radio_VTEUHHLNOQ" value="answer"><span>à calculer un intervalle de confiance et une statistique de test</span></label><label><input type="radio" autocomplete="off" name="radio_VTEUHHLNOQ" value=""><span>à mesurer la force de l'association</span></label><label><input type="radio" autocomplete="off" name="radio_VTEUHHLNOQ" value=""><span>à rien</span></label>
+<div id="radio_ONZRFGBSBS" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_ONZRFGBSBS" value=""><span>à calculer un intervalle de pari</span></label><label><input type="radio" autocomplete="off" name="radio_ONZRFGBSBS" value="answer"><span>à calculer un intervalle de confiance et une statistique de test</span></label><label><input type="radio" autocomplete="off" name="radio_ONZRFGBSBS" value=""><span>à mesurer la force de l'association</span></label><label><input type="radio" autocomplete="off" name="radio_ONZRFGBSBS" value=""><span>à rien</span></label>
 </div>
 Comment s’appelle le test affiché pour chaque coefficient ?
-<div id="radio_NBHEFALUIK" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_NBHEFALUIK" value=""><span>Le test du score.</span></label><label><input type="radio" autocomplete="off" name="radio_NBHEFALUIK" value=""><span>Le test du logrank</span></label><label><input type="radio" autocomplete="off" name="radio_NBHEFALUIK" value="answer"><span>Le test de Wald</span></label><label><input type="radio" autocomplete="off" name="radio_NBHEFALUIK" value=""><span>Le test du <span class="math inline">\(\chi^2\)</span>.</span></label><label><input type="radio" autocomplete="off" name="radio_NBHEFALUIK" value=""><span>Le test du rapport de vraisemblance.</span></label>
+<div id="radio_BFMCTYGQMI" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_BFMCTYGQMI" value=""><span>Le test du score.</span></label><label><input type="radio" autocomplete="off" name="radio_BFMCTYGQMI" value=""><span>Le test du logrank</span></label><label><input type="radio" autocomplete="off" name="radio_BFMCTYGQMI" value="answer"><span>Le test de Wald</span></label><label><input type="radio" autocomplete="off" name="radio_BFMCTYGQMI" value=""><span>Le test du <span class="math inline">\(\chi^2\)</span>.</span></label><label><input type="radio" autocomplete="off" name="radio_BFMCTYGQMI" value=""><span>Le test du rapport de vraisemblance.</span></label>
 </div>
 Quelle(s) hypothèse(s) nulle(s) teste-t-il ? (β : la valeur théorique du coefficient concerné)
-<div id="radio_FKGATURNAH" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_FKGATURNAH" value="answer"><span><span class="math inline">\(H_0 : \beta = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_FKGATURNAH" value=""><span><span class="math inline">\(H_0 : \beta = 1\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_FKGATURNAH" value=""><span><span class="math inline">\(H_0 : \beta &lt; 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_FKGATURNAH" value=""><span><span class="math inline">\(H_0 : \beta &gt; 0\)</span></span></label>
+<div id="radio_HDYUPZGBJX" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_HDYUPZGBJX" value="answer"><span><span class="math inline">\(H_0 : \beta = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_HDYUPZGBJX" value=""><span><span class="math inline">\(H_0 : \beta = 1\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_HDYUPZGBJX" value=""><span><span class="math inline">\(H_0 : \beta &lt; 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_HDYUPZGBJX" value=""><span><span class="math inline">\(H_0 : \beta &gt; 0\)</span></span></label>
 </div>
 Même question pour le ‘Likelihood ratio test’ affiché ? (β₁ et β₂ : la valeur théorique de chaque coefficient)
-<div id="radio_QRGJKSNBPU" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_QRGJKSNBPU" value=""><span><span class="math inline">\(H_0 : \beta_1 = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_QRGJKSNBPU" value=""><span><span class="math inline">\(H_0 : \beta_2 = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_QRGJKSNBPU" value=""><span><span class="math inline">\(H_0 : \beta_1 \text{ ou } \beta_2 = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_QRGJKSNBPU" value="answer"><span><span class="math inline">\(H_0 : \beta_1 \text{ et } \beta_2 = 0\)</span></span></label>
+<div id="radio_YEQNIRGJPE" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_YEQNIRGJPE" value=""><span><span class="math inline">\(H_0 : \beta_1 = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_YEQNIRGJPE" value=""><span><span class="math inline">\(H_0 : \beta_2 = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_YEQNIRGJPE" value=""><span><span class="math inline">\(H_0 : \beta_1 \text{ ou } \beta_2 = 0\)</span></span></label><label><input type="radio" autocomplete="off" name="radio_YEQNIRGJPE" value="answer"><span><span class="math inline">\(H_0 : \beta_1 \text{ et } \beta_2 = 0\)</span></span></label>
 </div>
 <p>Comme pour les objets produits par <code>survfit()</code>, il est possible d’enrichir la sortie par défaut, à l’aide de la fonction <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>.</p>
 <p><em>Appliquez <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> à l’objet <code>fit_cox_leuc</code>.</em></p>
@@ -10179,11 +10181,12 @@ Même question pour le ‘Likelihood ratio test’ affiché ? (β₁ et β₂ : 
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_leuc</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_leuc</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_leuc</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(delsv, etat) ~ leuc.f, data = bone)
@@ -10220,6 +10223,7 @@ Score (logrank) test = 15.22  on 2 df,   p=5e-04</code></pre>
 <div id="qwebr-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <details><summary>Voir le résultat</summary><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">cox.zph</span><span class="op">(</span><span class="va">fit_cox_leuc</span>, transform <span class="op">=</span> <span class="st">"rank"</span>, terms <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            chisq df    p
 leuc.fLAM C 0.453  1 0.50
@@ -10233,6 +10237,7 @@ GLOBAL      2.398  2 0.30</code></pre>
 <div id="qwebr-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <details><summary>Voir le résultat</summary><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu">cox.zph</span><span class="op">(</span><span class="va">fit_cox_leuc</span>, transform <span class="op">=</span> <span class="st">"identity"</span>, terms <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="cox_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
@@ -10269,7 +10274,7 @@ GLOBAL      2.398  2 0.30</code></pre>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## mtx.f a été préalablement générée avec la commande suivante :</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## mtx.f a été préalablement générée avec la commande suivante :</span></span>
 <span><span class="co"># bone$mtx.f &lt;- factor(bone$mtx, 0:1, c("Pas de MTX", "MTX"))</span></span>
 <span><span class="va">fit_cox_mtx</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">mtx.f</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
 <span><span class="va">fit_cox_mtx</span></span>
@@ -10279,6 +10284,10 @@ GLOBAL      2.398  2 0.30</code></pre>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## mtx.f a été préalablement générée avec la commande suivante :</span></span>
+<span><span class="co"># bone$mtx.f &lt;- factor(bone$mtx, 0:1, c("Pas de MTX", "MTX"))</span></span>
+<span><span class="va">fit_cox_mtx</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">mtx.f</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="va">fit_cox_mtx</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(delsv, etat) ~ mtx.f, data = bone)
@@ -10289,11 +10298,13 @@ mtx.fMTX 0.3614    1.4353   0.2417 1.495 0.135
 Likelihood ratio test=2.13  on 1 df, p=0.1445
 n= 137, number of events= 81 </code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">cox.zph</span><span class="op">(</span><span class="va">fit_cox_mtx</span>, transform <span class="op">=</span> <span class="st">"rank"</span>, terms <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         chisq df     p
 mtx.fMTX  6.25  1 0.012
 GLOBAL    6.25  1 0.012</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu">cox.zph</span><span class="op">(</span><span class="va">fit_cox_mtx</span>, transform <span class="op">=</span> <span class="st">"identity"</span>, terms <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="cox_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
@@ -10330,7 +10341,7 @@ GLOBAL    6.25  1 0.012</code></pre>
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_km_mtx</span> <span class="op">&lt;-</span> <span class="fu">survfit2</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">mtx.f</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_km_mtx</span> <span class="op">&lt;-</span> <span class="fu">survfit2</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">mtx.f</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
 <span><span class="fu">ggsurvfit</span><span class="op">(</span><span class="va">fit_km_mtx</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2500</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">add_risktable</span><span class="op">(</span>risktable_stats <span class="op">=</span> <span class="st">"n.risk"</span>, times <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2500</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -10338,6 +10349,10 @@ GLOBAL    6.25  1 0.012</code></pre>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_km_mtx</span> <span class="op">&lt;-</span> <span class="fu">survfit2</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">mtx.f</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="fu">ggsurvfit</span><span class="op">(</span><span class="va">fit_km_mtx</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2500</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">add_risktable</span><span class="op">(</span>risktable_stats <span class="op">=</span> <span class="st">"n.risk"</span>, times <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2500</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="cox_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
@@ -10384,12 +10399,14 @@ GLOBAL    6.25  1 0.012</code></pre>
 <div class="tab-content">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_leuc_age</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">leuc.f</span> <span class="op">+</span> <span class="va">age.pat</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_leuc_age</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">leuc.f</span> <span class="op">+</span> <span class="va">age.pat</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_leuc_age</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_leuc_age</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">leuc.f</span> <span class="op">+</span> <span class="va">age.pat</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_leuc_age</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(delsv, etat) ~ leuc.f + age.pat, data = bone)
@@ -10421,8 +10438,8 @@ Score (logrank) test = 16.15  on 3 df,   p=0.001</code></pre>
 </div>
 </div>
 Comment s’interprète la valeur du HR associé à l’âge du patient ?
-<div id="radio_GQRYKPWKDH" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_GQRYKPWKDH" value=""><span>Les patients âgés ont 1.01 fois plus de risque de décès que les patients jeunes.</span></label><label><input type="radio" autocomplete="off" name="radio_GQRYKPWKDH" value=""><span>Les patients jeunes ont 1.01 fois plus de risque de décès que les patients âgés.</span></label><label><input type="radio" autocomplete="off" name="radio_GQRYKPWKDH" value="answer"><span>Le risque de décès est multiplié par 1.01 à chaque incrément d'un an de l'âge du patient.</span></label><label><input type="radio" autocomplete="off" name="radio_GQRYKPWKDH" value=""><span>Le risque de décès est multiplié par 1.01 à chaque année de suivi en plus.</span></label>
+<div id="radio_KLODNBQTYG" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_KLODNBQTYG" value=""><span>Les patients âgés ont 1.01 fois plus de risque de décès que les patients jeunes.</span></label><label><input type="radio" autocomplete="off" name="radio_KLODNBQTYG" value=""><span>Les patients jeunes ont 1.01 fois plus de risque de décès que les patients âgés.</span></label><label><input type="radio" autocomplete="off" name="radio_KLODNBQTYG" value="answer"><span>Le risque de décès est multiplié par 1.01 à chaque incrément d'un an de l'âge du patient.</span></label><label><input type="radio" autocomplete="off" name="radio_KLODNBQTYG" value=""><span>Le risque de décès est multiplié par 1.01 à chaque année de suivi en plus.</span></label>
 </div>
 <p>Le résultat détaillé de ce modèle multivarié fournit :</p>
 <ul>
@@ -10453,12 +10470,14 @@ Comment s’interprète la valeur du HR associé à l’âge du patient ?
 <div class="tab-content">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_age</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">age.pat</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_age</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">age.pat</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">fit_cox_leuc_age</span>, <span class="va">fit_cox_age</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_age</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">age.pat</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">fit_cox_leuc_age</span>, <span class="va">fit_cox_age</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Deviance Table
  Cox model: response is  Surv(delsv, etat)
@@ -10506,12 +10525,14 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="tab-content">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_ca_naif</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_ca_naif</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_ca_naif</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_ca_naif</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_ca_naif</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(delsv, etat) ~ ca, data = bone)
@@ -10541,6 +10562,7 @@ Score (logrank) test = 0.65  on 1 df,   p=0.4</code></pre>
 <div id="qwebr-insertion-location-12"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <details><summary>Voir le résultat</summary><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">bone</span><span class="op">$</span><span class="va">delca</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
   10.00   21.00   28.50   34.04   38.00   88.00     111 </code></pre>
@@ -10548,8 +10570,8 @@ Score (logrank) test = 0.65  on 1 df,   p=0.4</code></pre>
 </div>
 </details>
 Dans le modèle précédent, un patient avec <code>ca = 1</code> est considéré comme ‘exposé’ à la complication dès le début de son suivi. Quel est le problème ?
-<div id="radio_SMKJOQVNXC" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_SMKJOQVNXC" value=""><span>Le nombre de complications est trop faible pour estimer un HR.</span></label><label><input type="radio" autocomplete="off" name="radio_SMKJOQVNXC" value=""><span>La variable <code>ca</code> aurait dû être transformée en facteur.</span></label><label><input type="radio" autocomplete="off" name="radio_SMKJOQVNXC" value="answer"><span>La valeur de <code>ca</code> n'est pas connue au temps zéro : pour être classé <code>ca = 1</code>, un patient doit avoir survécu jusqu'à sa complication.</span></label><label><input type="radio" autocomplete="off" name="radio_SMKJOQVNXC" value=""><span>Il n'y a aucun problème.</span></label>
+<div id="radio_NMIJRPUJJS" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_NMIJRPUJJS" value=""><span>Le nombre de complications est trop faible pour estimer un HR.</span></label><label><input type="radio" autocomplete="off" name="radio_NMIJRPUJJS" value=""><span>La variable <code>ca</code> aurait dû être transformée en facteur.</span></label><label><input type="radio" autocomplete="off" name="radio_NMIJRPUJJS" value="answer"><span>La valeur de <code>ca</code> n'est pas connue au temps zéro : pour être classé <code>ca = 1</code>, un patient doit avoir survécu jusqu'à sa complication.</span></label><label><input type="radio" autocomplete="off" name="radio_NMIJRPUJJS" value=""><span>Il n'y a aucun problème.</span></label>
 </div>
 <p>Un patient décédé à J5 n’a pas eu “le temps” de présenter une complication aigue : il sera forcément classé <code>ca = 0</code>. Inversement, tous les patients classés <code>ca = 1</code> étaient vivants au moins jusqu’à leur complication (au minimum 10 jours). Dans l’approche naïve, cette période, pendant laquelle ils ne pouvaient pas décéder et n’avaient pas encore de complication, est comptée comme du temps “exposé” : c’est le <strong>biais de temps immortel</strong>. Il fait paraître le groupe <code>ca = 1</code> artificiellement moins à risque qu’il ne l’est.</p>
 </section><section id="découpage-des-données" class="level3" data-number="4.4.2"><h3 data-number="4.4.2" class="anchored" data-anchor-id="découpage-des-données">
@@ -10563,6 +10585,11 @@ Dans le modèle précédent, un patient avec <code>ca = 1</code> est considéré
 <div id="qwebr-insertion-location-13"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <details><summary>Voir le résultat</summary><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bone_td</span> <span class="op">&lt;-</span> <span class="fu">tmerge</span><span class="op">(</span><span class="va">bone</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"num"</span>, <span class="st">"age.pat"</span>, <span class="st">"leuc.f"</span><span class="op">)</span><span class="op">]</span>, <span class="va">bone</span>, id <span class="op">=</span> <span class="va">num</span>,</span>
+<span>                  deces <span class="op">=</span> <span class="fu">event</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">bone_td</span> <span class="op">&lt;-</span> <span class="fu">tmerge</span><span class="op">(</span><span class="va">bone_td</span>, <span class="va">bone</span>, id <span class="op">=</span> <span class="va">num</span>, ca_t <span class="op">=</span> <span class="fu">tdc</span><span class="op">(</span><span class="va">delca</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">## Données d'origine : une ligne par patient</span></span>
+<span><span class="va">bone</span><span class="op">[</span><span class="va">bone</span><span class="op">$</span><span class="va">num</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">15</span>, <span class="fl">18</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"num"</span>, <span class="st">"ca"</span>, <span class="st">"delca"</span>, <span class="st">"etat"</span>, <span class="st">"delsv"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   num ca delca etat delsv
 1    1  1    67    0  2081
@@ -10570,6 +10597,8 @@ Dans le modèle précédent, un patient avec <code>ca = 1</code> est considéré
 15  15  0    NA    1   418
 18  18  1    28    1   156</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Données découpées : une ligne par intervalle</span></span>
+<span><span class="va">bone_td</span><span class="op">[</span><span class="va">bone_td</span><span class="op">$</span><span class="va">num</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">15</span>, <span class="fl">18</span><span class="op">)</span>, <span class="op">]</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   num age.pat leuc.f tstart tstop deces ca_t
 1    1      26  LAM B      0    67     0    0
@@ -10588,12 +10617,12 @@ Dans le modèle précédent, un patient avec <code>ca = 1</code> est considéré
 <li>patient n°18 : complication aigue à J28, puis décès à J156.</li>
 </ul>
 Le patient n°1 a présenté une complication aigue à J67, et était vivant aux dernières nouvelles, à J2081. Pourquoi apparaît-il sur deux lignes ?
-<div id="radio_HQAEUDMPER" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_HQAEUDMPER" value=""><span>Parce qu'il a été inclus deux fois.</span></label><label><input type="radio" autocomplete="off" name="radio_HQAEUDMPER" value="answer"><span>Il est découpé en deux pseudo-sujets : de J0 à J67 sans complication (<code>ca_t = 0</code>), puis de J67 à J2081 avec complication (<code>ca_t = 1</code>).</span></label><label><input type="radio" autocomplete="off" name="radio_HQAEUDMPER" value=""><span>Parce qu'il a présenté deux évènements.</span></label><label><input type="radio" autocomplete="off" name="radio_HQAEUDMPER" value=""><span>C'est une erreur de <code>tmerge()</code>.</span></label>
+<div id="radio_UCIQSICNKM" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_UCIQSICNKM" value=""><span>Parce qu'il a été inclus deux fois.</span></label><label><input type="radio" autocomplete="off" name="radio_UCIQSICNKM" value="answer"><span>Il est découpé en deux pseudo-sujets : de J0 à J67 sans complication (<code>ca_t = 0</code>), puis de J67 à J2081 avec complication (<code>ca_t = 1</code>).</span></label><label><input type="radio" autocomplete="off" name="radio_UCIQSICNKM" value=""><span>Parce qu'il a présenté deux évènements.</span></label><label><input type="radio" autocomplete="off" name="radio_UCIQSICNKM" value=""><span>C'est une erreur de <code>tmerge()</code>.</span></label>
 </div>
 Le patient n°18 a présenté une complication aigue à J28 et est décédé à J156. Quelles valeurs prend la variable <code>deces</code> sur ses deux lignes ?
-<div id="radio_PLVYFKLDSD" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_PLVYFKLDSD" value=""><span>1 puis 1</span></label><label><input type="radio" autocomplete="off" name="radio_PLVYFKLDSD" value=""><span>1 puis 0</span></label><label><input type="radio" autocomplete="off" name="radio_PLVYFKLDSD" value="answer"><span>0 puis 1</span></label><label><input type="radio" autocomplete="off" name="radio_PLVYFKLDSD" value=""><span>0 puis 0</span></label>
+<div id="radio_BKMERTMMGG" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_BKMERTMMGG" value=""><span>1 puis 1</span></label><label><input type="radio" autocomplete="off" name="radio_BKMERTMMGG" value=""><span>1 puis 0</span></label><label><input type="radio" autocomplete="off" name="radio_BKMERTMMGG" value="answer"><span>0 puis 1</span></label><label><input type="radio" autocomplete="off" name="radio_BKMERTMMGG" value=""><span>0 puis 0</span></label>
 </div>
 </section><section id="modèle-de-cox-avec-une-variable-dépendante-du-temps" class="level3" data-number="4.4.3"><h3 data-number="4.4.3" class="anchored" data-anchor-id="modèle-de-cox-avec-une-variable-dépendante-du-temps">
 <span class="header-section-number">4.4.3</span> Modèle de Cox avec une variable dépendante du temps</h3>
@@ -10621,12 +10650,14 @@ Le patient n°18 a présenté une complication aigue à J28 et est décédé à 
 <div class="tab-content">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_ca_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca_t</span>, data <span class="op">=</span> <span class="va">bone_td</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_ca_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca_t</span>, data <span class="op">=</span> <span class="va">bone_td</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_ca_td</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_ca_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca_t</span>, data <span class="op">=</span> <span class="va">bone_td</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_ca_td</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(tstart, tstop, deces) ~ ca_t, data = bone_td)
@@ -10678,7 +10709,7 @@ Score (logrank) test = 1.31  on 1 df,   p=0.3</code></pre>
 <div class="tab-content">
 <div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Approche naïve</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Approche naïve</span></span>
 <span><span class="va">fit_cox_rec_naif</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">rec</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_rec_naif</span><span class="op">)</span></span>
 <span><span class="co">## Variable dépendante du temps</span></span>
@@ -10689,6 +10720,9 @@ Score (logrank) test = 1.31  on 1 df,   p=0.3</code></pre>
 </div>
 <div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Approche naïve</span></span>
+<span><span class="va">fit_cox_rec_naif</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">delsv</span>, <span class="va">etat</span><span class="op">)</span> <span class="op">~</span> <span class="va">rec</span>, data <span class="op">=</span> <span class="va">bone</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_rec_naif</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(delsv, etat) ~ rec, data = bone)
@@ -10708,6 +10742,10 @@ Likelihood ratio test= 25.82  on 1 df,   p=4e-07
 Wald test            = 27.02  on 1 df,   p=2e-07
 Score (logrank) test = 30.04  on 1 df,   p=4e-08</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Variable dépendante du temps</span></span>
+<span><span class="va">bone_td</span> <span class="op">&lt;-</span> <span class="fu">tmerge</span><span class="op">(</span><span class="va">bone_td</span>, <span class="va">bone</span>, id <span class="op">=</span> <span class="va">num</span>, rec_t <span class="op">=</span> <span class="fu">tdc</span><span class="op">(</span><span class="va">delrec_obs</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_cox_rec_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">rec_t</span>, data <span class="op">=</span> <span class="va">bone_td</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_rec_td</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(tstart, tstop, deces) ~ rec_t, data = bone_td)
@@ -10735,8 +10773,8 @@ Score (logrank) test = 207.5  on 1 df,   p=&lt;2e-16</code></pre>
 </div>
 </div>
 Le HR passe de 3.29 (approche naïve) à 13.55 (variable dépendante du temps) : le HR naïf est environ 4 fois plus faible que le HR correct, alors que pour la complication aigue les deux HR étaient proches (1.25 et 1.38). Quelle est la principale raison de cette différence ?
-<div id="radio_JARHCKIKNY" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_JARHCKIKNY" value=""><span>Parce que la récidive est une variable binaire.</span></label><label><input type="radio" autocomplete="off" name="radio_JARHCKIKNY" value="answer"><span>Parce que les récidives surviennent plus tard : une part beaucoup plus importante du suivi des patients 'récidive' est en réalité du temps immortel.</span></label><label><input type="radio" autocomplete="off" name="radio_JARHCKIKNY" value=""><span>Parce que le modèle dépendant du temps comporte plus de lignes que de patients.</span></label><label><input type="radio" autocomplete="off" name="radio_JARHCKIKNY" value=""><span>Parce que le modèle naïf ne respecte pas l'hypothèse de log-linéarité.</span></label>
+<div id="radio_QVPJLYUZYM" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_QVPJLYUZYM" value=""><span>Parce que la récidive est une variable binaire.</span></label><label><input type="radio" autocomplete="off" name="radio_QVPJLYUZYM" value="answer"><span>Parce que les récidives surviennent plus tard : une part beaucoup plus importante du suivi des patients 'récidive' est en réalité du temps immortel.</span></label><label><input type="radio" autocomplete="off" name="radio_QVPJLYUZYM" value=""><span>Parce que le modèle dépendant du temps comporte plus de lignes que de patients.</span></label><label><input type="radio" autocomplete="off" name="radio_QVPJLYUZYM" value=""><span>Parce que le modèle naïf ne respecte pas l'hypothèse de log-linéarité.</span></label>
 </div>
 <p>Chez les patients ayant récidivé, 58 % du temps de suivi précède la récidive (contre 5 % pour la complication aigue). Dans l’approche naïve, tout ce temps, pendant lequel aucun décès ne peut survenir, est attribué au groupe “récidive” : le risque de décès de ce groupe est alors fortement sous-estimé.</p>
 </section><section id="modèle-multivariable" class="level3" data-number="4.4.5"><h3 data-number="4.4.5" class="anchored" data-anchor-id="modèle-multivariable">
@@ -10765,13 +10803,16 @@ Le HR passe de 3.29 (approche naïve) à 13.55 (variable dépendante du temps) :
 <div class="tab-content">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca_t</span> <span class="op">+</span> <span class="va">rec_t</span> <span class="op">+</span> <span class="va">age.pat</span> <span class="op">+</span> <span class="va">leuc.f</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca_t</span> <span class="op">+</span> <span class="va">rec_t</span> <span class="op">+</span> <span class="va">age.pat</span> <span class="op">+</span> <span class="va">leuc.f</span>,</span>
 <span>                    data <span class="op">=</span> <span class="va">bone_td</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_td</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cox_td</span> <span class="op">&lt;-</span> <span class="fu">coxph</span><span class="op">(</span><span class="fu">Surv</span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">deces</span><span class="op">)</span> <span class="op">~</span> <span class="va">ca_t</span> <span class="op">+</span> <span class="va">rec_t</span> <span class="op">+</span> <span class="va">age.pat</span> <span class="op">+</span> <span class="va">leuc.f</span>,</span>
+<span>                    data <span class="op">=</span> <span class="va">bone_td</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_cox_td</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
 coxph(formula = Surv(tstart, tstop, deces) ~ ca_t + rec_t + age.pat + 
@@ -10808,12 +10849,12 @@ Score (logrank) test = 220.4  on 5 df,   p=&lt;2e-16</code></pre>
 </div>
 </div>
 Comment s’interprète le HR de 14.23 associé à <code>rec_t</code> ?
-<div id="radio_SBEOBCDWTH" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_SBEOBCDWTH" value=""><span>Les patients qui récidivent au cours du suivi ont, dès leur inclusion, un risque de décès multiplié par 14.23.</span></label><label><input type="radio" autocomplete="off" name="radio_SBEOBCDWTH" value=""><span>La probabilité de décéder au cours du suivi est multipliée par 14.23 chez les patients qui récidivent.</span></label><label><input type="radio" autocomplete="off" name="radio_SBEOBCDWTH" value="answer"><span>À tout instant <span class="math inline">\(t\)</span>, le risque instantané de décès d'un patient ayant déjà récidivé est multiplié par 14.23 par rapport à un patient n'ayant pas (encore) récidivé, à complication aigue, âge et type de leucémie égaux.</span></label><label><input type="radio" autocomplete="off" name="radio_SBEOBCDWTH" value=""><span>Le risque de décès est multiplié par 14.23 à chaque jour écoulé depuis la récidive.</span></label>
+<div id="radio_JIFWYLNUBT" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_JIFWYLNUBT" value=""><span>Les patients qui récidivent au cours du suivi ont, dès leur inclusion, un risque de décès multiplié par 14.23.</span></label><label><input type="radio" autocomplete="off" name="radio_JIFWYLNUBT" value=""><span>La probabilité de décéder au cours du suivi est multipliée par 14.23 chez les patients qui récidivent.</span></label><label><input type="radio" autocomplete="off" name="radio_JIFWYLNUBT" value="answer"><span>À tout instant <span class="math inline">\(t\)</span>, le risque instantané de décès d'un patient ayant déjà récidivé est multiplié par 14.23 par rapport à un patient n'ayant pas (encore) récidivé, à complication aigue, âge et type de leucémie égaux.</span></label><label><input type="radio" autocomplete="off" name="radio_JIFWYLNUBT" value=""><span>Le risque de décès est multiplié par 14.23 à chaque jour écoulé depuis la récidive.</span></label>
 </div>
 Le HR associé à <code>ca_t</code> vaut 2.13. Que se passe-t-il quand un patient présente une complication aigue ?
-<div id="radio_WQBFHGVXUZ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_WQBFHGVXUZ" value="answer"><span>À partir de ce moment, son risque instantané de décès est multiplié par 2.13 (soit une augmentation de 113 %), à récidive, âge et type de leucémie égaux.</span></label><label><input type="radio" autocomplete="off" name="radio_WQBFHGVXUZ" value=""><span>Son risque instantané de décès est multiplié par 2.13, rétroactivement depuis son inclusion.</span></label><label><input type="radio" autocomplete="off" name="radio_WQBFHGVXUZ" value=""><span>Sa probabilité de survie est divisée par 2.13.</span></label><label><input type="radio" autocomplete="off" name="radio_WQBFHGVXUZ" value=""><span>Son risque instantané de décès augmente de 2.13 %.</span></label>
+<div id="radio_VTBBYAZRNX" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_VTBBYAZRNX" value="answer"><span>À partir de ce moment, son risque instantané de décès est multiplié par 2.13 (soit une augmentation de 113 %), à récidive, âge et type de leucémie égaux.</span></label><label><input type="radio" autocomplete="off" name="radio_VTBBYAZRNX" value=""><span>Son risque instantané de décès est multiplié par 2.13, rétroactivement depuis son inclusion.</span></label><label><input type="radio" autocomplete="off" name="radio_VTBBYAZRNX" value=""><span>Sa probabilité de survie est divisée par 2.13.</span></label><label><input type="radio" autocomplete="off" name="radio_VTBBYAZRNX" value=""><span>Son risque instantané de décès augmente de 2.13 %.</span></label>
 </div>
 <p>Le HR associé à une variable dépendante du temps s’interprète donc comme un changement de risque <em>à partir du moment où la variable change de valeur</em> : quand <code>ca_t</code> passe de 0 à 1, le risque instantané de décès est multiplié par 2.13 ; quand <code>rec_t</code> passe de 0 à 1, il est multiplié par 14.23. La comparaison se fait à chaque instant entre les patients qui ont déjà présenté l’évènement intermédiaire et ceux qui ne l’ont pas encore présenté.</p>
 <p>Remarquez que le HR associé à la complication aigue est plus élevé dans ce modèle que dans le modèle univarié (1.38). Dans ces données, les patients ayant présenté une complication aigue récidivent moins souvent : ne pas tenir compte de la récidive masquait en partie l’effet délétère de la complication.</p>
