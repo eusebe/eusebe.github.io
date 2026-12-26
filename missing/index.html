@@ -10047,7 +10047,7 @@ async function qwebrRunCode(
 <li>Utiliser le raccourci clavier “Ctrl+Enter” (“Cmd+Enter” sur Mac). Ce raccourci exécute le code que vous avez préalablement sélectionné en surbrillance avec votre souris, ou, si rien n’est sélectionné, uniquement la ligne où se trouve le curseur. <strong>Attention, contrairement à Rstudio</strong> : si une commande est écrite sur plusieurs lignes, l’exécuter ainsi depuis sa première ligne renvoie une erreur (commande incomplète). Sélectionnez alors d’abord toute la commande (ou tout le bloc) avec la souris, puis utilisez le raccourci.</li>
 <li>Utiliser le raccourci clavier “Maj+Enter” (“Shift+Enter”), qui exécute tout le bloc de code, comme le bouton <img src="ressources/run_code.png" class="img-fluid">.</li>
 </ul></section><section id="solutions" class="level2"><h2 class="anchored" data-anchor-id="solutions">Solutions</h2>
-<p>Ce TP peut être réalisé de manière autonome et à votre rythme. A chaque étape, un code de solution est proposé : pour le voir, il suffit de cliquer sur l’encadré vert “Montrez moi comment faire !” : l’onglet “Code” montre le code de solution, l’onglet “Résultat” ce qu’il affiche. Il est possible de déplier l’ensemble des solutions d’une page avec le menu “Corrections et résultats”, disponible <strong>en haut de chaque page web</strong>, à droite du titre.</p>
+<p>Ce TP peut être réalisé de manière autonome et à votre rythme. A chaque étape, un code de solution est proposé : pour le voir, il suffit de cliquer sur l’encadré vert “Montrez moi comment faire !” : l’onglet “Code” montre le code de solution, l’onglet “Résultat” ce qu’il affiche. Le menu “Corrections et résultats”, disponible <strong>en haut de chaque page web</strong>, à droite du titre, permet de déplier d’un coup toutes les solutions d’une page (“Déplier toutes les corrections”), de voir directement tous leurs résultats (“Montrer tous les résultats”), ou de tout replier (“Tout replier”).</p>
 <p>Quelques boutons vous aident à avancer :</p>
 <ul>
 <li>“⤴ Copier la correction dans ma cellule”, dans le bandeau vert (même replié), remplace le code de la cellule juste au-dessus par la solution ; “↶ Annuler : remettre mon code” vous rend votre propre code ;</li>
@@ -10352,25 +10352,38 @@ function googleTranslateElementInit() {
 </style>
 <script>
 // Menu « Corrections et résultats », à droite du titre de la page :
-//   - Déplier / Replier toutes les corrections : encadrés verts « Montrez
-//     moi comment faire ! » (callout .correction) ;
-//   - Montrer / Cacher tous les résultats : blocs <details> « Voir le
-//     résultat » des commandes de démonstration.
+//   - Déplier toutes les corrections : encadrés verts « Montrez moi comment
+//     faire ! » (callout .correction) ouverts sur l'onglet « Code » ;
+//   - Montrer tous les résultats : les mêmes encadrés ouverts sur l'onglet
+//     « Résultat » (s'ils en ont un), et les blocs <details> « Voir le
+//     résultat » des commandes de démonstration ouverts ;
+//   - Tout replier : encadrés et blocs <details> fermés, onglets remis sur
+//     « Code » (un encadré déplié ensuite à la main montre d'abord le code).
 // (Le menu « Code » de Quarto n'existe que s'il y a du code replié, ce qui
 // n'est plus le cas depuis les encadrés à onglets.)
 document.addEventListener("DOMContentLoaded", () => {
   const title = document.querySelector("#title-block-header .quarto-title, header .quarto-title");
   if (!title) return;
 
-  const corrections = () => [...document.querySelectorAll(".callout.correction .callout-collapse")];
+  const callouts = () => [...document.querySelectorAll(".callout.correction")];
   const results = () => [...document.querySelectorAll("details")]
     .filter(d => d.querySelector("summary")?.textContent.trim() === "Voir le résultat");
-  if (corrections().length === 0 && results().length === 0) return;
+  if (callouts().length === 0 && results().length === 0) return;
 
-  const setCorrections = open => corrections().forEach(el => {
+  // Onglet d'un encadré dont le libellé est `label` (« Code » ou « Résultat »)
+  const showTab = (callout, label) => {
+    const link = [...callout.querySelectorAll(".panel-tabset .nav-link")]
+      .find(a => a.textContent.trim() === label);
+    if (link) bootstrap.Tab.getOrCreateInstance(link).show();
+  };
+  const setCallouts = (open, tab) => callouts().forEach(callout => {
+    if (tab) showTab(callout, tab);
+    const el = callout.querySelector(".callout-collapse");
+    if (!el) return;
     const c = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
     open ? c.show() : c.hide();
   });
+  const setResults = open => results().forEach(d => d.open = open);
 
   const box = document.createElement("div");
   box.className = "dropdown tp-toggle";
@@ -10384,17 +10397,12 @@ document.addEventListener("DOMContentLoaded", () => {
     li.firstChild.addEventListener("click", action);
     menu.appendChild(li);
   };
-  if (corrections().length > 0) {
-    add("Déplier toutes les corrections", () => setCorrections(true));
-    add("Replier toutes les corrections", () => setCorrections(false));
+  if (callouts().length > 0) {
+    add("Déplier toutes les corrections", () => setCallouts(true, "Code"));
   }
-  if (corrections().length > 0 && results().length > 0) {
-    menu.insertAdjacentHTML("beforeend", '<li><hr class="dropdown-divider"></li>');
-  }
-  if (results().length > 0) {
-    add("Montrer tous les résultats", () => results().forEach(d => d.open = true));
-    add("Cacher tous les résultats", () => results().forEach(d => d.open = false));
-  }
+  add("Montrer tous les résultats", () => { setCallouts(true, "Résultat"); setResults(true); });
+  menu.insertAdjacentHTML("beforeend", '<li><hr class="dropdown-divider"></li>');
+  add("Tout replier", () => { setCallouts(false, "Code"); setResults(false); });
   title.prepend(box);
 });
 </script><!-- include/boutons.html : boutons ajoutés aux cellules webR du TP.

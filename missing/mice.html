@@ -10651,25 +10651,38 @@ function googleTranslateElementInit() {
 </style>
 <script>
 // Menu « Corrections et résultats », à droite du titre de la page :
-//   - Déplier / Replier toutes les corrections : encadrés verts « Montrez
-//     moi comment faire ! » (callout .correction) ;
-//   - Montrer / Cacher tous les résultats : blocs <details> « Voir le
-//     résultat » des commandes de démonstration.
+//   - Déplier toutes les corrections : encadrés verts « Montrez moi comment
+//     faire ! » (callout .correction) ouverts sur l'onglet « Code » ;
+//   - Montrer tous les résultats : les mêmes encadrés ouverts sur l'onglet
+//     « Résultat » (s'ils en ont un), et les blocs <details> « Voir le
+//     résultat » des commandes de démonstration ouverts ;
+//   - Tout replier : encadrés et blocs <details> fermés, onglets remis sur
+//     « Code » (un encadré déplié ensuite à la main montre d'abord le code).
 // (Le menu « Code » de Quarto n'existe que s'il y a du code replié, ce qui
 // n'est plus le cas depuis les encadrés à onglets.)
 document.addEventListener("DOMContentLoaded", () => {
   const title = document.querySelector("#title-block-header .quarto-title, header .quarto-title");
   if (!title) return;
 
-  const corrections = () => [...document.querySelectorAll(".callout.correction .callout-collapse")];
+  const callouts = () => [...document.querySelectorAll(".callout.correction")];
   const results = () => [...document.querySelectorAll("details")]
     .filter(d => d.querySelector("summary")?.textContent.trim() === "Voir le résultat");
-  if (corrections().length === 0 && results().length === 0) return;
+  if (callouts().length === 0 && results().length === 0) return;
 
-  const setCorrections = open => corrections().forEach(el => {
+  // Onglet d'un encadré dont le libellé est `label` (« Code » ou « Résultat »)
+  const showTab = (callout, label) => {
+    const link = [...callout.querySelectorAll(".panel-tabset .nav-link")]
+      .find(a => a.textContent.trim() === label);
+    if (link) bootstrap.Tab.getOrCreateInstance(link).show();
+  };
+  const setCallouts = (open, tab) => callouts().forEach(callout => {
+    if (tab) showTab(callout, tab);
+    const el = callout.querySelector(".callout-collapse");
+    if (!el) return;
     const c = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
     open ? c.show() : c.hide();
   });
+  const setResults = open => results().forEach(d => d.open = open);
 
   const box = document.createElement("div");
   box.className = "dropdown tp-toggle";
@@ -10683,17 +10696,12 @@ document.addEventListener("DOMContentLoaded", () => {
     li.firstChild.addEventListener("click", action);
     menu.appendChild(li);
   };
-  if (corrections().length > 0) {
-    add("Déplier toutes les corrections", () => setCorrections(true));
-    add("Replier toutes les corrections", () => setCorrections(false));
+  if (callouts().length > 0) {
+    add("Déplier toutes les corrections", () => setCallouts(true, "Code"));
   }
-  if (corrections().length > 0 && results().length > 0) {
-    menu.insertAdjacentHTML("beforeend", '<li><hr class="dropdown-divider"></li>');
-  }
-  if (results().length > 0) {
-    add("Montrer tous les résultats", () => results().forEach(d => d.open = true));
-    add("Cacher tous les résultats", () => results().forEach(d => d.open = false));
-  }
+  add("Montrer tous les résultats", () => { setCallouts(true, "Résultat"); setResults(true); });
+  menu.insertAdjacentHTML("beforeend", '<li><hr class="dropdown-divider"></li>');
+  add("Tout replier", () => { setCallouts(false, "Code"); setResults(false); });
   title.prepend(box);
 });
 </script><!-- include/boutons.html : boutons ajoutés aux cellules webR du TP.
