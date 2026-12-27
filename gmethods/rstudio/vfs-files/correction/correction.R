@@ -147,6 +147,7 @@ modY <- glm(Y ~ A0 + A1 + A2 + L0 + L1 + L2, data = df)
 df000 <- df # Copie carbone de toute la base
 df000$A0 <- df000$A1 <- df000$A2 <- 0 # Toutes les expositions à la valeur 0
 
+set.seed(1234) # graine fixée : mêmes erreurs aléatoires (et mêmes résultats) à chaque exécution
 df000$L1 <- predict(modL1, newdata = df000) + rnorm(nrow(df), sd = sd(modL1$residuals))
 mean(df000$L1) # moyenne de L1 si personne n'avait reçu le traitement au temps 0
 mean(df$L1)    # à comparer avec la moyenne de L1 dans la dataframe originale

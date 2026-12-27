@@ -10190,17 +10190,19 @@ window.Quarto = {
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df000</span><span class="op">$</span><span class="va">L1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modL1</span>, newdata <span class="op">=</span> <span class="va">df000</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">modL1</span><span class="op">$</span><span class="va">residuals</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span> <span class="co"># graine fixée : mêmes erreurs aléatoires (et mêmes résultats) à chaque exécution</span></span>
+<span><span class="va">df000</span><span class="op">$</span><span class="va">L1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modL1</span>, newdata <span class="op">=</span> <span class="va">df000</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">modL1</span><span class="op">$</span><span class="va">residuals</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df000</span><span class="op">$</span><span class="va">L1</span><span class="op">)</span> <span class="co"># moyenne de L1 si personne n'avait reçu le traitement au temps 0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">L1</span><span class="op">)</span>    <span class="co"># à comparer avec la moyenne de L1 dans la dataframe originale</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df000</span><span class="op">$</span><span class="va">L1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modL1</span>, newdata <span class="op">=</span> <span class="va">df000</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">modL1</span><span class="op">$</span><span class="va">residuals</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span> <span class="co"># graine fixée : mêmes erreurs aléatoires (et mêmes résultats) à chaque exécution</span></span>
+<span><span class="va">df000</span><span class="op">$</span><span class="va">L1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modL1</span>, newdata <span class="op">=</span> <span class="va">df000</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">modL1</span><span class="op">$</span><span class="va">residuals</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df000</span><span class="op">$</span><span class="va">L1</span><span class="op">)</span> <span class="co"># moyenne de L1 si personne n'avait reçu le traitement au temps 0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.192542</code></pre>
+<pre><code>[1] 2.200363</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">L1</span><span class="op">)</span>    <span class="co"># à comparer avec la moyenne de L1 dans la dataframe originale</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -10303,7 +10305,7 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df000</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.220625</code></pre>
+<pre><code>[1] 2.225334</code></pre>
 </div>
 </div>
 </div>
@@ -10312,7 +10314,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><code>mean(df000$Y)</code> (environ 2.22, à quelques fluctuations aléatoires près) est une estimation de la moyenne de <span class="math inline">\(Y\)</span> si personne n’avait jamais été exposé au traitement. Il s’agit d’une estimation du paramètre <span class="math inline">\(\alpha\)</span> de notre modèle marginal structural cible.</p>
+<p><code>mean(df000$Y)</code> (environ 2.23, à quelques fluctuations aléatoires près) est une estimation de la moyenne de <span class="math inline">\(Y\)</span> si personne n’avait jamais été exposé au traitement. Il s’agit d’une estimation du paramètre <span class="math inline">\(\alpha\)</span> de notre modèle marginal structural cible.</p>
 <p>Pour obtenir les autres paramètres, il nous reste à recommencer les étapes 1 à 5 en changeant l’historique de traitement à chaque fois.</p>
 <p><strong>Monde contrefactuel <span class="math inline">\(A_0 = 1\)</span>, <span class="math inline">\(A_1 = 0\)</span>, <span class="math inline">\(A_2 = 0\)</span></strong></p>
 <p><em>Recommencez les étapes 1 à 5 précédentes pour obtenir une estimation de la moyenne de la variable <code>Y</code> si tous les individus avaient reçu le traitement à la première visite, et n’avaient pas reçu le traitement aux visites suivantes. Vous nommerez la copie de la dataframe originale <code>df100</code>.</em></p>
@@ -10357,7 +10359,7 @@ window.Quarto = {
 <span><span class="va">df100</span><span class="op">$</span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modY</span>, newdata <span class="op">=</span> <span class="va">df100</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df100</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.026658</code></pre>
+<pre><code>[1] 2.029357</code></pre>
 </div>
 </div>
 </div>
@@ -10409,7 +10411,7 @@ window.Quarto = {
 <span><span class="va">df010</span><span class="op">$</span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modY</span>, newdata <span class="op">=</span> <span class="va">df010</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df010</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.993856</code></pre>
+<pre><code>[1] 2.000269</code></pre>
 </div>
 </div>
 </div>
@@ -10461,7 +10463,7 @@ window.Quarto = {
 <span><span class="va">df001</span><span class="op">$</span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">modY</span>, newdata <span class="op">=</span> <span class="va">df001</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df001</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.716047</code></pre>
+<pre><code>[1] 1.709515</code></pre>
 </div>
 </div>
 </div>
@@ -10505,15 +10507,15 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df100</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df000</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span> <span class="co"># traité au temps 0 vs jamais traité</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.1939669</code></pre>
+<pre><code>[1] -0.1959767</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df010</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df000</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span> <span class="co"># traité au temps 1 vs jamais traité</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.2267687</code></pre>
+<pre><code>[1] -0.2250652</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df001</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df000</span><span class="op">$</span><span class="va">Y</span><span class="op">)</span> <span class="co"># traité au temps 2 vs jamais traité</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.5045782</code></pre>
+<pre><code>[1] -0.5158187</code></pre>
 </div>
 </div>
 </div>
@@ -10534,17 +10536,17 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Estimation g-computation</td>
-<td style="text-align: right;">2.22</td>
-<td style="text-align: right;">-0.19</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">-0.20</td>
 <td style="text-align: right;">-0.23</td>
-<td style="text-align: right;">-0.5</td>
+<td style="text-align: right;">-0.52</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Valeurs théoriques</td>
 <td style="text-align: right;">2.23</td>
 <td style="text-align: right;">-0.21</td>
 <td style="text-align: right;">-0.25</td>
-<td style="text-align: right;">-0.5</td>
+<td style="text-align: right;">-0.50</td>
 </tr>
 </tbody>
 </table>
