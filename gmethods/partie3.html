@@ -10137,7 +10137,10 @@ window.Quarto = {
 <span class="header-section-number">3.3.2</span> Simulations à partir des modèles estimés</h3>
 <p>Nous devons ensuite simuler ce que deviendraient les individus sous différents historiques de traitement : qu’aurait-il été observé pour <span class="math inline">\(L_1\)</span> si, contrairement à la réalité, aucun patient n’avait été exposé à <span class="math inline">\(A_0\)</span> ? Qu’aurait-il été observé pour <span class="math inline">\(L_2\)</span> dans la suite du suivi, si aucun patient n’avait été exposé à <span class="math inline">\(A_1\)</span> ? etc.</p>
 <p>Il s’agit donc d’une mise en pratique très concrète du raisonnement contrefactuel !</p>
-<p><img src="ressources/matrix_pills.jpg" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="ressources/matrix_pills.jpg" class="img-fluid figure-img"></p>
+<figcaption>Dans <em>Matrix</em>, Morpheus propose à Neo la pilule bleue (tout reste comme avant) ou la pilule rouge (découvrir un autre monde). La g-computation nous offre les deux à la fois : à partir des modèles estimés, on simule le monde dans lequel chaque individu aurait suivi un historique de traitement différent de celui réellement observé.</figcaption></figure>
+</div>
 <p><strong>Monde contrefactuel <span class="math inline">\(A_0 = 0\)</span>, <span class="math inline">\(A_1 = 0\)</span>, <span class="math inline">\(A_2 = 0\)</span> “si personne n’avait jamais reçu de traitement”</strong></p>
 <p>Si personne n’avait jamais reçu de traitement (contrairement à ce qui a été réellement observé), alors toutes les valeurs pour <span class="math inline">\(A_0\)</span>, <span class="math inline">\(A_1\)</span> et <span class="math inline">\(A_2\)</span> seraient de 0.</p>
 <p>Nous allons donc simuler, de proche en proche (d’abord <span class="math inline">\(L_1\)</span>, puis <span class="math inline">\(L_2\)</span>, et enfin <span class="math inline">\(Y\)</span>), de nouvelles ‘observations’ sous cette hypothèse. Pour cela, nous allons utiliser les modèles précédemment estimés, et la fonction <code>predict</code>. Commençons par <span class="math inline">\(L_1\)</span>.</p>

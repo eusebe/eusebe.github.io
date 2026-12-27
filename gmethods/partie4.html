@@ -10104,6 +10104,10 @@ window.Quarto = {
 </table></section><section id="application-de-la-g-estimation-étape-par-étape" class="level2" data-number="4.4"><h2 data-number="4.4" class="anchored" data-anchor-id="application-de-la-g-estimation-étape-par-étape">
 <span class="header-section-number">4.4</span> Application de la g-estimation étape par étape</h2>
 <p>Nous allons suivre l’algorithme vu en cours : estimer un score de propension à chaque temps, puis estimer les <span class="math inline">\(\psi_k\)</span> <strong>en remontant le temps</strong>, à l’aide d’une régression linéaire par temps, dans laquelle le score de propension est ajouté comme covariable.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="ressources/matrix_spoon.jpg" class="img-fluid figure-img"></p>
+<figcaption><em>« Do not try and bend the spoon, that’s impossible. Instead, only try to realize the truth: there is no spoon. »</em> Dans <em>Matrix</em>, l’enfant explique à Neo que pour plier la cuillère, il faut d’abord comprendre qu’elle n’existe pas. La g-estimation procède de la même façon : on retire l’effet du traitement du devenir observé, <span class="math inline">\(H(\psi) = Y - \psi A\)</span>, et on cherche la valeur de <span class="math inline">\(\psi\)</span> pour laquelle il ne reste plus aucune trace de l’exposition, c’est-à-dire pour laquelle <span class="math inline">\(H(\psi)\)</span> n’est plus associé à <span class="math inline">\(A_k\)</span> sachant le passé. Ce <span class="math inline">\(\psi\)</span> est le paramètre causal qui rend le modèle structural cohérent.</figcaption></figure>
+</div>
 <section id="étape-1-les-scores-de-propension" class="level3" data-number="4.4.1"><h3 data-number="4.4.1" class="anchored" data-anchor-id="étape-1-les-scores-de-propension">
 <span class="header-section-number">4.4.1</span> Étape 1 : les scores de propension</h3>
 <p>À chaque temps, le score de propension <span class="math inline">\(P_k = Pr(A_k = 1 \mid \bar{A}_{k-1}, \bar{L}_k)\)</span> est la probabilité d’être exposé sachant le passé. D’après le DAG, il s’agit des mêmes modèles que ceux du dénominateur des poids de la partie 2.</p>
