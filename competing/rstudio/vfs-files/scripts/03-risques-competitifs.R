@@ -98,6 +98,12 @@ haz_mod_Y <- glm(Y ~ A + k + I(k^2) + I(k^3) + A:k + A:I(k^2) + L1 + L2 + L3 + L
 
 # Rassemblez les trois différences de risque à 36 mois (effet total, risque
 # net, effet séparable) dans un seul tableau.
+## data.frame(Estimand = ..., Difference_de_risque = ...) avec effet_total,
+## risque_net et effet_separable
+## À vous :
+
+
+
 
 # ------------------------------------------------------------------------
 # Discussion
