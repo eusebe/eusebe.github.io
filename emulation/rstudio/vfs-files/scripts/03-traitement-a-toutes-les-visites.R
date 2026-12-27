@@ -111,6 +111,8 @@ km.iptw <- survfit(Surv(T.start, T.stop,D) ~ A0, data = df, weights = iptw)
 
 
 
+## A vous de jouer !
+
 
 # ------------------------------------------------------------------------
 # Application de l'approche clonage-censure-pondération

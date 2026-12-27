@@ -49,6 +49,8 @@ df <- read.csv("df.csv")
 # Surv(T.start, T.stop, D) avec survfit.
 ## A vous de jouer !
 
+## A vous de jouer !
+
 
 # ------------------------------------------------------------------------
 # Analyse pondérée
@@ -62,11 +64,15 @@ df <- read.csv("df.csv")
 # chaque individu.
 ## A vous de jouer !
 
+## A vous de jouer !
+
 
 # 2) Effectuez une analyse de Kaplan-Meier pondérée selon le traitement
 # initial, A_0, et tracez les courbes de survie estimées. Obtenez les
 # probabilités de survie estimées au temps 3, ainsi que la différence de
 # survie.
+## A vous de jouer !
+
 ## A vous de jouer !
 
 

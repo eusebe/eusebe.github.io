@@ -114,6 +114,8 @@ mod <- coxph(...)
 # obtenus avec coef(mod).
 ## A vous de jouer !
 
+## A vous de jouer !
+
 
 # ------------------------------------------------------------------------
 # Comparaison avec l'essai unique de la partie 1
@@ -170,6 +172,8 @@ mod <- coxph(...)
 # survie.
 ## A vous de jouer !
 
+## A vous de jouer !
+
 
 # ------------------------------------------------------------------------
 # Synthèse
@@ -189,8 +193,12 @@ mod <- coxph(...)
 # BONUS (facultatif, à faire chez vous) : intervalles de confiance par bootstrap
 # ------------------------------------------------------------------------
 
+## A vous de jouer !
+
 
 # ------------------------------------------------------------------------
 # BONUS (facultatif, à lire chez vous) : pondération plutôt que standardisation
 # ------------------------------------------------------------------------
+
+## A vous de jouer !
 
